@@ -21,9 +21,20 @@ O site é publicado pelo GitHub Pages a partir da branch `main` (pasta raiz); ca
 - **Modelos anatômicos reais do Z-Anatomy**: cerca de 3.100 peças em 16 camadas (pele e unhas, músculos, fáscias, esqueleto, articulações e ligamentos, coração, artérias, veias, respiratório, digestório, urinário, endócrino, nervoso, olhos e orelhas, linfático, pleura e peritônio). Inclui giros do cérebro, segmentos do fígado, árvore brônquica segmentar, valvas do coração, nervos periféricos com ramos digitais e 760 pontos de referência (acidentes ósseos, partes do rosto) que aparecem ao aproximar.
 - **Corpo neutro**: o sistema genital, os pelos pubianos e o cabelo foram removidos dos modelos.
 - **Tudo em português do Brasil**: nomes revisados e padronizados (com o termo em latim abaixo) e descrições em português para as quase 1.300 estruturas que tinham resumo no Z-Anatomy; as demais têm uma descrição geral do grupo em português.
-- **Percursos animados** da comida (11 etapas) e da água (13 etapas), passando pelos órgãos e vasos reais, com peristaltismo, tempo real de cada fase, legenda e diagramas (vilosidade intestinal, néfron).
+- **11 percursos animados** pelos órgãos, vasos e nervos reais, com o tempo de cada fase, legenda e diagramas:
+  - comida (11 etapas) e água (13 etapas), com peristaltismo;
+  - viagem de uma hemácia pelo corpo e pelos pulmões;
+  - ciclo cardíaco com as câmaras contraindo na ordem certa, valvas abertas/fechadas, eletrocardiograma sincronizado e o som “tum-tá”;
+  - caminho do ar, com o diafragma descendo e a troca gasosa nos alvéolos;
+  - reflexo patelar e reflexo de retirada da mão com o caminho da dor até o córtex;
+  - visão (da córnea ao córtex visual) e audição (do tímpano ao córtex auditivo);
+  - insulina depois da refeição e adrenalina no susto (o coração acelera de verdade na animação).
+- **Narração em voz** em português (voz do próprio navegador) nas etapas dos percursos.
+- **Modo estudo**: quiz de identificação em 5 categorias (ossos, músculos, órgãos, encéfalo, vasos), com dica, revisão dos erros e recorde salvo no aparelho.
+- **Link compartilhável**: o botão de corrente (ou “Compartilhar” na ficha) copia um endereço que abre a mesma vista, camadas, estrutura selecionada, corte ou etapa do percurso.
+- **Modo leve** para celulares: liga sozinho em telas pequenas (menos camadas no início, resolução menor) e pode ser trocado em Exibição.
 - **Legendas na tela** que aparecem conforme cada estrutura fica grande o bastante, busca, isolar/ocultar, cortes sagital, coronal e transversal, fluxo sanguíneo, batimento e respiração animados.
-- **Diagramas** da pele, da unha, do néfron e da vilosidade.
+- **Diagramas** da pele, da unha, do néfron, da vilosidade, do capilar, do alvéolo, do olho, da orelha e da ação da insulina na célula.
 
 `versao-procedural.html` é a versão anterior, com o corpo gerado inteiramente por código (mais leve, abre sem servidor, menos detalhada).
 

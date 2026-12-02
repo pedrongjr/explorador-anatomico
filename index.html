@@ -209,12 +209,27 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 .dg .ld{stroke:rgba(230,236,240,.55);stroke-width:.8;fill:none}
 .dg .lp{fill:var(--fg)}
 body.touring .info,body.touring .iso-banner{display:none!important}
+body.quizzing .status,body.quizzing .hint{display:none}
 .fig{cursor:zoom-in}
 .fig.big{position:fixed;z-index:40;inset:6% max(16px,calc(50% - 380px));margin:0;background:var(--panel-solid);border-color:var(--line-2);box-shadow:0 30px 90px rgba(0,0,0,.7);cursor:zoom-out;overflow:auto;display:flex;flex-direction:column;justify-content:center;padding:16px}
 .fig.big .dg text{font-size:9px}
+h3.tgrp{font:600 10px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:8px 2px 0}
+h3.tgrp:first-child{margin-top:0}
+.quizcats{display:flex;flex-wrap:wrap;gap:6px;padding:2px 14px 8px}
+.quizcats .chip{background:rgba(255,255,255,.035);backdrop-filter:none;-webkit-backdrop-filter:none}
+.quizcats small{color:#7fe3a0;font:500 10.5px var(--f-mono);margin-left:4px}
+.qask{margin:8px 0 0;color:var(--muted);font-size:12.5px}
+.qok{color:#7fe3a0}
+.qbad{color:#ff9a84}
+.tprog button.ok{background:#3fae74}
+.tprog button.bad{background:#c4544a}
+.qrev{margin:0 6px 6px 0;font-size:12px;padding:4px 10px}
+body.quizzing .info,body.quizzing .iso-banner,body.quizzing .tip{display:none!important}
+.linkbox{width:min(60vw,420px);margin-left:6px;background:rgba(255,255,255,.06);border:1px solid var(--line-2);border-radius:6px;padding:4px 6px;font:12px var(--f-mono)}
+.fig.ecg{cursor:default}
 @media (max-width:860px){
   .tour{left:16px;right:16px;width:auto;top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-height:50%;z-index:7}
-  body.touring .status,body.touring .nav{display:none}
+  body.touring .status,body.touring .nav,body.quizzing .nav{display:none}
   .panel{width:min(86vw,340px);transform:translateX(calc(-100% - 24px));transition:transform .28s ease;box-shadow:0 20px 60px rgba(0,0,0,.6)}
   .panel.open{transform:none}
   .close-panel{display:block}
@@ -265,9 +280,26 @@ body.touring .info,body.touring .iso-banner{display:none!important}
 
     <div class="sec-h"><h2>Percursos animados</h2></div>
     <div class="tours">
+      <h3 class="tgrp">Digestão e líquidos</h3>
       <button class="tourbtn" data-tour="comida"><b>Caminho da comida</b><span>Da boca ao canal anal em 11 etapas, pelos órgãos reais, com o tempo de cada fase</span></button>
       <button class="tourbtn" data-tour="agua"><b>Caminho da água</b><span>Do gole à urina, passando por sangue, coração, pulmões e rins</span></button>
+      <h3 class="tgrp">Circulação e respiração</h3>
+      <button class="tourbtn" data-tour="hemacia"><b>Viagem de uma hemácia</b><span>Uma volta completa: coração, aorta, perna, capilares, veias e pulmões</span></button>
+      <button class="tourbtn" data-tour="coracao"><b>Ciclo cardíaco</b><span>Valvas abrindo e fechando, eletrocardiograma e o som “tum-tá”</span></button>
+      <button class="tourbtn" data-tour="ar"><b>Caminho do ar</b><span>Do nariz aos alvéolos, com o diafragma e a troca gasosa</span></button>
+      <h3 class="tgrp">Nervos e sentidos</h3>
+      <button class="tourbtn" data-tour="reflexo"><b>Reflexo patelar</b><span>A batida no joelho, o sinal até a medula e o chute</span></button>
+      <button class="tourbtn" data-tour="dor"><b>Mão no fogo</b><span>O reflexo que afasta a mão e o caminho da dor até o cérebro</span></button>
+      <button class="tourbtn" data-tour="visao"><b>Visão</b><span>A luz pela córnea e cristalino, a retina e o córtex visual</span></button>
+      <button class="tourbtn" data-tour="audicao"><b>Audição</b><span>O som pelo tímpano, ossículos e cóclea até o córtex auditivo</span></button>
+      <h3 class="tgrp">Hormônios</h3>
+      <button class="tourbtn" data-tour="insulina"><b>Insulina depois da refeição</b><span>Do pâncreas ao fígado e aos músculos, e como a glicose entra nas células</span></button>
+      <button class="tourbtn" data-tour="adrenalina"><b>Adrenalina no susto</b><span>Do cérebro à suprarrenal: coração acelerado e corpo em alerta</span></button>
     </div>
+
+    <div class="sec-h"><h2>Modo estudo</h2></div>
+    <p class="credit" style="padding-top:0">Quiz: o app diz o nome e você clica na estrutura certa.</p>
+    <div class="quizcats" id="quizCats"></div>
 
     <div class="sec-h"><h2>Exibição</h2></div>
     <div class="toggles">
@@ -275,6 +307,8 @@ body.touring .info,body.touring .iso-banner{display:none!important}
       <button class="tg" id="tgFlow" aria-pressed="true">Fluxo sanguíneo <b></b></button>
       <button class="tg" id="tgBeat" aria-pressed="true">Batimento e respiração <b></b></button>
       <button class="tg" id="tgSpin" aria-pressed="false">Girar automaticamente <b></b></button>
+      <button class="tg" id="tgVoice" aria-pressed="false">Narração em voz nos percursos <b></b></button>
+      <button class="tg" id="tgLight" aria-pressed="false" title="Menos camadas no início e resolução menor; recarrega a página">Modo leve (celulares) <b></b></button>
     </div>
 
     <div class="sec-h"><h2>Estruturas</h2><button class="link" id="showHidden" hidden>Reexibir ocultas</button></div>
@@ -303,6 +337,7 @@ body.touring .info,body.touring .iso-banner{display:none!important}
     <button class="btn primary" id="iFocus">Aproximar</button>
     <button class="btn" id="iIso">Isolar</button>
     <button class="btn" id="iHide">Ocultar</button>
+    <button class="btn" id="iShare">Compartilhar</button>
   </div>
 </article>
 
@@ -329,6 +364,7 @@ body.touring .info,body.touring .iso-banner{display:none!important}
     <button id="zIn" aria-label="Aproximar"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
     <button id="zOut" aria-label="Afastar"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
     <button id="home" aria-label="Vista inicial"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6 10v9h12v-9"/></svg></button>
+    <button id="share" aria-label="Copiar link desta vista" title="Copiar link desta vista"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
   </div>
   <div class="navgrp glass">
     <button data-view="front" title="Vista anterior">Ant</button>
@@ -356,6 +392,25 @@ body.touring .info,body.touring .iso-banner{display:none!important}
     <button class="btn primary" id="tPlay">Pausar</button>
     <button class="btn" id="tNext">Próxima</button>
     <button class="btn" id="tSpeed" title="Velocidade da animação">1×</button>
+    <button class="btn" id="tVoice" title="Ler cada etapa em voz alta">Voz: desligada</button>
+    <button class="btn" id="tSound" hidden title="Sons do coração">Som: desligado</button>
+  </div>
+</section>
+
+<section class="tour glass" id="quiz" hidden aria-live="polite">
+  <div class="info-top"><span class="badge" style="--c:#7fe3a0"><i></i><span id="qName">Quiz</span></span><span class="tstep" id="qStep"></span><button class="x" id="qClose" aria-label="Encerrar quiz">×</button></div>
+  <div class="info-body">
+    <p class="qask">Clique na estrutura:</p>
+    <h3 id="qPrompt"></h3>
+    <p class="latin" id="qLatin"></p>
+    <p class="desc" id="qFeed"></p>
+    <div id="qEnd"></div>
+  </div>
+  <div class="tprog" id="qProg"></div>
+  <div class="info-actions">
+    <button class="btn" id="qHint">Dica</button>
+    <button class="btn" id="qSkip">Não sei</button>
+    <button class="btn primary" id="qNext" hidden>Próxima</button>
   </div>
 </section>
 
@@ -603,9 +658,16 @@ const PERI = /^(Oesophagus|Stomach|Duodenum|Jejunum|Ascending colon|Transverse c
 /* =====================================================================
    Cena
    ===================================================================== */
+// Modo leve: por padrão em telas de celular ou aparelhos com pouca memória; pode ser trocado no painel
+const LIGHT = (() => {
+  const q = location.search.match(/[?&]leve=([01])/); if (q) return q[1] === '1';
+  try { const v = localStorage.getItem('anat-leve'); if (v === '1' || v === '0') return v === '1'; } catch (e) { /* sem armazenamento */ }
+  return Math.min(screen.width, screen.height) < 520 || (navigator.deviceMemory || 8) <= 2;
+})();
+if (LIGHT) { SYS.nervous.on = false; SYS.sense.on = false; SYS.endocrine.on = false; }
 const stage = document.getElementById('stage');
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+const renderer = new THREE.WebGLRenderer({ antialias: !LIGHT, alpha: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, LIGHT ? 1.25 : 2));
 renderer.setSize(stage.clientWidth, stage.clientHeight);
 stage.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
@@ -706,6 +768,7 @@ function attach(f, root) {
     d.meshes.push(m); ALL.push(m);
   }
   root.updateMatrixWorld(true);
+  collectFX(sys, meshes);
   if (sys === 'heart') {
     const b = new THREE.Box3().setFromObject(root), c = b.getCenter(new THREE.Vector3());
     heartRoot.position.copy(c); root.position.sub(c); heartRoot.add(root); U.heart.value.copy(c);
@@ -849,6 +912,7 @@ renderer.domElement.addEventListener('pointermove', e => { if (e.pointerType ===
 renderer.domElement.addEventListener('pointerleave', () => { hoverQueued = null; state.hover = null; tip.hidden = true; paint(); });
 function doHover(now) {
   if (!hoverQueued || fly || down || now - lastHover < 70) return; lastHover = now;
+  if (quiz.on) { hoverQueued = null; tip.hidden = true; return; }
   const h = pickAt(hoverQueued.x, hoverQueued.y), prev = state.hover;
   if (!h) { if (prev) { state.hover = null; paint(); } tip.hidden = true; renderer.domElement.style.cursor = ''; }
   else {
@@ -864,6 +928,7 @@ renderer.domElement.addEventListener('pointerup', e => {
   if (!down) return; const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y); down = null; if (moved > 6) return;
   const now = performance.now(), dbl = now - lastTap < 320; lastTap = now;
   const h = pickAt(e.clientX, e.clientY);
+  if (quiz.on) { if (h) quizAnswer(h); return; }
   if (dbl) { if (h) { select(h.id, h.side); const b = boxOf(selMeshes()); flyTo(h.point.clone().lerp(b.getCenter(new THREE.Vector3()), 0.5), clamp(b.getSize(new THREE.Vector3()).length() / 2, 0.03, 0.25)); } return; }
   if (h) select(h.id, h.side); else deselect();
 });
@@ -986,7 +1051,7 @@ $('cutSeg').querySelectorAll('button').forEach(b => b.onclick = () => { $('cutSe
 $('cutPos').oninput = e => { state.cutPos = e.target.value / 1000; applyCut(); };
 document.addEventListener('keydown', e => {
   if (e.target.matches('input')) return;
-  if (e.key === 'Escape') { if (tour.def) stopTour(); else if (state.iso) { state.iso = null; refreshVis(); } else deselect(); }
+  if (e.key === 'Escape') { if (quiz.on) endQuiz(); else if (tour.def) stopTour(); else if (state.iso) { state.iso = null; refreshVis(); } else deselect(); }
   if (e.key === 'h' || e.key === 'H') home();
   if (e.key === '/') { e.preventDefault(); q.focus(); }
 });
@@ -1112,6 +1177,96 @@ const DIAGRAMS = {
 };
 const DIAGRAM_TITLE = { pele: 'Corte da pele', unhas: 'Corte da ponta do dedo', rim: 'Néfron, a unidade de filtração do rim (cerca de 1 milhão por rim)', delgado: 'Vilosidade intestinal (cerca de 1 mm de altura)' };
 function figureHTML(key) { return '<figure class="fig">' + DIAGRAMS[key]() + '<figcaption>' + DIAGRAM_TITLE[key] + ' · esquema fora de escala</figcaption></figure>'; }
+Object.assign(DIAGRAMS, {
+  capilar: () => {
+    let cells = ''; for (let i = 0; i < 7; i++) { cells += '<rect x="' + (14 + i * 46) + '" y="8" width="40" height="40" rx="9" fill="#e9b8a8" stroke="#c98d7c"/><circle cx="' + (34 + i * 46) + '" cy="28" r="6" fill="#b56c74"/>'; cells += '<rect x="' + (14 + i * 46) + '" y="122" width="40" height="40" rx="9" fill="#e9b8a8" stroke="#c98d7c"/><circle cx="' + (34 + i * 46) + '" cy="142" r="6" fill="#b56c74"/>'; }
+    let rbc = ''; for (let i = 0; i < 6; i++) { const x = 40 + i * 50, t = i / 5, c = 'rgb(' + Math.round(214 - 90 * t) + ',' + Math.round(52 - 10 * t) + ',' + Math.round(62 + 50 * t) + ')'; rbc += '<ellipse cx="' + x + '" cy="85" rx="13" ry="9" fill="' + c + '"/><ellipse cx="' + x + '" cy="85" rx="6" ry="3.5" fill="rgba(0,0,0,.18)"/>'; }
+    let arr = ''; [70, 170, 250].forEach(x => { arr += '<path d="M' + x + ' 70 V54" stroke="#8fd3ff" stroke-width="2"/><path d="M' + (x - 4) + ' 58 l4 -6 l4 6" fill="#8fd3ff"/>'; arr += '<path d="M' + (x + 20) + ' 118 V102" stroke="#b9c2cc" stroke-width="2"/><path d="M' + (x + 16) + ' 106 l4 -6 l4 6" fill="#b9c2cc"/>'; });
+    return '<svg viewBox="0 0 340 214" class="dg" role="img" aria-label="Troca de gases no capilar">' + cells +
+      '<path d="M0 66 H340 V104 H0 Z" fill="#f4d9cf" stroke="#d9a59a" stroke-width="1.5"/>' + rbc + arr +
+      '<text x="52" y="66" class="dgi">O₂</text><text x="196" y="116" class="dgi">CO₂</text>' +
+      '<text x="4" y="180" class="dga">Arteríola: sangue rico em O₂ →</text><text x="196" y="180" class="dga">→ vênula: pobre em O₂</text>' +
+      '<text x="4" y="196" class="dga">Capilar de 5 a 10 µm, parede de uma só célula; a hemácia (7,5 µm)</text>' +
+      '<text x="4" y="209" class="dga">passa em fila, se dobra e entrega O₂ às células em cerca de 1 segundo.</text></svg>';
+  },
+  alveolo: () => {
+    let alv = ''; [[118, 70, 34], [176, 58, 30], [206, 110, 28], [150, 124, 32], [96, 118, 24]].forEach(([x, y, r]) => { alv += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#f6d6db" stroke="#d99aa4" stroke-width="2"/>'; });
+    return '<svg viewBox="0 0 340 214" class="dg" role="img" aria-label="Alvéolos e troca gasosa">' +
+      '<path d="M6 92 C40 92 60 92 84 94" stroke="#efc4c9" stroke-width="18" fill="none" stroke-linecap="round"/>' + alv +
+      '<path d="M86 150 C110 168 160 170 190 150 C224 128 236 96 220 70 C206 44 170 30 140 34" stroke="#3f6ed8" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+      '<path d="M140 34 C112 38 92 52 84 70" stroke="#d8343f" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+      '<path d="M160 104 l14 22" stroke="#8fd3ff" stroke-width="2"/><path d="M168 124 l6 4 l0 -7" fill="#8fd3ff"/>' +
+      '<path d="M206 136 l-12 -20" stroke="#b9c2cc" stroke-width="2"/><path d="M192 120 l1 -7 l6 3" fill="#b9c2cc"/>' +
+      '<text x="148" y="100" class="dgi">O₂</text><text x="210" y="134" class="dgi">CO₂</text>' +
+      dgLabels([['Bronquíolo terminal', 16, 30, 92], ['Alvéolo (cerca de 0,2 mm)', 34, 176, 40], ['Capilar: chega pobre em O₂', 160, 196, 140], ['e sai rico em O₂', 176, 92, 58]], 236, false).replace(/<path class="ld" d="M92 58[^>]*>/, '') +
+      '<text x="4" y="196" class="dga">Membrana alveolocapilar de ~0,5 µm; ~300 a 500 milhões de alvéolos,</text>' +
+      '<text x="4" y="209" class="dga">cerca de 70 m² de área. O surfactante impede que os alvéolos colapsem.</text></svg>';
+  },
+  olho: () => '<svg viewBox="0 0 340 200" class="dg" role="img" aria-label="Formação da imagem no olho">' +
+    '<path d="M12 120 V64" stroke="#f0cf4a" stroke-width="3"/><path d="M6 70 l6 -10 l6 10" fill="#f0cf4a"/>' +
+    '<circle cx="190" cy="96" r="70" fill="#eeeae2" stroke="#cfc7b8" stroke-width="2"/>' +
+    '<path d="M250 50 A70 70 0 0 1 250 142" stroke="#e48a5a" stroke-width="6" fill="none"/>' +
+    '<path d="M128 62 C112 80 112 112 128 130" stroke="#bfe0ee" stroke-width="6" fill="none"/>' +
+    '<path d="M138 70 V82 M138 110 V122" stroke="#4c7a8a" stroke-width="5"/>' +
+    '<ellipse cx="148" cy="96" rx="9" ry="20" fill="#cfe9f4" stroke="#9cc2d2"/>' +
+    '<path d="M258 100 C280 104 300 108 336 112" stroke="#f0cf4a" stroke-width="9" fill="none"/>' +
+    '<path d="M12 62 L128 80 L148 92 L258 130 M12 62 L128 96 L148 96 L258 130 M12 120 L128 112 L148 100 L258 62 M12 120 L128 96 L148 96 L258 62" stroke="rgba(255,240,180,.55)" stroke-width="1" fill="none"/>' +
+    '<path d="M258 130 V112" stroke="#f0cf4a" stroke-width="3"/><path d="M252 118 l6 10 l6 -10" fill="#f0cf4a"/>' +
+    '<circle cx="259" cy="96" r="3" fill="#b0402a"/>' +
+    dgLabels([['Córnea (2/3 do foco)', 14, 124, 70], ['Íris e pupila', 30, 138, 76], ['Cristalino (ajuste fino)', 46, 150, 82]], 8, true).replace(/^/, '') +
+    '<text x="176" y="186" class="dgi">humor vítreo</text>' +
+    '<text x="214" y="18" class="dga">Retina: 120 milhões de bastonetes</text><text x="214" y="30" class="dga">e 6 milhões de cones</text>' +
+    '<text x="268" y="92" class="dga">Fóvea</text><text x="276" y="128" class="dga">Nervo óptico</text>' +
+    '<text x="196" y="160" class="dga">imagem invertida;</text><text x="196" y="172" class="dga">o cérebro a desvira</text></svg>',
+  orelha: () => {
+    let sp = 'M262 100'; for (let i = 1; i <= 60; i++) { const a = i / 60 * Math.PI * 5, rr = 30 - i * 0.42; sp += ' L' + (262 + Math.cos(a) * rr).toFixed(1) + ' ' + (100 + Math.sin(a) * rr).toFixed(1); }
+    return '<svg viewBox="0 0 340 200" class="dg" role="img" aria-label="Orelha externa, média e interna">' +
+      '<path d="M8 40 C30 10 66 20 62 60 C60 84 40 92 46 112 C50 128 30 150 12 140" fill="#e2b59c" stroke="#c48d72" stroke-width="2"/>' +
+      '<path d="M54 92 H150" stroke="#c48d72" stroke-width="22"/><path d="M54 92 H150" stroke="#f3dccd" stroke-width="16"/>' +
+      '<path d="M150 72 C156 84 156 100 150 114" stroke="#bfe0ee" stroke-width="4" fill="none"/>' +
+      '<path d="M156 86 L172 78 L192 84 L204 94" stroke="#eadfc8" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+      '<path d="M204 86 V104" stroke="#eadfc8" stroke-width="4"/>' +
+      '<path d="' + sp + '" stroke="#8fc7e8" stroke-width="5" fill="none"/>' +
+      '<path d="M262 100 C290 96 310 84 336 70" stroke="#f0cf4a" stroke-width="6" fill="none"/>' +
+      '<path d="M160 120 C176 150 196 170 220 196" stroke="#d8a0a8" stroke-width="10" fill="none"/>' +
+      '<path d="M70 70 q6 -6 12 0 t12 0 t12 0 t12 0" stroke="#8fd3ff" stroke-width="1.5" fill="none"/>' +
+      dgLabels([['Pavilhão', 14, 30, 40], ['Meato acústico externo (2,5 cm)', 30, 96, 92]], 96, false).replace(/<path class="ld" d="M30 40[^>]*>|<circle class="lp" cx="30"[^>]*>/g, '') +
+      '<text x="128" y="64" class="dga">Tímpano</text>' +
+      '<text x="160" y="58" class="dga">Martelo · bigorna · estribo</text>' +
+      '<text x="218" y="56" class="dga">Cóclea</text>' +
+      '<text x="290" y="64" class="dga">Nervo</text><text x="290" y="76" class="dga">coclear</text>' +
+      '<text x="222" y="186" class="dga">Tuba auditiva → faringe</text>' +
+      '<text x="4" y="176" class="dga">Os ossículos aumentam a pressão</text><text x="4" y="188" class="dga">do som cerca de 20 vezes</text></svg>';
+  },
+  celula: () => '<svg viewBox="0 0 340 200" class="dg" role="img" aria-label="Insulina e entrada de glicose na célula muscular">' +
+    '<rect x="70" y="40" width="260" height="150" rx="18" fill="#c4645e" opacity=".55" stroke="#9c3f3a" stroke-width="3"/>' +
+    '<path d="M70 70 h-14 v-8 h-10" stroke="#a67fe0" stroke-width="4" fill="none"/><path d="M70 82 h-14 v8 h-10" stroke="#a67fe0" stroke-width="4" fill="none"/>' +
+    '<circle cx="38" cy="76" r="7" fill="#7fe3a0"/>' +
+    '<path d="M80 76 C120 76 130 100 150 104" stroke="#a67fe0" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>' +
+    '<circle cx="170" cy="110" r="9" fill="none" stroke="#e8f0f4" stroke-width="2"/><rect x="166" y="104" width="8" height="12" fill="#8fc7e8"/>' +
+    '<path d="M178 108 C200 90 214 60 214 44" stroke="#e8f0f4" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>' +
+    '<rect x="208" y="34" width="12" height="16" fill="#8fc7e8" stroke="#e8f0f4"/>' +
+    '<circle cx="214" cy="20" r="5" fill="#ffd25a"/><path d="M214 26 V58" stroke="#ffd25a" stroke-width="1.5"/>' +
+    [[250, 110], [266, 122], [282, 108], [262, 142], [290, 136], [244, 132]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="4.5" fill="#f2e6b8"/>').join('') +
+    '<text x="4" y="104" class="dga">Insulina no</text><text x="4" y="116" class="dga">receptor</text>' +
+    '<text x="120" y="136" class="dga">Vesícula com GLUT4</text>' +
+    '<text x="228" y="22" class="dga">Glicose entra pelo GLUT4</text>' +
+    '<text x="236" y="166" class="dga">Glicogênio (reserva)</text>' +
+    '<text x="80" y="182" class="dgi">célula muscular</text></svg>'
+});
+Object.assign(DIAGRAM_TITLE, { capilar: 'Capilar: a hemácia entrega oxigênio e recolhe gás carbônico', alveolo: 'Alvéolos pulmonares e troca gasosa', olho: 'Como o olho forma a imagem', orelha: 'Orelha externa, média e interna', celula: 'Insulina abre a porta da glicose na célula muscular' });
+// Eletrocardiograma sincronizado com a fase do coração
+function ecgFig() {
+  const yAt = e => { const g = (c, w, a) => a * Math.exp(-Math.pow((e - c) / w, 2)); return 50 + g(0.06, 0.022, -6) + g(0.165, 0.006, 5) + g(0.18, 0.007, -36) + g(0.195, 0.007, 10) + g(0.42, 0.04, -10); };
+  let d = ''; for (let i = 0; i <= 300; i++) { const e = i / 300; d += (i ? 'L' : 'M') + (10 + 300 * e).toFixed(1) + ' ' + yAt(e).toFixed(1); }
+  let grid = ''; for (let x = 10; x <= 310; x += 15) grid += '<path d="M' + x + ' 6 V86" stroke="rgba(216,52,63,.14)"/>'; for (let y = 6; y <= 86; y += 16) grid += '<path d="M10 ' + y + ' H310" stroke="rgba(216,52,63,.14)"/>';
+  return '<figure class="fig ecg"><svg viewBox="0 0 320 112" class="dg" role="img" aria-label="Eletrocardiograma">' + grid +
+    '<path d="' + d + '" stroke="#7fe3a0" stroke-width="1.6" fill="none"/>' +
+    '<line id="ecgCur" x1="10" x2="10" y1="4" y2="88" stroke="#ff9466" stroke-width="2"/>' +
+    '<text x="22" y="34" class="dga">P</text><text x="58" y="12" class="dga">QRS</text><text x="132" y="34" class="dga">T</text>' +
+    '<text x="10" y="106" class="dga" id="ecgTxt"></text></svg>' +
+    '<figcaption>Eletrocardiograma: P = ativação dos átrios · QRS = dos ventrículos · T = recuperação. Verde: valva aberta · vermelho: fechada.</figcaption></figure>';
+}
 
 
 
@@ -1229,7 +1384,7 @@ function makeTours() {
   const ctxWater = d => ['digest', 'heart', 'urinary', 'skin'].includes(d.sys) || (d.sys === 'resp' && /lung|Trachea|main bronchus/.test(d.en)) || (d.sys === 'endocrine' && /Suprarenal/.test(d.en)) || (d.sys === 'artery' && /aorta|renal artery|Pulmonary trunk|pulmonary artery/i.test(d.en)) || (d.sys === 'vein' && /portal|mesenteric|Hepatic veins|vena cava|pulmonary vein|renal vein/i.test(d.en)) || (d.sys === 'skeleton' && /Vertebra|rib$|sternum|Hip bone|Sacrum/i.test(d.en));
   const C = { bolo: '#d2a66a', quimo: '#dcc85c', nutri: '#ffd25a', fezes: '#86562b', agua: '#5cbcff', urina: '#f3d66b' };
   const idsOf = re => Object.keys(DB).filter(id => re.test(DB[id].en));
-  TOURS = {
+  TOURS = Object.assign(TOURS || {}, {
     comida: {
       name: 'Caminho da comida', ctx: ctxFood, need: ['digest', 'vein', 'heart', 'skeleton', 'skin'], total: 'Da boca à evacuação: de 24 a 72 horas',
       steps: [
@@ -1293,9 +1448,9 @@ function makeTours() {
           txt: 'Um esfíncter interno, involuntário, e um externo, voluntário, controlam a saída. Balanço típico de um adulto por dia: entram cerca de 2,1 litros por bebidas e alimentos e 0,2 litro gerado pelo metabolismo; saem 1,4 litro na urina, 0,45 pela pele, 0,35 pelos pulmões e 0,1 nas fezes.' }
       ]
     }
-  };
+  });
 }
-const tour = { def: null, key: null, i: 0, t: 0, hold: 0, playing: true, speed: 1, saved: null, objs: null, streams: [], hist: [] };
+const tour = { def: null, key: null, i: 0, t: 0, hold: 0, playing: true, speed: 1, saved: null, objs: null, streams: [], hist: [], ecg: null };
 function glowTexture() { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); }
 function tourObjects() {
   if (tour.objs) return tour.objs;
@@ -1306,20 +1461,24 @@ function tourObjects() {
 }
 function clearStreams() { tour.streams.forEach(s => { scene.remove(s.mesh); s.mesh.geometry.dispose(); s.mesh.material.dispose(); }); tour.streams = []; }
 async function startTour(key) {
+  if (quiz.on) endQuiz(true);
   if (tour.def) stopTour(true);
   deselect();
   $('tour').hidden = false; $('tTitle').textContent = 'Preparando o percurso…'; $('tText').textContent = 'Baixando as camadas necessárias.'; $('tFig').innerHTML = ''; $('tProg').innerHTML = ''; $('tTime').textContent = ''; $('tTotal').textContent = '';
   document.body.classList.add('touring');
   if (window.innerWidth <= 860) $('panel').classList.remove('open');
-  const needed = { comida: ['digest', 'vein', 'heart', 'skeleton', 'skin'], agua: ['digest', 'vein', 'artery', 'heart', 'resp', 'urinary', 'endocrine', 'skeleton', 'skin'] }[key];
+  const needed = TOUR_NEED[key];
   await Promise.all(needed.map(s => ensureSys(s)));
-  if (!TOURS) makeTours();
+  if (!TOURS || !TOURS.comida) makeTours();
+  if (!TOURS[key]) TOURS[key] = TOUR_BUILD[key]();
   const def = TOURS[key];
   tour.saved = { iso: state.iso, on: {}, op: {} };
   for (const k in SYS) { tour.saved.on[k] = SYS[k].on; tour.saved.op[k] = SYS[k].op; }
   needed.forEach(s => SYS[s].on = true);
-  const dim = { digest: 0.4, urinary: 0.5, resp: 0.3, heart: 0.7, skeleton: 0.45, skin: Math.min(SYS.skin.op, 0.3), vein: 0.85, artery: 0.85, endocrine: 0.7 };
+  const dim = Object.assign({ digest: 0.4, urinary: 0.5, resp: 0.3, heart: 0.7, skeleton: 0.45, skin: Math.min(SYS.skin.op, 0.3), vein: 0.85, artery: 0.85, endocrine: 0.7 }, def.dim || {});
   for (const k in dim) { SYS[k].op = dim[k]; applyOpacity(k); syncSlider(k); }
+  if (def.after) def.after();
+  $('tSound').hidden = !def.sound; FX.sound = !!def.sound && tour.soundOn; $('tSound').textContent = tour.soundOn ? 'Som: ligado' : 'Som: desligado';
   state.iso = new Set(Object.keys(DB).filter(id => def.ctx(DB[id])));
   tour.def = def; tour.key = key; tour.playing = true; $('tPlay').textContent = 'Pausar';
   const o = tourObjects(); scene.add(o.bolus, o.glow, o.trail);
@@ -1332,15 +1491,17 @@ async function startTour(key) {
 function goStep(i) {
   const def = tour.def; if (!def) return;
   i = clamp(i, 0, def.steps.length - 1);
-  clearStreams(); U.bol.value.w = 0;
+  clearStreams(); U.bol.value.w = 0; resetFX();
   tour.i = i; tour.t = 0; tour.hold = 0; tour.hist = [];
   const st = def.steps[i];
+  if (st.enter) st.enter();
   state.tourHi = new Set(st.hi); paint();
   const b = new THREE.Box3().setFromPoints(st.path.getSpacedPoints(40));
-  flyTo(b.getCenter(new THREE.Vector3()), clamp(b.getSize(new THREE.Vector3()).length() * 0.6, 0.075, 0.26), st.view, 1100);
+  flyTo(b.getCenter(new THREE.Vector3()), st.r || clamp(b.getSize(new THREE.Vector3()).length() * 0.6, 0.075, 0.26), st.view, 1100);
   $('tStep').textContent = 'Etapa ' + (i + 1) + ' de ' + def.steps.length;
   $('tTitle').textContent = st.t; $('tTime').textContent = st.time; $('tText').textContent = st.txt;
-  $('tFig').innerHTML = st.fig ? figureHTML(st.fig) : '';
+  $('tFig').innerHTML = !st.fig ? '' : typeof st.fig === 'function' ? st.fig() : figureHTML(st.fig);
+  tour.ecg = $('ecgCur') ? { cur: $('ecgCur'), txt: $('ecgTxt') } : null;
   $('tTotal').textContent = i === def.steps.length - 1 ? def.total : '';
   $('tProg').querySelectorAll('button').forEach((x, k) => { x.classList.toggle('done', k < i); x.classList.toggle('on', k === i); });
   $('tPrev').disabled = i === 0; $('tNext').textContent = i === def.steps.length - 1 ? 'Recomeçar' : 'Próxima';
@@ -1350,6 +1511,7 @@ function goStep(i) {
     tour.streams.push({ mesh, c: sd.c, L: Math.max(0.01, sd.c.getLength()), n });
   });
   updateLabels(performance.now(), true);
+  narrate(st.t + '. ' + st.txt);
 }
 const _m4 = new THREE.Matrix4(), _c1 = new THREE.Color(), _c2 = new THREE.Color();
 function updateTour(dt) {
@@ -1357,14 +1519,15 @@ function updateTour(dt) {
   const st = tour.def.steps[tour.i], o = tour.objs;
   if (tour.playing) tour.t += dt * tour.speed;
   const u = clamp(tour.t / st.dur, 0, 1), ue = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+  if (st.tick) st.tick(ue, u, dt);
   const pos = st.path.getPointAt(ue);
   o.bolus.position.copy(pos); o.glow.position.copy(pos);
   _c1.set(st.c[0]); _c2.set(st.c[1]); _c1.lerp(_c2, ue);
   o.bolus.material.color.copy(_c1); o.glow.material.color.copy(_c1);
   const d = camera.position.distanceTo(pos), sc = clamp(d / 0.35, 0.5, 2.2);
-  o.bolus.scale.setScalar(sc); o.glow.scale.setScalar(clamp(d * 0.12, 0.018, 0.1));
+  const sz = st.size || 1; o.bolus.scale.setScalar(sc * sz); o.glow.scale.setScalar(clamp(d * 0.12, 0.018, 0.1) * sz);
   if (tour.playing) { tour.hist.unshift(pos.clone()); if (tour.hist.length > 26) tour.hist.pop(); }
-  for (let k = 0; k < 26; k++) { const p = tour.hist[Math.min(k, tour.hist.length - 1)] || pos; const s = 0.0048 * (1 - k / 28) * sc; _m4.makeScale(s, s, s).setPosition(p); o.trail.setMatrixAt(k, _m4); }
+  for (let k = 0; k < 26; k++) { const p = tour.hist[Math.min(k, tour.hist.length - 1)] || pos; const s = 0.0048 * (1 - k / 28) * sc * sz; _m4.makeScale(s, s, s).setPosition(p); o.trail.setMatrixAt(k, _m4); }
   o.trail.instanceMatrix.needsUpdate = true; o.trail.material.color.copy(_c1);
   if (st.peri) {
     let p = pos;
@@ -1374,12 +1537,12 @@ function updateTour(dt) {
   const time = performance.now() / 1000;
   tour.streams.forEach(s => { for (let k = 0; k < s.n; k++) { const ph = ((k / s.n) + time * 0.035 / s.L) % 1; const q = s.c.getPointAt(ph); _m4.makeTranslation(q.x, q.y, q.z); s.mesh.setMatrixAt(k, _m4); } s.mesh.instanceMatrix.needsUpdate = true; });
   if (!fly && !down && tour.playing) controls.target.lerp(pos, 0.025);
-  if (u >= 1 && tour.playing) { tour.hold += dt; if (tour.hold > 1.2) { if (tour.i < tour.def.steps.length - 1) goStep(tour.i + 1); else { tour.playing = false; $('tPlay').textContent = 'Continuar'; } } }
+  if (u >= 1 && tour.playing) { tour.hold += dt; if (tour.hold > 1.2 && !narrating()) { if (tour.i < tour.def.steps.length - 1) goStep(tour.i + 1); else { tour.playing = false; $('tPlay').textContent = 'Continuar'; } } }
 }
 function stopTour(silent) {
   document.body.classList.remove('touring'); $('tour').hidden = true;
   if (!tour.def) return;
-  clearStreams(); U.bol.value.w = 0;
+  clearStreams(); U.bol.value.w = 0; resetFX(); FX.sound = false; tour.ecg = null; narrate(null);
   const o = tour.objs; scene.remove(o.bolus, o.glow, o.trail);
   const sv = tour.saved;
   for (const k in SYS) { SYS[k].on = sv.on[k]; SYS[k].op = sv.op[k]; applyOpacity(k); syncSlider(k); }
@@ -1391,29 +1554,645 @@ function syncSlider(k) { const r = $('op-' + k); if (r) { r.value = Math.round(S
 $('tClose').onclick = () => stopTour();
 $('tPrev').onclick = () => goStep(tour.i - 1);
 $('tNext').onclick = () => { if (!tour.def) return; if (tour.i === tour.def.steps.length - 1) { tour.playing = true; $('tPlay').textContent = 'Pausar'; goStep(0); } else goStep(tour.i + 1); };
-$('tPlay').onclick = () => { if (!tour.def) return; tour.playing = !tour.playing; $('tPlay').textContent = tour.playing ? 'Pausar' : 'Continuar'; };
+$('tPlay').onclick = () => { if (!tour.def) return; tour.playing = !tour.playing; $('tPlay').textContent = tour.playing ? 'Pausar' : 'Continuar'; if (hasTTS && NARR.on) { if (tour.playing) speechSynthesis.resume(); else speechSynthesis.pause(); } };
 $('tSpeed').onclick = () => { tour.speed = tour.speed === 1 ? 2 : tour.speed === 2 ? 0.5 : 1; $('tSpeed').textContent = (tour.speed === 0.5 ? '½' : tour.speed) + '×'; };
 document.addEventListener('click', e => { const f = e.target.closest('.fig'); if (f) f.classList.toggle('big'); else document.querySelectorAll('.fig.big').forEach(x => x.classList.remove('big')); });
 document.querySelectorAll('[data-tour]').forEach(b => b.onclick = () => { stopSpinOnUse(); startTour(b.dataset.tour); });
 
 
 /* =====================================================================
+   Animação fisiológica: fases do coração, respiração e contração muscular
+   ===================================================================== */
+// Fase do ciclo cardíaco (0 = início da sístole atrial): 0–0,12 sístole atrial; 0,13 fecham as valvas AV (1ª bulha);
+// 0,18 abrem as semilunares; 0,46 fecham as semilunares (2ª bulha); 0,52 abrem as valvas AV
+const FX = { bpm: 72, ph: 0, phase: null, curPh: null, lastPh: 0, breathT: 4.2, bph: 0, breath: null, sound: false, valves: false, flex: null, flexAmt: 0, rest: true };
+const HEARTP = { atria: [], vent: [], av: [], sl: [] }, DIAPH = [];
+const smooth = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const atriaK = ph => ph < 0.12 ? Math.sin(Math.PI * ph / 0.12) : 0;
+const ventK = ph => ph < 0.12 ? 0 : ph < 0.28 ? smooth((ph - 0.12) / 0.16) : ph < 0.42 ? 1 : ph < 0.56 ? 1 - smooth((ph - 0.42) / 0.14) : 0;
+const avOpen = ph => ph >= 0.52 || ph < 0.13, slOpen = ph => ph >= 0.18 && ph < 0.46;
+const phaseName = ph => ph < 0.12 ? 'Sístole atrial' : ph < 0.18 ? 'Contração isovolumétrica' : ph < 0.46 ? 'Ejeção ventricular' : ph < 0.52 ? 'Relaxamento isovolumétrico' : 'Diástole: enchimento';
+function pivotOf(m) {
+  const u = m.userData;
+  if (!u.pv) { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); u.pv = { c: m.geometry.boundingBox.getCenter(new THREE.Vector3()), p0: m.position.clone(), s0: m.scale.clone(), q: m.quaternion.clone() }; }
+  return u.pv;
+}
+const _sv = new THREE.Vector3();
+// escala a malha em torno do próprio centro, preservando a transformação original do nó
+function scaleAbout(m, sx, sy, sz) {
+  const pv = pivotOf(m);
+  m.scale.set(pv.s0.x * sx, pv.s0.y * sy, pv.s0.z * sz);
+  _sv.set(pv.s0.x * pv.c.x * (1 - sx), pv.s0.y * pv.c.y * (1 - sy), pv.s0.z * pv.c.z * (1 - sz)).applyQuaternion(pv.q);
+  m.position.copy(pv.p0).add(_sv);
+}
+function collectFX(sys, meshes) {
+  meshes.forEach(m => {
+    const id = m.userData.id; if (!id) return; const en = DB[id].en;
+    if (sys === 'heart') {
+      if (/^(Right|Left) atrium$/.test(en)) HEARTP.atria.push(m);
+      else if (/^(Right|Left) ventricle$|papillary muscle/.test(en)) HEARTP.vent.push(m);
+      else if (/atrioventricular valve/.test(en)) HEARTP.av.push(m);
+      else if (/coronary leaflet|pulmonary valve/.test(en)) HEARTP.sl.push(m);
+    }
+    if (sys === 'muscle' && /^Diaphragm$/.test(en)) DIAPH.push(m);
+  });
+}
+let AC = null;
+// bulhas cardíacas sintetizadas (sem arquivos de áudio)
+function thump(f, dur, vol) {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume();
+    const t = AC.currentTime + 0.01, o = AC.createOscillator(), g = AC.createGain(), lp = AC.createBiquadFilter();
+    lp.type = 'lowpass'; lp.frequency.value = 260; o.type = 'triangle';
+    o.frequency.setValueAtTime(f * 1.8, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.05);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(lp); lp.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + dur + 0.05);
+  } catch (e) { /* sem áudio */ }
+}
+const crossed = (a, b, x) => b >= a ? x > a && x <= b : x > a || x <= b;
+function resetFX() {
+  if (FX.flex) FX.flex.forEach(m => scaleAbout(m, 1, 1, 1));
+  FX.bpm = 72; FX.phase = null; FX.breathT = 4.2; FX.breath = null; FX.valves = false; FX.flex = null; FX.flexAmt = 0;
+  HEARTP.av.concat(HEARTP.sl).forEach(m => m.material.emissive && m.material.emissive.set(0));
+}
+function animBody(dt) {
+  let ph = null;
+  if (FX.phase != null) ph = ((FX.phase % 1) + 1) % 1;
+  else if (state.beat) { FX.ph = (FX.ph + dt * FX.bpm / 60) % 1; ph = FX.ph; }
+  if (ph != null) {
+    const a = atriaK(ph), v = ventK(ph);
+    heartRoot.scale.setScalar(1 - v * 0.018);
+    HEARTP.atria.forEach(m => { const k = 1 - 0.1 * a; scaleAbout(m, k, k, k); });
+    HEARTP.vent.forEach(m => { const k = 1 - 0.075 * v; scaleAbout(m, k, k, k); });
+    if (FX.sound && tour.def && (ph - FX.lastPh + 1) % 1 < 0.4) { if (crossed(FX.lastPh, ph, 0.13)) thump(70, 0.17, 0.6); if (crossed(FX.lastPh, ph, 0.46)) thump(100, 0.11, 0.45); }
+    if (FX.valves) { HEARTP.av.forEach(m => m.material.emissive.setHex(avOpen(ph) ? 0x1d7a44 : 0x7a1d24)); HEARTP.sl.forEach(m => m.material.emissive.setHex(slOpen(ph) ? 0x1d7a44 : 0x7a1d24)); }
+    FX.lastPh = ph; FX.curPh = ph; FX.rest = false;
+  } else if (!FX.rest) {
+    heartRoot.scale.setScalar(1); HEARTP.atria.concat(HEARTP.vent).forEach(m => scaleAbout(m, 1, 1, 1)); FX.rest = true; FX.curPh = null;
+  }
+  let br = null;
+  if (FX.breath != null) br = FX.breath;
+  else if (state.beat) { FX.bph = (FX.bph + dt / FX.breathT) % 1; br = 0.5 - 0.5 * Math.cos(FX.bph * Math.PI * 2); }
+  if (br != null) {
+    lungRoot.scale.set(1 + br * 0.025, 1 + br * 0.035, 1 + br * 0.025);
+    DIAPH.forEach(m => { const pv = pivotOf(m); m.position.y = pv.p0.y - br * 0.012; });
+  }
+  if (FX.flex) { const k = FX.flexAmt; FX.flex.forEach(m => scaleAbout(m, 1 + 0.05 * k, 1 - 0.045 * k, 1 + 0.05 * k)); }
+  if (tour.ecg && FX.curPh != null) {
+    const e = (FX.curPh + 0.06) % 1, x = (10 + 300 * e).toFixed(1);
+    tour.ecg.cur.setAttribute('x1', x); tour.ecg.cur.setAttribute('x2', x);
+    const t = phaseName(FX.curPh) + ' · valvas AV ' + (avOpen(FX.curPh) ? 'abertas' : 'fechadas') + ' · semilunares ' + (slOpen(FX.curPh) ? 'abertas' : 'fechadas');
+    if (tour.ecg.txt.textContent !== t) tour.ecg.txt.textContent = t;
+  }
+}
+
+/* =====================================================================
+   Caminhos sobre as malhas reais (nervos, vasos): grafo de vértices + Dijkstra
+   ===================================================================== */
+const idsOfG = re => Object.keys(DB).filter(id => re.test(DB[id].en));
+function meshesOf(re, side) { const out = []; for (const id in DB) if (re.test(DB[id].en)) DB[id].meshes.forEach(m => { if (!side || !m.userData.side || m.userData.side === side) out.push(m); }); return out; }
+function vertsOf(meshes, max) {
+  const P = [], v = new THREE.Vector3(); let total = 0;
+  meshes.forEach(m => total += m.geometry.attributes.position.count);
+  const st = Math.max(1, Math.ceil(total / (max || 6000)));
+  meshes.forEach(m => { m.updateWorldMatrix(true, false); const a = m.geometry.attributes.position; for (let i = 0; i < a.count; i += st) P.push(v.fromBufferAttribute(a, i).applyMatrix4(m.matrixWorld).clone()); });
+  return P;
+}
+function extremeOf(re, side, score) { let best = null, bv = -Infinity; vertsOf(meshesOf(re, side), 4000).forEach(p => { const s = score(p); if (s > bv) { bv = s; best = p; } }); return best; }
+function snapTo(meshes, p) { let best = p, bd = Infinity; vertsOf(meshes, 4000).forEach(q => { const d = q.distanceToSquared(p); if (d < bd) { bd = d; best = q; } }); return best.clone(); }
+function meshRoute(meshes, from, to) {
+  const P = vertsOf(meshes, 6000), n = P.length;
+  if (n < 4) return [from, to];
+  const KEY = (x, y, z) => (x + 512) * 1048576 + (y + 512) * 1024 + (z + 512);
+  let r = 0.006, adj, par, find, comps;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const g = new Map(), cell = p => [Math.floor(p.x / r), Math.floor(p.y / r), Math.floor(p.z / r)];
+    for (let i = 0; i < n; i++) { const [x, y, z] = cell(P[i]), k = KEY(x, y, z); let a = g.get(k); if (!a) g.set(k, a = []); a.push(i); }
+    adj = Array.from({ length: n }, () => []); par = new Int32Array(n); for (let i = 0; i < n; i++) par[i] = i;
+    find = i => { while (par[i] !== i) i = par[i] = par[par[i]]; return i; };
+    for (let i = 0; i < n; i++) {
+      const [x, y, z] = cell(P[i]);
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) {
+        const a = g.get(KEY(x + dx, y + dy, z + dz)); if (!a) continue;
+        for (const j of a) { if (j <= i) continue; const d = P[i].distanceTo(P[j]); if (d <= r) { adj[i].push(j, d); adj[j].push(i, d); par[find(i)] = find(j); } }
+      }
+    }
+    comps = new Map(); for (let i = 0; i < n; i++) { const c = find(i); let a = comps.get(c); if (!a) comps.set(c, a = []); a.push(i); }
+    if (comps.size < n / 25) break;
+    r *= 1.6;
+  }
+  // liga componentes separados (ex.: nervo que entra no canal vertebral) pelo par de pontos mais próximo
+  const cl = [...comps.values()].filter(a => a.length >= 3), samp = cl.map(a => a.filter((_, k) => k % Math.max(1, Math.floor(a.length / 40)) === 0));
+  for (let a = 0; a < cl.length; a++) for (let b = a + 1; b < cl.length; b++) {
+    let bi = -1, bj = -1, bd = 0.09;
+    for (const i of samp[a]) for (const j of samp[b]) { const d = P[i].distanceTo(P[j]); if (d < bd) { bd = d; bi = i; bj = j; } }
+    if (bi >= 0) { adj[bi].push(bj, bd * 3); adj[bj].push(bi, bd * 3); }
+  }
+  const nearest = p => { let b = 0, bd = Infinity; for (let i = 0; i < n; i++) { const d = P[i].distanceToSquared(p); if (d < bd) { bd = d; b = i; } } return b; };
+  const s = nearest(from), t = nearest(to);
+  const dist = new Float64Array(n).fill(Infinity), prev = new Int32Array(n).fill(-1), H = [];
+  const push = (d, i) => { H.push([d, i]); let k = H.length - 1; while (k > 0) { const p = (k - 1) >> 1; if (H[p][0] <= H[k][0]) break; [H[p], H[k]] = [H[k], H[p]]; k = p; } };
+  const pop = () => { const top = H[0], last = H.pop(); if (H.length) { H[0] = last; let k = 0; for (;;) { const l = 2 * k + 1, rr = l + 1; let m = k; if (l < H.length && H[l][0] < H[m][0]) m = l; if (rr < H.length && H[rr][0] < H[m][0]) m = rr; if (m === k) break; [H[m], H[k]] = [H[k], H[m]]; k = m; } } return top; };
+  dist[s] = 0; push(0, s);
+  while (H.length) { const [d, i] = pop(); if (d > dist[i]) continue; if (i === t) break; const a = adj[i]; for (let k = 0; k < a.length; k += 2) { const j = a[k], nd = d + a[k + 1]; if (nd < dist[j]) { dist[j] = nd; prev[j] = i; push(nd, j); } } }
+  if (s !== t && prev[t] < 0) return [from, to];
+  const idx = []; for (let k = t; k >= 0; k = prev[k]) idx.push(k); idx.reverse();
+  // suaviza o zigue-zague dos vértices da superfície e reamostra a cada 4 mm
+  const raw = idx.map(i => P[i]), sm = raw.map((p, i) => { const c = new THREE.Vector3(); let w = 0; for (let k = -4; k <= 4; k++) { const q = raw[clamp(i + k, 0, raw.length - 1)]; c.add(q); w++; } return c.divideScalar(w); });
+  const out = [from.clone()]; let acc = 0;
+  for (let i = 1; i < sm.length; i++) { acc += sm[i].distanceTo(sm[i - 1]); if (acc >= 0.004) { out.push(sm[i]); acc = 0; } }
+  out.push(to.clone());
+  return out;
+}
+
+/* =====================================================================
+   Novos percursos: circulação, coração, ar, nervos, sentidos, hormônios
+   ===================================================================== */
+const TOUR_NEED = {
+  comida: ['digest', 'vein', 'heart', 'skeleton', 'skin'],
+  agua: ['digest', 'vein', 'artery', 'heart', 'resp', 'urinary', 'endocrine', 'skeleton', 'skin'],
+  hemacia: ['heart', 'artery', 'vein', 'resp', 'skeleton', 'skin'],
+  coracao: ['heart', 'artery', 'vein', 'resp', 'skin'],
+  ar: ['resp', 'digest', 'muscle', 'heart', 'artery', 'vein', 'skeleton', 'skin'],
+  reflexo: ['nervous', 'muscle', 'skeleton', 'skin'],
+  dor: ['nervous', 'muscle', 'skeleton', 'skin'],
+  visao: ['sense', 'nervous', 'skin'],
+  audicao: ['sense', 'nervous', 'skeleton', 'skin'],
+  insulina: ['digest', 'vein', 'artery', 'heart', 'muscle', 'resp', 'skeleton', 'skin'],
+  adrenalina: ['nervous', 'endocrine', 'urinary', 'vein', 'artery', 'heart', 'resp', 'skeleton', 'skin']
+};
+const TOUR_BUILD = {};
+(function () {
+  const P = (n, s) => cOf(n, s) || V(0, 1, 0);
+  const off = (p, x, y, z) => p.clone().add(V(x, y, z));
+  const topOf = a => a.reduce((p, q) => p.y > q.y ? p : q, a[0] || V(0, 1, 0)), botOf = a => a.reduce((p, q) => p.y < q.y ? p : q, a[0] || V(0, 1, 0));
+  const ids = re => idsOfG(re);
+  const C = { art: '#ff3b3b', ven: '#6a2a8a', o2: '#9fe0ff', co2: '#b8c0cc', nerve: '#ffe46b', motor: '#ffa24a', glu: '#ffd25a', ins: '#7fe3a0', adr: '#c08cff', luz: '#fff2b0', som: '#8fd3ff' };
+  const ctxBy = rules => d => rules.some(([sys, re]) => d.sys === sys && (!re || re.test(d.en)));
+  const bonesTrunk = /Vertebra|rib$|sternum|Sacrum|Hip bone|Coccyx/i;
+  const heartVessels = () => {
+    const LV = P('Left ventricle'), RA = P('Right atrium'), RV = P('Right ventricle'), LA = P('Left atrium');
+    const aoAsc = Pth('Ascending aorta'), aoT = Pth('Thoracic aorta'), aoA = Pth('Abdominal aorta'), ptrunk = Pth('Pulmonary trunk'), lpa = Pth('Left pulmonary artery'), lpv = Pth('Left superior pulmonary vein');
+    const ivcA = Pth('Inferior vena cava (abdominal part)'), ivcT = Pth('Inferior vena cava (thoracic part)'), svc = Pth('Superior vena cava');
+    const arch = aoAsc.length && aoT.length ? meshRoute(meshesOf(/^Aortic arch$/), topOf(aoAsc), topOf(aoT)) : [];
+    return { LV, RA, RV, LA, aoAsc, aoT, aoA, ptrunk, lpa, lpv, ivcA, ivcT, svc, arch, lung: P('Superior lobe of left lung') };
+  };
+  // aorta abdominal → ilíacas → femoral (perna esquerda), sobre as malhas reais
+  const legArtery = h => { const low = extremeOf(/^Femoral artery$/, 1, v => -v.y) || V(0.07, 0.6, 0.03); return { low, pts: meshRoute(meshesOf(/^(Common iliac artery|External iliac artery|Femoral artery)$/, 1), botOf(h.aoA), low) }; };
+
+  TOUR_BUILD.hemacia = () => {
+    const h = heartVessels(), leg = legArtery(h);
+    const lowV = extremeOf(/^Femoral vein$/, 1, v => -v.y) || off(leg.low, -0.004, 0, 0);
+    const capil = [leg.low, off(leg.low.clone().lerp(lowV, 0.3), 0.012, -0.006, -0.004), off(leg.low.clone().lerp(lowV, 0.7), 0.012, -0.004, -0.006), lowV];
+    const veins = meshRoute(meshesOf(/^(Femoral vein|External iliac vein|Common iliac vein)$/, 1), lowV, botOf(h.ivcA));
+    return {
+      name: 'Viagem de uma hemácia', total: 'Uma volta completa pelo corpo leva cerca de 1 minuto em repouso; o coração bombeia uns 5 litros de sangue por minuto',
+      ctx: ctxBy([['heart'], ['resp', /lung|Trachea|main bronchus/], ['artery', /aorta|Aortic arch|Pulmonary trunk|pulmonary artery|iliac artery|Femoral artery|Brachiocephalic|carotid|subclavian/i], ['vein', /vena cava|pulmonary vein|iliac vein|Femoral vein|brachiocephalic vein/i], ['skeleton', /Vertebra|rib$|sternum|Sacrum|Hip bone|Femur/i], ['skin']]),
+      dim: { skeleton: 0.35, resp: 0.25, heart: 0.6 },
+      steps: [
+        { t: 'Partida: ventrículo esquerdo', time: '0,3 s (uma contração)', hi: ids(/^(Left ventricle|Ascending aorta)$/), path: chain([[h.LV], { p: h.aoAsc, up: true }]), c: [C.art, C.art], view: V(0.3, 0.15, 1), dur: 5,
+          txt: 'Acompanhe uma hemácia, uma das cerca de 25 trilhões que você tem. Ela não tem núcleo e é cheia de hemoglobina, a proteína que carrega o oxigênio. O ventrículo esquerdo, o mais forte do coração, a lança na aorta com pressão de cerca de 120 mmHg.' },
+        { t: 'Aorta: a grande artéria', time: 'alguns segundos', hi: ids(/^(Ascending aorta|Aortic arch|Thoracic aorta|Abdominal aorta)$/), path: chain([[topOf(h.aoAsc)], h.arch, { p: h.aoT, up: false }, { p: h.aoA, up: false }]), c: [C.art, C.art], view: V(0.6, 0.1, 1), dur: 8,
+          txt: 'A aorta tem cerca de 2,5 cm de diâmetro. Ela faz um arco atrás do coração, de onde saem as artérias da cabeça e dos braços, e desce junto à coluna. Suas paredes elásticas se esticam a cada batimento e devolvem a energia, mantendo o sangue andando entre um batimento e outro.' },
+        { t: 'Artérias da perna', time: 'alguns segundos', hi: ids(/^(Common iliac artery|External iliac artery|Femoral artery)$/), path: chain([leg.pts]), c: [C.art, C.art], view: V(0.4, 0.05, 1), dur: 7,
+          txt: 'Na altura do umbigo, a aorta se divide nas artérias ilíacas comuns. A hemácia segue pela ilíaca externa até a artéria femoral, cujo pulso se sente na virilha. As artérias vão se ramificando em arteríolas, que controlam quanto sangue cada tecido recebe.' },
+        { t: 'Capilares: entrega de oxigênio', time: 'cerca de 1 segundo', hi: ids(/^(Femoral artery|Femoral vein)$/), path: chain([capil]), c: [C.art, C.ven], view: V(0.5, 0.05, 1), dur: 6, fig: 'capilar', r: 0.06,
+          txt: 'Nos capilares, tubos tão finos que as hemácias passam em fila e se dobram, ocorre a troca. O oxigênio sai da hemoglobina para as células do músculo e o gás carbônico entra no sangue (a maior parte dissolvido no plasma como bicarbonato). Em repouso, a hemácia entrega só cerca de 25% do oxigênio que carrega; no exercício, bem mais.' },
+        { t: 'Veias: a volta', time: '20 a 30 segundos', hi: ids(/^(Femoral vein|External iliac vein|Common iliac vein|Inferior vena cava.*)$/), path: chain([veins, { p: h.ivcA, up: true }, { p: h.ivcT, up: true }, [h.RA]]), c: [C.ven, C.ven], view: V(-0.3, 0.05, 1), dur: 9,
+          txt: 'Agora pobre em oxigênio e mais escuro, o sangue volta pelas veias com pressão baixa. Válvulas nas veias impedem que ele desça de novo, e a contração dos músculos da panturrilha funciona como uma bomba. Pela veia cava inferior, a hemácia chega ao átrio direito.' },
+        { t: 'Coração direito', time: 'menos de 1 segundo', hi: ids(/^(Right atrium|Right ventricle|Pulmonary trunk)$/), path: chain([[h.RA, h.RV], { p: h.ptrunk, up: true }]), c: [C.ven, C.ven], view: V(0.2, 0.1, 1), dur: 5,
+          txt: 'Do átrio direito ela passa pela valva tricúspide ao ventrículo direito, que a bombeia para o tronco pulmonar. A pressão aqui é bem menor que na aorta, cerca de 25 mmHg, o suficiente para chegar aos pulmões, que ficam logo ao lado.' },
+        { t: 'Pulmões: troca gasosa', time: 'cerca de 0,75 s no capilar', hi: ids(/^(Pulmonary trunk|Left pulmonary artery|Superior lobe of left lung|Left superior pulmonary vein)$/), path: chain([[topOf(h.ptrunk)], h.lpa, [h.lung], h.lpv]), c: [C.ven, C.art], view: V(0.3, 0.1, 1), dur: 8, fig: 'alveolo',
+          txt: 'Nos capilares em volta dos alvéolos, o gás carbônico sai para ser expirado e o oxigênio se liga à hemoglobina. A hemácia fica cerca de 0,75 segundo no capilar, mas satura em um terço desse tempo. Rico em oxigênio, o sangue volta a ser vermelho-vivo e segue pelas veias pulmonares.' },
+        { t: 'Volta ao coração esquerdo', time: 'menos de 1 segundo', hi: ids(/^(Left atrium|Left ventricle|Left superior pulmonary vein)$/), path: chain([h.lpv.length ? [h.lpv[h.lpv.length - 1]] : [], [h.LA, h.LV]]), c: [C.art, C.art], view: V(0.3, 0.1, 1), dur: 5,
+          txt: 'Pelo átrio esquerdo e pela valva mitral, a hemácia volta ao ventrículo esquerdo e o ciclo recomeça. Ela vive cerca de 120 dias e dá centenas de milhares de voltas; depois é desmontada no baço e no fígado, e o ferro é reaproveitado. A medula óssea produz uns 2 milhões de hemácias novas por segundo.' }
+      ]
+    };
+  };
+
+  TOUR_BUILD.coracao = () => {
+    const h = heartVessels(), win = (a, b) => (ue) => { FX.phase = a + (b - a) * ue; };
+    const enter = () => { FX.valves = true; };
+    const rightFill = chain([{ p: h.svc, up: false }, [h.RA, h.RV]]), leftFill = chain([h.lpv, [h.LA, h.LV]]);
+    return {
+      name: 'Ciclo cardíaco', sound: true, total: 'Em repouso o ciclo inteiro dura cerca de 0,8 s (75 batimentos por minuto); cada batimento lança uns 70 ml de sangue',
+      ctx: ctxBy([['heart'], ['artery', /^(Ascending aorta|Aortic arch|Pulmonary trunk|Bifurcation of pulmonary trunk|Left pulmonary artery|Right pulmonary artery|Brachiocephalic trunk)$/], ['vein', /vena cava|pulmonary vein/i], ['skin']]),
+      dim: { heart: 0.32, artery: 0.5, vein: 0.5, skin: 0.12 },
+      after: () => HEARTP.av.concat(HEARTP.sl).forEach(m => { m.material.transparent = false; m.material.opacity = 1; m.material.depthWrite = true; m.material.needsUpdate = true; }),
+      steps: [
+        { t: 'Diástole: o coração se enche', time: 'cerca de 0,4 s', hi: ids(/^(Right atrium|Left atrium|Right ventricle|Left ventricle)$/), path: rightFill, c: [C.ven, C.ven], view: V(0.25, 0.1, 1), dur: 7, r: 0.085, enter, tick: win(0.52, 0.99), fig: ecgFig,
+          streams: [{ c: leftFill, color: C.art, n: 18 }],
+          txt: 'O coração relaxa. O sangue das veias cavas enche o átrio e o ventrículo direitos; o das veias pulmonares, o lado esquerdo. As valvas tricúspide e mitral estão abertas (verde) e as valvas aórtica e pulmonar, fechadas (vermelho). Cerca de 70 a 80% do enchimento acontece assim, sem esforço. A animação está bem mais lenta que o real.' },
+        { t: 'Sístole atrial', time: 'cerca de 0,1 s', hi: ids(/^(Right atrium|Left atrium)$/), path: chain([[h.RA, h.RV]]), c: [C.ven, C.ven], view: V(0.25, 0.1, 1), dur: 5, r: 0.085, enter, tick: win(0, 0.12), fig: ecgFig,
+          streams: [{ c: chain([[h.LA, h.LV]]), color: C.art, n: 14 }],
+          txt: 'O nó sinusal, o marca-passo natural no átrio direito, dispara: no ECG é a onda P. Os átrios se contraem e completam o enchimento dos ventrículos com os últimos 20 a 30%.' },
+        { t: 'Contração isovolumétrica: 1ª bulha, “tum”', time: 'cerca de 0,05 s', hi: ids(/atrioventricular valve|^(Right ventricle|Left ventricle)$/), path: chain([[h.RV, off(h.RV, 0.004, 0.006, 0)]]), c: [C.ven, C.ven], view: V(0.25, 0.1, 1), dur: 5, r: 0.085, enter, tick: win(0.12, 0.18), fig: ecgFig,
+          txt: 'O impulso chega aos ventrículos (complexo QRS) e eles começam a se contrair. A pressão sobe e fecha as valvas tricúspide e mitral: esse fechamento é o primeiro som, o “tum”. Por um instante, todas as valvas estão fechadas e o sangue fica preso, sendo comprimido.' },
+        { t: 'Ejeção', time: 'cerca de 0,27 s', hi: ids(/coronary leaflet|pulmonary valve|^(Pulmonary trunk|Ascending aorta)$/), path: chain([[h.RV], { p: h.ptrunk, up: true }]), c: [C.ven, C.ven], view: V(0.25, 0.1, 1), dur: 7, r: 0.085, enter, tick: win(0.18, 0.46), fig: ecgFig,
+          streams: [{ c: chain([[h.LV], { p: h.aoAsc, up: true }]), color: C.art, n: 18 }],
+          txt: 'Quando a pressão dos ventrículos supera a das artérias, abrem-se as valvas pulmonar e aórtica. O ventrículo esquerdo lança cerca de 70 ml na aorta (pressão de ~120 mmHg) e o direito, o mesmo volume no tronco pulmonar (~25 mmHg). A onda T do ECG marca a recuperação elétrica dos ventrículos.' },
+        { t: 'Relaxamento: 2ª bulha, “tá”', time: 'cerca de 0,08 s', hi: ids(/coronary leaflet|pulmonary valve/), path: chain([[topOf(h.ptrunk), off(topOf(h.ptrunk), 0, 0.004, 0)]]), c: [C.ven, C.ven], view: V(0.25, 0.1, 1), dur: 5, r: 0.085, enter, tick: win(0.46, 0.52), fig: ecgFig,
+          txt: 'Os ventrículos relaxam, a pressão cai e o sangue tenta voltar: as valvas aórtica e pulmonar se fecham. É o segundo som, o “tá”. Logo depois as valvas tricúspide e mitral se abrem e o enchimento recomeça.' },
+        { t: 'Em tempo real', time: '0,8 s por batimento', hi: ids(/atrioventricular valve|coronary leaflet|pulmonary valve/), path: chain([[h.RA, h.RV], { p: h.ptrunk, up: true }]), c: [C.ven, C.ven], view: V(0.25, 0.1, 1), dur: 12, r: 0.085, enter, fig: ecgFig,
+          streams: [{ c: chain([[h.LA, h.LV], { p: h.aoAsc, up: true }]), color: C.art, n: 18 }],
+          txt: 'Agora na velocidade real, 72 vezes por minuto: “tum-tá, tum-tá”. Ligue o som para ouvir as bulhas. Em um dia o coração bate cerca de 100 mil vezes e bombeia uns 7 mil litros.' }
+      ]
+    };
+  };
+
+  TOUR_BUILD.ar = () => {
+    const h = heartVessels();
+    const mucosa = P('Mucosa of nasal cavity');
+    const nostril = extremeOf(/^Mucosa of nasal cavity$/, 0, v => v.z * 2 - v.y) || off(mucosa, 0, -0.012, 0.025);
+    const naso = Pth('Nasopharynx'), trach = Pth('Trachea'), lmb = Pth('Left main bronchus');
+    const epi = P('Epiglottis'), lobe = P('Inferior lobe of left lung');
+    const inN = chain([[off(nostril, 0, -0.008, 0.03), nostril, mucosa], naso.length ? [topOf(naso)] : []]);
+    const inP = chain([{ p: naso, up: false }, [V(0, 1.535, 0.013), V(0, 1.512, 0.015), off(epi, 0, -0.012, -0.007)], trach.length ? [topOf(trach)] : []]);
+    const inT = chain([{ p: trach, up: false }]);
+    const inB = chain([trach.length ? [botOf(trach)] : [], lmb, [lobe]]);
+    const outPts = [].concat(inB.getSpacedPoints(30).reverse(), inT.getSpacedPoints(20).reverse(), inP.getSpacedPoints(30).reverse(), inN.getSpacedPoints(20).reverse());
+    const br = (a, b) => ue => { FX.breath = a + (b - a) * ue; };
+    const hiAir = ids(/^(Mucosa of nasal cavity|Nasopharynx|Oropharynx|Laryngopharynx|Epiglottis|Trachea|Left main bronchus|Right main bronchus)$/);
+    return {
+      name: 'Caminho do ar', total: 'Em repouso: 12 a 20 respirações por minuto, cerca de 500 ml por respiração (6 a 8 litros de ar por minuto)',
+      ctx: ctxBy([['resp'], ['digest', /pharynx/i], ['muscle', /^(Diaphragm|External intercostal muscles|Internal intercostal muscles)$/], ['heart'], ['artery', /Pulmonary trunk|pulmonary artery/i], ['vein', /pulmonary vein/i], ['skeleton', /rib$|sternum|Vertebra (C|T)|Thyroid cartilage|Cricoid|Epiglott/i], ['skin']]),
+      dim: { resp: 0.38, digest: 0.4, muscle: 0.55, heart: 0.5, skeleton: 0.3 },
+      steps: [
+        { t: 'Nariz: filtrar, aquecer, umedecer', time: 'cerca de 1 segundo', hi: ids(/^Mucosa of nasal cavity$/), path: inN, c: [C.o2, C.o2], view: V(0.9, 0.1, 0.6), dur: 6, r: 0.06, tick: br(0, 0.2),
+          txt: 'O diafragma começou a contrair e o ar entra pelas narinas. Os pelos e o muco retêm poeira e micróbios; as conchas nasais, cheias de vasos, aquecem o ar perto de 37 °C e o umedecem. Respirar pela boca pula essa etapa.' },
+        { t: 'Faringe e laringe', time: 'frações de segundo', hi: ids(/^(Nasopharynx|Oropharynx|Epiglottis|Thyroid cartilage)$/), path: inP, c: [C.o2, C.o2], view: V(1, 0.1, 0.4), dur: 6, r: 0.07, tick: br(0.2, 0.4),
+          txt: 'O ar cruza a faringe, o mesmo caminho da comida, e entra na laringe, onde ficam as pregas vocais: é a vibração delas, com o ar saindo, que produz a voz. A epiglote fica aberta para respirar e fecha ao engolir.' },
+        { t: 'Traqueia', time: 'frações de segundo', hi: ids(/^Trachea$/), path: inT, c: [C.o2, C.o2], view: V(1, 0.1, 0.5), dur: 5, tick: br(0.4, 0.6),
+          txt: 'A traqueia tem uns 10 a 12 cm e de 16 a 20 anéis de cartilagem em forma de C, que a mantêm aberta. Seu revestimento tem cílios que empurram o muco, com a sujeira presa nele, para cima, até a faringe: a “escada rolante” mucociliar.' },
+        { t: 'Brônquios', time: 'frações de segundo', hi: ids(/main bronchus|lobar bronchus/), path: inB, c: [C.o2, C.o2], view: V(0.3, 0.1, 1), dur: 6, tick: br(0.6, 0.85),
+          txt: 'Na altura da 4ª ou 5ª vértebra torácica, a traqueia se divide nos brônquios principais. O direito é mais curto, largo e vertical, por isso objetos aspirados costumam cair nele. As vias aéreas se dividem cerca de 23 vezes até os bronquíolos e alvéolos.' },
+        { t: 'Diafragma: o motor da respiração', time: 'cerca de 2 s de inspiração', hi: ids(/^(Diaphragm|External intercostal muscles)$/), path: chain([[lobe, off(lobe, 0, -0.03, 0)]]), c: [C.o2, C.o2], view: V(0.6, 0, 1), dur: 6, r: 0.16, tick: br(0.85, 1),
+          txt: 'Quem puxa o ar é o diafragma: ao contrair, ele desce de 1 a 2 cm (até 10 cm numa inspiração profunda) e os intercostais externos levantam as costelas. O tórax aumenta, a pressão dentro dos pulmões fica um pouco menor que a do ar e o ar entra.' },
+        { t: 'Alvéolos: troca gasosa', time: 'cerca de 0,25 s para saturar', hi: ids(/^(Inferior lobe of left lung|Superior lobe of left lung|Left superior pulmonary vein|Left atrium)$/), path: chain([[lobe], h.lpv, [h.LA]]), c: [C.o2, C.art], view: V(0.3, 0.1, 1), dur: 7, fig: 'alveolo', tick: () => { FX.breath = 1; },
+          txt: 'O oxigênio atravessa a parede finíssima dos alvéolos e entra no sangue, que chega pobre em oxigênio; o gás carbônico faz o caminho inverso. Tudo por difusão, do lado de maior para o de menor concentração. O sangue oxigenado vai pelas veias pulmonares ao coração esquerdo.' },
+        { t: 'Expiração', time: 'cerca de 2 a 3 segundos', hi: hiAir, path: chain([outPts]), c: [C.co2, C.co2], view: V(0.9, 0.1, 0.6), dur: 9, tick: br(1, 0),
+          txt: 'Em repouso, expirar é passivo: o diafragma relaxa, os pulmões elásticos voltam ao tamanho e o ar sai pelo mesmo caminho, levando o gás carbônico. O ar expirado ainda tem cerca de 16% de oxigênio, contra 21% no ar ambiente, por isso a respiração boca a boca funciona.' }
+      ]
+    };
+  };
+
+  TOUR_BUILD.reflexo = () => {
+    const S = -1, knee = off(P('Patella', S), 0, -0.035, 0.014), quad = P('Rectus femoris muscle', S);
+    const cordM = meshesOf(/^(White matter of spinal cord|Cauda equina)$/), nerveM = meshesOf(/^(Femoral nerve|Anterior cutaneous branches of femoral nerve)$/, S).concat(cordM);
+    const cordPt = snapTo(meshesOf(/^White matter of spinal cord$/), V(0, P('Vertebra T12').y + 0.01, P('White matter of spinal cord').z));
+    const up = meshRoute(nerveM, knee, cordPt), down = meshRoute(nerveM, cordPt, quad);
+    const quads = meshesOf(/^(Rectus femoris muscle|Vastus (lateralis|medialis|intermedius) muscle)$/, S);
+    const flex = ue => { FX.flex = quads; FX.flexAmt = Math.sin(Math.PI * clamp(ue * 1.4, 0, 1)); };
+    return {
+      name: 'Reflexo patelar', total: 'Todo o reflexo leva de 30 a 50 milésimos de segundo, sem passar pelo cérebro',
+      ctx: ctxBy([['nervous', /Femoral nerve|femoral nerve|spinal cord|Cauda equina|Spinal ganglion/], ['muscle', /^(Rectus femoris muscle|Vastus (lateralis|medialis|intermedius) muscle)$/], ['skeleton', /Femur|Patella|Tibia|Fibula|Hip bone|Sacrum|Vertebra (T1[0-2]|L)/], ['skin']]),
+      dim: { muscle: 0.45, skeleton: 0.4, skin: 0.12 },
+      steps: [
+        { t: 'O martelo bate no tendão', time: 'instante zero', hi: ids(/^Patella$/), path: chain([[off(knee, 0, 0.01, 0.06), knee]]), c: ['#ffffff', C.nerve], view: V(0.7, 0.1, 1), dur: 3, r: 0.07, size: 0.6,
+          txt: 'O médico bate no tendão logo abaixo da patela. Isso estica de leve o quadríceps, e receptores dentro do músculo, os fusos musculares, detectam o estiramento.' },
+        { t: 'O sinal sobe pelo nervo femoral', time: 'cerca de 10 ms', hi: ids(/^(Femoral nerve|Cauda equina)$/), path: chain([up]), c: [C.nerve, C.nerve], view: V(0.8, 0.1, 1), dur: 7, size: 0.6,
+          txt: 'O fuso dispara impulsos por fibras sensitivas grossas e mielinizadas, das mais rápidas do corpo (70 a 120 m/s). Elas sobem pelo nervo femoral, passam pelo gânglio da raiz dorsal e entram na medula pelas raízes de L2 a L4, que descem pelo canal vertebral até essa altura.' },
+        { t: 'Medula: uma única sinapse', time: 'menos de 1 ms', hi: ids(/horn of spinal cord|^White matter of spinal cord$/), path: chain([[off(cordPt, 0, 0.003, -0.004), cordPt, off(cordPt, 0, -0.003, 0.004)]]), c: [C.nerve, C.motor], view: V(0.9, 0.1, -0.6), dur: 5, r: 0.05, size: 0.5,
+          txt: 'Na medula, a fibra sensitiva faz sinapse direto com o neurônio motor no corno anterior. É um reflexo monossináptico, o mais simples do corpo. Ao mesmo tempo, um interneurônio inibe os músculos de trás da coxa, para não atrapalharem o movimento.' },
+        { t: 'A ordem desce ao quadríceps', time: 'cerca de 10 ms', hi: ids(/^Femoral nerve$/), path: chain([down]), c: [C.motor, C.motor], view: V(0.8, 0.1, 1), dur: 7, size: 0.6,
+          txt: 'O neurônio motor manda o impulso de volta pelo mesmo nervo femoral, agora em fibras motoras, até as fibras do quadríceps.' },
+        { t: 'O quadríceps contrai e a perna chuta', time: '30 a 50 ms no total', hi: ids(/^(Rectus femoris muscle|Vastus (lateralis|medialis|intermedius) muscle)$/), path: chain([[quad, knee]]), c: [C.motor, C.motor], view: V(0.7, 0.1, 1), dur: 5, r: 0.14, tick: flex,
+          txt: 'O quadríceps se contrai e estende o joelho: o chute. Tudo acontece antes de você perceber a batida. Os médicos testam esse reflexo para verificar os nervos e os segmentos L2 a L4 da medula.' }
+      ]
+    };
+  };
+
+  TOUR_BUILD.dor = () => {
+    const S = -1, tip = extremeOf(/^Distal phalanx of second finger of hand$/, S, v => -v.y) || P('Distal phalanx of second finger of hand', S);
+    const cord = meshesOf(/^White matter of spinal cord$/), cordC = snapTo(cord, V(0, P('Vertebra C6').y - 0.012, P('Vertebra C6').z - 0.012));
+    const armM = meshesOf(/median nerve|^Median nerve$|brachial plexus/, S).concat(cord);
+    const up = meshRoute(armM, tip, cordC);
+    const biceps = P('Long head of biceps brachii', S), wd = meshRoute(meshesOf(/brachial plexus|^Musculocutaneous nerve$/, S).concat(cord), cordC, biceps);
+    const cordTop = extremeOf(/^White matter of spinal cord$/, 0, v => v.y) || V(0, 1.53, -0.02);
+    const asc = meshRoute(cord, cordC, cordTop);
+    const thal = P('Thalamus', 1), s1 = off(P('Postcentral gyrus', 1), 0.012, -0.012, 0);
+    const bic = meshesOf(/biceps brachii/, S);
+    return {
+      name: 'Mão no fogo: reflexo e dor', total: 'A mão se afasta em cerca de 0,1 s, antes de a dor ser sentida: o reflexo não depende do cérebro',
+      ctx: ctxBy([['nervous', /median nerve|Median nerve|brachial plexus|Musculocutaneous|spinal cord|Medulla|Pons|Midbrain|Thalamus|Postcentral gyrus|Precentral gyrus|Insula/], ['muscle', /biceps brachii/], ['skeleton', /Humerus|Radius|Ulna|phalanx of .* hand|metacarpal|Vertebra C|Scapula|Clavicle/], ['skin']]),
+      dim: { muscle: 0.5, skeleton: 0.4, skin: 0.12 },
+      steps: [
+        { t: 'Calor no dedo: nociceptores', time: 'instante zero', hi: ids(/^Distal phalanx of second finger of hand$/), path: chain([[off(tip, 0, -0.03, 0.012), tip]]), c: ['#ff7a3a', C.nerve], view: V(0.6, 0.1, 1), dur: 4, r: 0.06, size: 0.6,
+          txt: 'A ponta do dedo encosta numa panela quente. Terminações nervosas livres, os nociceptores, têm canais que se abrem acima de uns 43 °C e disparam impulsos.' },
+        { t: 'O sinal sobe pelo nervo mediano', time: 'dezenas de milissegundos', hi: ids(/median nerve|^Median nerve$|brachial plexus/), path: chain([up]), c: [C.nerve, C.nerve], view: V(0.5, 0.1, 1), dur: 8, size: 0.6,
+          txt: 'O impulso percorre o nervo mediano e o plexo braquial até a medula cervical. Há dois tipos de fibra: as Aδ, finas e mielinizadas (5 a 30 m/s), levam a dor aguda e localizada; as C, sem mielina (0,5 a 2 m/s), trazem a dor em queimação que vem depois.' },
+        { t: 'Reflexo de retirada, na medula', time: 'cerca de 0,05 s', hi: ids(/^Musculocutaneous nerve$|biceps brachii/), path: chain([wd]), c: [C.motor, C.motor], view: V(0.5, 0.1, 1), dur: 6, size: 0.6, tick: ue => { FX.flex = bic; FX.flexAmt = smooth(ue * 1.5); },
+          txt: 'Na própria medula, interneurônios ativam os neurônios motores dos flexores. O bíceps contrai e o braço puxa a mão para longe, sem esperar o cérebro.' },
+        { t: 'A via da dor sobe ao tálamo', time: 'dezenas de milissegundos', hi: ids(/^White matter of spinal cord$|Medulla|^Pons$|Midbrain|Thalamus/), path: chain([asc, [P('Medulla oblongata', 1), P('Pons', 1), P('Midbrain', 1), thal]]), c: [C.nerve, C.nerve], view: V(0.9, 0.1, 0.4), dur: 8, size: 0.6,
+          txt: 'Ao mesmo tempo, outro neurônio cruza para o lado oposto da medula e sobe pelo trato espinotalâmico até o tálamo. Por isso a mão direita é sentida pelo lado esquerdo do cérebro.' },
+        { t: 'Córtex: você sente a dor', time: 'cerca de 0,1 a 0,2 s', hi: ids(/Postcentral gyrus|Thalamus/), path: chain([[thal, s1]]), c: [C.nerve, '#ff7a3a'], view: V(0.6, 0.4, 0.6), dur: 6, r: 0.07, size: 0.6,
+          txt: 'Do tálamo, o sinal vai ao giro pós-central, o córtex somatossensorial, que diz onde dói e quão forte. Outras áreas, como a ínsula e o giro do cíngulo, dão o lado emocional da dor. Quando você percebe a queimadura, a mão já está longe.' }
+      ]
+    };
+  };
+
+  TOUR_BUILD.visao = () => {
+    const S = -1, cor = P('Cornea', S), lens = P('Lens', S), vit = P('Vitreous body', S);
+    const ret = extremeOf(/^Retina$/, S, v => -v.z) || off(vit, 0, 0, -0.012);
+    const on = P('Optic nerve (II)', S), chi = P('Optic chiasm', S), tr = P('Optic tract', S), lgn = P('Lateral geniculate body', S), v1 = P('Calcarine sulcus', S);
+    const chi2 = P('Optic chiasm', 1), tr2 = P('Optic tract', 1), lgn2 = P('Lateral geniculate body', 1);
+    const rad = [lgn, V(lgn.x * 1.8, lgn.y + 0.003, lgn.z - 0.02), V(v1.x * 1.6, v1.y - 0.002, v1.z + 0.012), v1];
+    return {
+      name: 'Visão: da luz ao cérebro', total: 'Da luz que entra no olho à imagem percebida: cerca de 0,1 a 0,15 s',
+      ctx: ctxBy([['sense', /Cornea|Lens|Iris|Retina|Vitreous|Sclera|segment of eyeball|chamber/i], ['nervous', /Optic|geniculate|Calcarine|Lingual gyrus|Cuneus|Thalamus/], ['skin']]),
+      dim: { skin: 0.1, sense: 0.55 },
+      steps: [
+        { t: 'Córnea: a primeira lente', time: 'instantâneo', hi: ids(/^Cornea$/), path: chain([[off(cor, 0, 0, 0.06), cor]]), c: [C.luz, C.luz], view: V(0.8, 0.15, 1), dur: 4, r: 0.035, size: 0.35,
+          txt: 'A luz refletida pelos objetos entra no olho pela córnea, transparente e curva. Ela faz cerca de dois terços de todo o foco do olho.' },
+        { t: 'Pupila e cristalino', time: 'instantâneo', hi: ids(/^(Iris|Lens)$/), path: chain([[cor, lens]]), c: [C.luz, C.luz], view: V(0.9, 0.15, 0.7), dur: 4, r: 0.03, size: 0.3,
+          txt: 'A íris regula o tamanho da pupila, de 2 a 8 mm, conforme a luz. O cristalino faz o ajuste fino: muda de formato para focar perto ou longe (acomodação), capacidade que diminui depois dos 40 anos.' },
+        { t: 'Retina: luz vira sinal elétrico', time: 'milissegundos', hi: ids(/^(Retina|Vitreous body)$/), path: chain([[lens, vit, ret]]), c: [C.luz, C.nerve], view: V(1, 0.15, 0.2), dur: 6, r: 0.03, size: 0.3, fig: 'olho',
+          txt: 'A luz atravessa o humor vítreo e forma uma imagem invertida na retina. Os bastonetes funcionam com pouca luz; os cones, concentrados na fóvea, veem cores e detalhes. Eles convertem a luz em sinais elétricos.' },
+        { t: 'Nervo óptico', time: 'milissegundos', hi: ids(/^(Optic nerve \(II\)|Optic chiasm)$/), path: chain([[ret, on, chi]]), c: [C.nerve, C.nerve], view: V(0.6, 0.9, 0.3), dur: 5, r: 0.04, size: 0.35,
+          txt: 'Cerca de 1 milhão de fibras saem pelo nervo óptico. Onde ele sai não há receptores: é o ponto cego, que o cérebro preenche sem você perceber.' },
+        { t: 'Quiasma: metade das fibras cruza', time: 'milissegundos', hi: ids(/^(Optic chiasm|Optic tract|Lateral geniculate body)$/), path: chain([[chi, tr, lgn]]), c: [C.nerve, C.nerve], view: V(0.3, 1, 0.2), dur: 6, r: 0.04, size: 0.35,
+          streams: [{ c: chain([[on, chi, chi2, tr2, lgn2]]), color: '#ffd27a', n: 14 }],
+          txt: 'No quiasma óptico, as fibras da metade nasal de cada retina cruzam para o outro lado. Assim, cada lado do cérebro recebe a metade oposta do campo visual, vinda dos dois olhos. O trato óptico leva o sinal ao corpo geniculado lateral, no tálamo.' },
+        { t: 'Córtex visual', time: 'cerca de 0,1 s', hi: ids(/^(Lateral geniculate body|Calcarine sulcus|Lingual gyrus)$/), path: chain([rad]), c: [C.nerve, C.luz], view: V(0.6, 0.7, -0.6), dur: 7, r: 0.07, size: 0.4,
+          txt: 'A radiação óptica leva o sinal ao córtex visual primário, em volta do sulco calcarino, no lobo occipital, na nuca. Outras áreas reconhecem formas, rostos, cores e movimento, e o cérebro junta as imagens dos dois olhos para dar profundidade.' }
+      ]
+    };
+  };
+
+  TOUR_BUILD.audicao = () => {
+    const S = -1, part = (n, f) => { const p = IDX.parts.find(x => x.n === n && f(x.c)); return p ? toV(p.c) : P(n); };
+    const concha = P('Concha of auricle', S), tymp = P('Tympanic membrane', S), out = off(concha, -0.07, 0.01, 0.01);
+    const mall = P('Malleus', S), inc = P('Incus', S), stap = P('Stapes', S), coch = P('Cochlea', S);
+    const spiral = []; for (let i = 0; i <= 30; i++) { const a = i / 30 * Math.PI * 5, r = 0.0035 * (1 - i / 36); spiral.push(V(coch.x + Math.cos(a) * r * 0.4, coch.y + Math.sin(a) * r, coch.z + Math.cos(a) * r)); }
+    const cn = part('Cochlear nerve', c => c[0] < 0), nuc = P('Anterior cochlear nucleus', S), pons = P('Pons', 1);
+    const ic = P('Inferior colliculus', 1), mgb = P('Medial geniculate body', 1), a1 = P('Transverse temporal gyri', 1);
+    return {
+      name: 'Audição: do som ao cérebro', total: 'Ouvimos de 20 a 20 mil vibrações por segundo; o som leva poucos milissegundos para chegar ao córtex',
+      ctx: ctxBy([['sense', /Tympanic|Cochlea|semicircular|Vestibule|ampulla|limb/i], ['skeleton', /^(Malleus|Incus|Stapes)$/], ['nervous', /Cochlear|cochlear|Vestibulocochlear|colliculus|Medial geniculate|Transverse temporal|^Pons$|Superior temporal gyrus/], ['skin', /auricle|Auricular|Lobule|Helix|Antihelix|Tragus|Scapha|Triangular fossa|Intertragic|Concha/i]]),
+      dim: { skin: 0.25, skeleton: 1, sense: 0.7 },
+      steps: [
+        { t: 'Orelha externa', time: 'menos de 1 ms', hi: ids(/^(Concha of auricle|Tympanic membrane)$/), path: chain([[out, concha, tymp.clone().lerp(concha, 0.4), tymp]]), c: [C.som, C.som], view: V(-1, 0.15, 0.4), dur: 5, r: 0.05, size: 0.35, fig: 'orelha',
+          txt: 'O som é uma onda de pressão no ar. O pavilhão da orelha o capta e direciona para o meato acústico, um canal de 2,5 cm que reforça as frequências da fala. No fim, a onda faz vibrar o tímpano.' },
+        { t: 'Tímpano e ossículos', time: 'menos de 1 ms', hi: ids(/^(Tympanic membrane|Malleus|Incus|Stapes)$/), path: chain([[tymp, mall, inc, stap]]), c: [C.som, C.som], view: V(-1, 0.3, 0.6), dur: 6, r: 0.018, size: 0.2,
+          txt: 'O tímpano move o martelo, que move a bigorna, que move o estribo, o menor osso do corpo. Como o tímpano é cerca de 17 vezes maior que a janela oval, onde o estribo encaixa, a pressão do som aumenta umas 20 vezes, o bastante para mover o líquido da orelha interna.' },
+        { t: 'Cóclea: vibração vira sinal', time: 'microssegundos', hi: ids(/^Cochlea$/), path: chain([[stap], spiral]), c: [C.som, C.nerve], view: V(-1, 0.3, 0.6), dur: 6, r: 0.015, size: 0.18,
+          txt: 'O estribo empurra o líquido da cóclea, um tubo enrolado como caracol. A onda faz vibrar a membrana basilar em pontos diferentes conforme a frequência: agudos na base, graves no ápice. Cerca de 15 mil células ciliadas convertem o movimento em sinais elétricos.' },
+        { t: 'Nervo coclear', time: 'milissegundos', hi: ids(/^(Cochlear nerve|Vestibulocochlear nerve \(VIII\)|Anterior cochlear nucleus|Posterior cochlear nucleus)$/), path: chain([[coch, cn, nuc]]), c: [C.nerve, C.nerve], view: V(-0.6, 0.4, 0.8), dur: 5, r: 0.035, size: 0.3,
+          txt: 'As fibras do nervo coclear, parte do 8º nervo craniano, levam o sinal aos núcleos cocleares no tronco encefálico.' },
+        { t: 'Tronco encefálico e tálamo', time: 'milissegundos', hi: ids(/^(Inferior colliculus|Medial geniculate body|Pons)$/), path: chain([[nuc, pons, ic, mgb]]), c: [C.nerve, C.nerve], view: V(0.6, 0.3, -1), dur: 6, r: 0.035, size: 0.3,
+          streams: [{ c: chain([[nuc, P('Inferior colliculus', S), P('Medial geniculate body', S)]]), color: '#ffd27a', n: 12 }],
+          txt: 'A maior parte das fibras cruza para o outro lado. Comparando o instante e a intensidade com que o som chega a cada orelha, o tronco encefálico calcula de onde ele vem. O sinal passa pelo colículo inferior e pelo corpo geniculado medial, no tálamo.' },
+        { t: 'Córtex auditivo', time: 'cerca de 15 a 50 ms', hi: ids(/^(Transverse temporal gyri|Medial geniculate body)$/), path: chain([[mgb, a1]]), c: [C.nerve, C.som], view: V(1, 0.3, 0.3), dur: 6, r: 0.06, size: 0.35,
+          txt: 'O sinal chega aos giros temporais transversos, o córtex auditivo primário, no lobo temporal. Ele mantém o mapa de frequências da cóclea. Áreas vizinhas reconhecem vozes, palavras e música; do lado esquerdo fica a área de Wernicke, ligada à compreensão da fala.' }
+      ]
+    };
+  };
+
+  TOUR_BUILD.insulina = () => {
+    const h = heartVessels(), leg = legArtery(h);
+    const jej = Pth('Jejunum'), smv = Pth('Superior mesenteric vein'), portal = Pth('Hepatic portal vein'), liver = P('Liver'), hep = Pth('Hepatic veins');
+    const panc = P('Pancreas'), splen = P('Splenic vein'), vl = P('Vastus lateralis muscle', 1);
+    return {
+      name: 'Insulina depois da refeição', total: 'Sem insulina (diabetes tipo 1) ou com resistência a ela (tipo 2), a glicose fica alta no sangue',
+      ctx: ctxBy([['digest', /^(Pancreas|Liver|Jejunum|Duodenum|Stomach|Gallbladder)$/], ['vein', /portal|mesenteric|Splenic vein|Hepatic veins|vena cava|pulmonary vein/i], ['heart'], ['artery', /aorta|Aortic arch|iliac artery|Femoral artery|Pulmonary trunk|pulmonary artery/i], ['muscle', /^Vastus lateralis muscle$/], ['resp', /lung/], ['skeleton', /Vertebra|rib$|Hip bone|Sacrum|Femur/], ['skin']]),
+      dim: { digest: 0.5, muscle: 0.6, skeleton: 0.3, resp: 0.2, heart: 0.6 },
+      steps: [
+        { t: 'A glicose chega ao sangue', time: '15 a 30 minutos após comer', hi: ids(/^(Jejunum|Superior mesenteric vein|Hepatic portal vein)$/), path: chain([jej.slice(0, Math.ceil(jej.length / 2)), smv, portal]), c: [C.glu, C.glu], view: V(0.15, 0.1, 1), dur: 7,
+          txt: 'Depois de uma refeição, os carboidratos viram glicose no intestino e ela é absorvida para o sangue. A glicemia, normalmente de 70 a 99 mg/dL em jejum, sobe para algo como 120 a 140 mg/dL.' },
+        { t: 'O pâncreas libera insulina', time: 'em poucos minutos', hi: ids(/^(Pancreas|Splenic vein|Hepatic portal vein)$/), path: chain([[panc, splen], portal]), c: [C.ins, C.ins], view: V(0.1, 0.15, 1), dur: 7,
+          streams: [{ c: chain([smv, portal]), color: C.glu, n: 18 }],
+          txt: 'As células beta das ilhotas de Langerhans, só 1 a 2% do pâncreas, percebem a glicose alta e liberam insulina no sangue. Ela sai pelas veias do pâncreas direto para a veia porta.' },
+        { t: 'Fígado: primeiro destino', time: 'minutos', hi: ids(/^(Liver|Hepatic portal vein)$/), path: chain([portal, [liver]]), c: [C.ins, C.ins], view: V(-0.3, 0.15, 1), dur: 6,
+          txt: 'O fígado recebe a insulina antes de todo o resto do corpo e retém cerca de metade dela. Sob seu comando, ele guarda glicose como glicogênio e para de fabricar glicose nova.' },
+        { t: 'Pela circulação', time: 'cerca de 1 minuto', hi: ids(/^(Hepatic veins|Inferior vena cava.*|Right atrium|Right ventricle|Left ventricle|Ascending aorta|Thoracic aorta|Abdominal aorta)$/), path: chain([[liver], hep, { p: h.ivcT, up: true }, [h.RA, h.RV], { p: h.ptrunk, up: true }, h.lpa, [h.lung], h.lpv, [h.LA, h.LV], { p: h.aoAsc, up: true }, h.arch, { p: h.aoT, up: false }, { p: h.aoA, up: false }]), c: [C.ins, C.ins], view: V(0.4, 0.1, 1), dur: 11,
+          txt: 'O resto da insulina passa pelo coração e pelos pulmões e é distribuído pela aorta a todo o corpo. Ela age como um mensageiro: só funciona nas células que têm o receptor certo.' },
+        { t: 'Músculos: a porta da glicose se abre', time: 'minutos', hi: ids(/^(Femoral artery|Vastus lateralis muscle)$/), path: chain([leg.pts, [vl]]), c: [C.ins, C.glu], view: V(0.5, 0.05, 1), dur: 8, fig: 'celula',
+          txt: 'No músculo e na gordura, a insulina se liga ao receptor na membrana. Isso faz vesículas com o transportador GLUT4 subirem até a superfície, e a glicose entra. O músculo guarda o excedente como glicogênio; a gordura, como triglicerídeos.' },
+        { t: 'A glicemia volta ao normal', time: 'cerca de 2 horas', hi: ids(/^(Vastus lateralis muscle|Pancreas|Liver)$/), path: chain([[vl, off(vl, 0, 0.03, 0.01)]]), c: [C.glu, C.glu], view: V(0.3, 0.05, 1), dur: 5, r: 0.12,
+          txt: 'Com a glicose entrando nas células, a glicemia cai e o pâncreas reduz a insulina. Se ela cair demais, as células alfa liberam glucagon, que faz o fígado soltar glicose: os dois hormônios mantêm o equilíbrio.' }
+      ]
+    };
+  };
+
+  TOUR_BUILD.adrenalina = () => {
+    const h = heartVessels(), amy = P('Amygdaloid body', 1), hyp = P('Hypothalamus'), adr = P('Suprarenal gland', 1);
+    const cord = meshesOf(/^White matter of spinal cord$/), cTop = extremeOf(/^White matter of spinal cord$/, 0, v => v.y) || V(0, 1.53, -0.02);
+    const cT = snapTo(cord, V(0, P('Vertebra T12').y + 0.06, P('White matter of spinal cord').z)), down = meshRoute(cord, cTop, cT);
+    const lrv = P('Left renal vein');
+    const bpm = (a, b) => ue => { FX.bpm = a + (b - a) * ue; };
+    return {
+      name: 'Adrenalina no susto', sound: true, total: 'A resposta de “luta ou fuga” começa em menos de 1 segundo e a adrenalina some do sangue em poucos minutos',
+      ctx: ctxBy([['nervous', /Amygdal|Hypothalamus|spinal cord|Medulla|^Pons$|Midbrain|Sympathetic trunk|Ganglia of sympathetic/], ['endocrine', /Suprarenal/], ['urinary', /^Kidney$/], ['vein', /vena cava|renal vein|pulmonary vein/i], ['artery', /aorta|Aortic arch|Pulmonary trunk|pulmonary artery/i], ['heart'], ['resp', /lung|bronchus|Trachea/], ['skeleton', /Vertebra|rib$|Sacrum|Hip bone/], ['skin']]),
+      dim: { skeleton: 0.3, urinary: 0.4, resp: 0.3, heart: 0.7 },
+      steps: [
+        { t: 'Susto: amígdala e hipotálamo', time: 'menos de 0,1 s', hi: ids(/^(Amygdaloid body|Hypothalamus)$/), path: chain([[amy, hyp]]), c: [C.nerve, C.nerve], view: V(0.7, 0.3, 1), dur: 5, r: 0.06, size: 0.5,
+          txt: 'Um barulho forte. Antes mesmo de você entender o que foi, a amígdala, centro de alarme do cérebro, avisa o hipotálamo, que aciona o sistema nervoso simpático.' },
+        { t: 'Ordem pelos nervos simpáticos', time: 'menos de 1 s', hi: ids(/^(White matter of spinal cord|Sympathetic trunk|Suprarenal gland)$/), path: chain([[hyp, P('Midbrain', 1), P('Medulla oblongata', 1)], down, [off(cT, 0.02, -0.03, 0.01), adr]]), c: [C.nerve, C.nerve], view: V(0.9, 0.1, -0.5), dur: 8, size: 0.6,
+          txt: 'O sinal desce pela medula espinal e sai pelos nervos simpáticos torácicos (os esplâncnicos) até a glândula suprarrenal. É uma ligação direta por nervo, por isso a resposta é tão rápida.' },
+        { t: 'A suprarrenal libera adrenalina', time: 'segundos', hi: ids(/^(Suprarenal gland|Left renal vein|Inferior vena cava.*)$/), path: chain([[adr, lrv], { p: h.ivcA, up: true }, { p: h.ivcT, up: true }, [h.RA]]), c: [C.adr, C.adr], view: V(0.4, 0.1, -1), dur: 7,
+          txt: 'A parte central da suprarrenal, a medula, despeja no sangue adrenalina (cerca de 80%) e noradrenalina. Elas seguem pela veia cava até o coração e de lá para o corpo todo.' },
+        { t: 'O coração dispara', time: 'segundos', hi: ids(/^(Right atrium|Right ventricle|Left ventricle|Left atrium)$/), path: chain([[h.RA, h.RV, h.LA, h.LV]]), c: [C.adr, C.adr], view: V(0.25, 0.1, 1), dur: 7, r: 0.09, tick: bpm(72, 130),
+          txt: 'A adrenalina se liga aos receptores do coração: ele bate mais rápido e com mais força, de 70 para 120 ou mais batimentos por minuto, e a pressão sobe. Ligue o som para ouvir o ritmo acelerar.' },
+        { t: 'O corpo todo em alerta', time: 'segundos a minutos', hi: ids(/main bronchus|lobar bronchus|^Liver$|Thoracic aorta|Abdominal aorta/), path: chain([[h.LV], { p: h.aoAsc, up: true }, h.arch, { p: h.aoT, up: false }, { p: h.aoA, up: false }]), c: [C.adr, C.adr], view: V(0.4, 0.1, 1), dur: 9, enter: () => { FX.bpm = 130; }, tick: ue => { FX.breathT = 4.2 - 2 * smooth(ue * 2); },
+          txt: 'Os brônquios se dilatam e a respiração acelera. As pupilas se abrem. O fígado solta glicose e a gordura libera ácidos graxos, combustível extra. O sangue é desviado da pele e do intestino para os músculos: a digestão praticamente para. É a resposta de luta ou fuga.' },
+        { t: 'Volta ao normal', time: 'poucos minutos', hi: ids(/^(Suprarenal gland|Hypothalamus)$/), path: chain([[h.LV, h.LA]]), c: [C.adr, C.adr], view: V(0.25, 0.1, 1), dur: 8, r: 0.09, enter: () => { FX.breathT = 2.2; }, tick: ue => { FX.bpm = 130 - 55 * smooth(ue); FX.breathT = 2.2 + 2 * smooth(ue); },
+          txt: 'Passado o susto, a adrenalina é eliminada em poucos minutos (meia-vida de cerca de 2 minutos) e o sistema parassimpático, pelo nervo vago, desacelera o coração. Em estresse prolongado, entra em ação outro hormônio da suprarrenal, o cortisol, mais lento e duradouro.' }
+      ]
+    };
+  };
+})();
+
+/* =====================================================================
+   Narração em voz (síntese de fala do próprio navegador)
+   ===================================================================== */
+const hasTTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+const NARR = { on: false, voice: null };
+try { NARR.on = hasTTS && localStorage.getItem('anat-voz') === '1'; } catch (e) { /* sem armazenamento */ }
+function pickVoice() { const vs = speechSynthesis.getVoices(); NARR.voice = vs.find(v => /^pt[-_]BR/i.test(v.lang)) || vs.find(v => /^pt/i.test(v.lang)) || null; }
+if (hasTTS) { pickVoice(); speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', pickVoice); }
+const SPOKEN = [[/(\d)\s?mmHg/g, '$1 milímetros de mercúrio'], [/(\d)\s?mg\/dL/g, '$1 miligramas por decilitro'], [/(\d)\s?m\/s/g, '$1 metros por segundo'], [/(\d)\s?ml\b/g, '$1 mililitros'], [/(\d)\s?°C/g, '$1 graus'], [/(\d)\s?cm\b/g, '$1 centímetros'], [/(\d)\s?mm\b/g, '$1 milímetros'], [/(\d)\s?µm/g, '$1 micrômetros'], [/(\d)\s?m²/g, '$1 metros quadrados'], [/(\d)\s?ms\b/g, '$1 milissegundos'], [/\bECG\b/g, 'eletrocardiograma'], [/[“”]/g, '']];
+function narrate(text) {
+  if (!hasTTS) return;
+  speechSynthesis.cancel();
+  if (!text || !NARR.on) return;
+  let t = text; SPOKEN.forEach(([re, r]) => t = t.replace(re, r));
+  const u = new SpeechSynthesisUtterance(t); u.lang = 'pt-BR'; if (NARR.voice) u.voice = NARR.voice; u.rate = tour.speed === 2 ? 1.3 : 1.04;
+  speechSynthesis.speak(u);
+}
+const narrating = () => hasTTS && NARR.on && (speechSynthesis.speaking || speechSynthesis.pending);
+function setNarr(on) {
+  if (!hasTTS) { toast('Este navegador não tem síntese de voz.'); on = false; }
+  NARR.on = on; try { localStorage.setItem('anat-voz', on ? '1' : '0'); } catch (e) { /* sem armazenamento */ }
+  $('tVoice').textContent = on ? 'Voz: ligada' : 'Voz: desligada'; $('tgVoice').setAttribute('aria-pressed', on);
+  if (on && !NARR.voice) { pickVoice(); if (!NARR.voice) toast('Não há voz em português instalada; será usada a voz padrão do aparelho.'); }
+  if (tour.def) { const st = tour.def.steps[tour.i]; narrate(on ? st.t + '. ' + st.txt : null); }
+}
+$('tVoice').onclick = () => setNarr(!NARR.on);
+$('tgVoice').onclick = () => setNarr(!NARR.on);
+$('tSound').onclick = () => {
+  tour.soundOn = !tour.soundOn; FX.sound = !!(tour.def && tour.def.sound) && tour.soundOn; $('tSound').textContent = tour.soundOn ? 'Som: ligado' : 'Som: desligado';
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch (e) { /* sem áudio */ }
+};
+
+/* =====================================================================
+   Modo estudo: quiz de identificação
+   ===================================================================== */
+const QUIZ_CATS = {
+  ossos: { name: 'Ossos', layers: ['skeleton'], min: 0.05, pick: d => d.sys === 'skeleton' && !/tooth|Incisor|Canine|molar|cartilage|Sesamoid|Malleus|Incus|Stapes/i.test(d.en) },
+  musculos: { name: 'Músculos', layers: ['muscle', 'skeleton'], min: 0.1, pick: d => d.sys === 'muscle' && !/head of|part of|belly|tendon|aponeurosis|retinaculum|sheath|tract/i.test(d.en) },
+  orgaos: { name: 'Órgãos', layers: ['digest', 'resp', 'urinary', 'endocrine', 'heart'], min: 0.03, pick: d => ['digest', 'resp', 'urinary', 'endocrine', 'heart'].includes(d.sys) && !/duct|bronch|segment|Mucosa|papillary|leaflet|pharynx|taenia|Renal pelvis|Pleura|vein|artery|sinus/i.test(d.en) },
+  encefalo: { name: 'Encéfalo', layers: ['nervous'], min: 0.018, iso: true, pick: d => d.sys === 'nervous' && d.c && d.c[1] > 1.55 && !/nerve|ganglion|tract|nucleus|fasciculus|branch|sulc|fissure|stria|White matter|commissure|plexus|Optic|peduncle|Root|Tentorium|Falx|dura|pia|Lat_Fis|Insula \(/i.test(d.en) },
+  vasos: { name: 'Vasos', layers: ['artery', 'vein', 'heart'], min: 0.12, pick: d => (d.sys === 'artery' || d.sys === 'vein') && !/branch|plexus|network|Intrarenal|segmental|lingular|lobar|of (right|left) lung/i.test(d.en) }
+};
+const quiz = { on: false, cat: null, list: [], i: 0, score: 0, res: [], answered: false, saved: null, timer: 0 };
+function sizeOf(d) {
+  if (d.size == null) { const s = d.sides.size ? [...d.sides][0] : 0, ms = d.meshes.filter(m => !s || !m.userData.side || m.userData.side === s); d.size = ms.length ? boxOf(ms).getSize(new THREE.Vector3()).length() : 0; }
+  return d.size;
+}
+const bestOf = k => { try { return +(localStorage.getItem('anat-quiz-' + k) || 0); } catch (e) { return 0; } };
+function renderQuizCats() {
+  const box = $('quizCats'); box.innerHTML = '';
+  for (const k in QUIZ_CATS) { const b = document.createElement('button'); b.className = 'chip'; const best = bestOf(k); b.innerHTML = QUIZ_CATS[k].name + (best ? ' <small>' + best + '/10</small>' : ''); b.onclick = () => startQuiz(k); box.appendChild(b); }
+}
+async function startQuiz(k) {
+  const cat = QUIZ_CATS[k];
+  if (tour.def) stopTour(true);
+  if (quiz.on) endQuiz(true);
+  deselect(); stopSpinOnUse();
+  if (window.innerWidth <= 860) $('panel').classList.remove('open');
+  $('quiz').hidden = false; $('qName').textContent = 'Quiz · ' + cat.name; $('qPrompt').textContent = 'Preparando…'; $('qLatin').textContent = ''; $('qFeed').textContent = 'Baixando as camadas necessárias.'; $('qEnd').innerHTML = ''; $('qProg').innerHTML = '';
+  document.body.classList.add('quizzing');
+  await Promise.all(cat.layers.map(s => ensureSys(s)));
+  quiz.saved = { iso: state.iso, labels: state.labels, on: {}, op: {} };
+  for (const s in SYS) { quiz.saved.on[s] = SYS[s].on; quiz.saved.op[s] = SYS[s].op; SYS[s].on = cat.layers.includes(s); if (SYS[s].on && SYS[s].op < 0.85) { SYS[s].op = 1; applyOpacity(s); syncSlider(s); } }
+  const seen = new Set(), pool = Object.keys(DB).filter(id => { const d = DB[id]; if (!d.meshes.length || !cat.pick(d) || sizeOf(d) < cat.min || seen.has(d.name)) return false; seen.add(d.name); return true; });
+  state.iso = cat.iso ? new Set(pool) : null;
+  state.labels = false; updateLabels(performance.now(), true);
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  Object.assign(quiz, { on: true, cat: k, list: pool.slice(0, 10), i: 0, score: 0, res: [] });
+  refreshVis();
+  flyToMeshes(quiz.list.flatMap(id => DB[id].meshes), VIEWS.front);
+  const prog = $('qProg'); prog.innerHTML = ''; quiz.list.forEach(() => prog.appendChild(document.createElement('button')));
+  showQuestion();
+}
+function showQuestion() {
+  quiz.answered = false; state.sel = null; paint();
+  const d = DB[quiz.list[quiz.i]];
+  $('qStep').textContent = 'Pergunta ' + (quiz.i + 1) + ' de ' + quiz.list.length;
+  $('qPrompt').textContent = d.name; $('qLatin').textContent = ''; $('qFeed').textContent = ''; $('qFeed').className = 'desc';
+  $('qHint').hidden = false; $('qSkip').hidden = false; $('qNext').hidden = true;
+  $('qProg').querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === quiz.i));
+  narrate('Clique em: ' + d.name);
+}
+function markQuiz(id, ok) {
+  state.sel = id; state.selSide = 0; paint();
+  quiz.res.push({ id, ok }); if (ok) quiz.score++;
+  const b = $('qProg').children[quiz.i]; b.classList.remove('on'); b.classList.add(ok ? 'ok' : 'bad');
+  quiz.answered = true; $('qHint').hidden = true; $('qSkip').hidden = true;
+}
+function quizAnswer(h) {
+  if (!quiz.on || quiz.answered) return;
+  const id = quiz.list[quiz.i], d = DB[id];
+  if (h.id === id) {
+    markQuiz(id, true); $('qFeed').textContent = 'Certo! ' + d.name + (d.latin ? ' (' + d.latin + ')' : '') + '.'; $('qFeed').className = 'desc qok';
+    quiz.timer = setTimeout(nextQuestion, 1400);
+  } else {
+    markQuiz(id, false); $('qFeed').textContent = 'Você clicou em: ' + DB[h.id].name + '. A resposta certa está destacada.'; $('qFeed').className = 'desc qbad';
+    flyToMeshes(d.meshes); $('qNext').hidden = false;
+  }
+}
+function nextQuestion() { clearTimeout(quiz.timer); if (!quiz.on) return; if (quiz.i < quiz.list.length - 1) { quiz.i++; showQuestion(); } else finishQuiz(); }
+function finishQuiz() {
+  state.sel = null; paint();
+  const k = quiz.cat, n = quiz.list.length, best = bestOf(k);
+  if (quiz.score > best) try { localStorage.setItem('anat-quiz-' + k, quiz.score); } catch (e) { /* sem armazenamento */ }
+  $('qStep').textContent = ''; $('qPrompt').textContent = 'Você acertou ' + quiz.score + ' de ' + n;
+  $('qLatin').textContent = quiz.score === n ? 'Perfeito!' : quiz.score >= n * 0.7 ? 'Muito bem!' : 'Continue praticando.';
+  $('qFeed').textContent = quiz.score > best && best ? 'Novo recorde nesta categoria!' : best ? 'Seu recorde: ' + Math.max(best, quiz.score) + ' de 10.' : ''; $('qFeed').className = 'desc';
+  const wrong = quiz.res.filter(r => !r.ok);
+  const end = $('qEnd'); end.innerHTML = '';
+  if (wrong.length) {
+    const p = document.createElement('p'); p.className = 'where'; p.textContent = 'Para revisar (clique para ver):'; end.appendChild(p);
+    wrong.forEach(r => { const b = document.createElement('button'); b.className = 'chip qrev'; b.textContent = DB[r.id].name; b.onclick = () => { state.sel = r.id; paint(); flyToMeshes(DB[r.id].meshes); }; end.appendChild(b); });
+  }
+  $('qHint').hidden = true; $('qSkip').hidden = true; $('qNext').hidden = false; $('qNext').textContent = 'Jogar de novo';
+  renderQuizCats();
+  narrate('Você acertou ' + quiz.score + ' de ' + n + '.');
+  quiz.answered = true; quiz.done = true;
+}
+function endQuiz(silent) {
+  clearTimeout(quiz.timer);
+  document.body.classList.remove('quizzing'); $('quiz').hidden = true;
+  if (!quiz.on) return;
+  quiz.on = false; quiz.done = false; narrate(null);
+  const sv = quiz.saved;
+  for (const s in SYS) { SYS[s].on = sv.on[s]; SYS[s].op = sv.op[s]; applyOpacity(s); syncSlider(s); }
+  state.iso = sv.iso; state.labels = sv.labels; state.sel = null; paint(); refreshVis();
+  if (!silent) home();
+}
+$('qClose').onclick = () => endQuiz();
+$('qSkip').onclick = () => { if (!quiz.on || quiz.answered) return; const id = quiz.list[quiz.i]; markQuiz(id, false); $('qFeed').textContent = 'Esta é a estrutura: ' + DB[id].name + '.'; $('qFeed').className = 'desc qbad'; flyToMeshes(DB[id].meshes); $('qNext').hidden = false; };
+$('qNext').onclick = () => { if (quiz.done) { quiz.done = false; $('qNext').textContent = 'Próxima'; startQuiz(quiz.cat); } else nextQuestion(); };
+$('qHint').onclick = () => {
+  if (!quiz.on || quiz.answered) return; const d = DB[quiz.list[quiz.i]];
+  $('qLatin').textContent = d.latin; $('qFeed').textContent = 'Dica: fica em ' + d.group.toLowerCase() + (d.sides.size === 2 ? ', dos dois lados do corpo' : '') + '.'; $('qFeed').className = 'desc';
+  const b = boxOf(d.meshes); flyTo(b.getCenter(new THREE.Vector3()), clamp(b.getSize(new THREE.Vector3()).length(), 0.15, 0.5));
+};
+
+/* =====================================================================
+   Link compartilhável: a vista atual vai no endereço (#...)
+   ===================================================================== */
+function viewHash() {
+  const f = v => v.toFixed(3), c = camera.position, t = controls.target;
+  const parts = ['v=' + [c.x, c.y, c.z, t.x, t.y, t.z].map(f).join(','), 'l=' + Object.keys(SYS).filter(k => SYS[k].on).join('.')];
+  if (state.sel) parts.push('s=' + encodeURIComponent(state.sel + (state.selSide ? '~' + state.selSide : '')));
+  if (state.cut !== 'none') parts.push('c=' + state.cut + ',' + state.cutPos.toFixed(3));
+  if (tour.def) parts.push('p=' + tour.key + ',' + tour.i);
+  return '#' + parts.join('&');
+}
+async function shareView() {
+  const hash = viewHash(), url = location.href.split('#')[0] + hash;
+  try { history.replaceState(null, '', hash); } catch (e) { /* endereço somente leitura */ }
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: 'Explorador Anatômico', url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(url); toast('Link copiado. Quem abrir verá esta mesma vista.'); }
+  catch (e) { const el = $('toast'); el.innerHTML = ''; const inp = document.createElement('input'); inp.value = url; inp.readOnly = true; inp.className = 'linkbox'; el.append('Copie o link: ', inp); el.hidden = false; inp.select(); clearTimeout(toast.h); toast.h = setTimeout(() => el.hidden = true, 9000); }
+}
+async function applyHash() {
+  const h = location.hash.slice(1); if (!h) return false;
+  const q = {}; h.split('&').forEach(kv => { const i = kv.indexOf('='); if (i > 0) q[kv.slice(0, i)] = kv.slice(i + 1); });
+  try {
+    if (q.l) { const on = new Set(q.l.split('.').filter(k => SYS[k])); for (const k in SYS) SYS[k].on = on.has(k); refreshVis(); await Promise.all([...on].map(k => ensureSys(k))); refreshVis(); }
+    if (q.c) { const [cut, pos] = q.c.split(','); if (CUT[cut]) { state.cut = cut; state.cutPos = clamp(+pos || 0.5, 0, 1); $('cutPos').value = state.cutPos * 1000; $('cutSeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.cut === cut)); applyCut(); } }
+    if (q.p) { const [k, i] = q.p.split(','); if (TOUR_NEED[k]) { await startTour(k); goStep(+i || 0); return true; } }
+    if (q.s) { const [id, sd] = decodeURIComponent(q.s).split('~'); if (DB[id]) { await ensureSys(DB[id].sys); select(id, +sd || 0); } }
+    if (q.v) { const a = q.v.split(',').map(Number); if (a.length === 6 && a.every(isFinite)) { fly = null; camera.position.set(a[0], a[1], a[2]); controls.target.set(a[3], a[4], a[5]); controls.update(); } }
+  } catch (e) { console.error(e); }
+  return true;
+}
+$('share').onclick = shareView;
+$('iShare').onclick = shareView;
+
+/* =====================================================================
+   Modo leve
+   ===================================================================== */
+$('tgLight').setAttribute('aria-pressed', LIGHT);
+$('tgLight').onclick = () => {
+  try { localStorage.setItem('anat-leve', LIGHT ? '0' : '1'); } catch (e) { /* sem armazenamento */ }
+  toast(LIGHT ? 'Recarregando com qualidade completa…' : 'Recarregando no modo leve…');
+  setTimeout(() => { const u = location.href.split('#')[0].replace(/([?&])leve=[01]&?/, '$1').replace(/[?&]$/, ''); location.replace(u + (u.includes('?') ? '&' : '?') + 'leve=' + (LIGHT ? 0 : 1) + location.hash); }, 700);
+};
+
+/* =====================================================================
    Laço de animação
    ===================================================================== */
-const clock = new THREE.Clock(); let simT = 0;
+const clock = new THREE.Clock();
 function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 window.addEventListener('resize', resize);
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(clock.getDelta(), 0.05);
   if (state.flow) U.time.value += dt;
-  if (state.beat) {
-    simT += dt;
-    const ph = (simT * 72 / 60) % 1;
-    heartRoot.scale.setScalar(1 - (Math.exp(-Math.pow((ph - 0.1) / 0.06, 2)) * 0.05 + Math.exp(-Math.pow((ph - 0.32) / 0.08, 2)) * 0.03));
-    const br = 0.5 - 0.5 * Math.cos(simT * Math.PI * 2 / 4.2);
-    lungRoot.scale.set(1 + br * 0.025, 1 + br * 0.035, 1 + br * 0.025);
-  }
+  animBody(dt);
   updateTour(dt);
   stepFly(now);
   controls.update();
@@ -1427,6 +2206,8 @@ function frame(now) {
    Inicialização
    ===================================================================== */
 const loadBar = $('loadBar'), loadMsg = $('loadMsg');
+function setNarrUI() { $('tVoice').textContent = NARR.on ? 'Voz: ligada' : 'Voz: desligada'; $('tgVoice').setAttribute('aria-pressed', NARR.on); }
+if (LIGHT) document.querySelector('.loadnote').textContent = 'Modo leve: menos camadas no início e resolução reduzida. Dá para desligar no painel, em Exibição.';
 async function start() {
   resize(); requestAnimationFrame(frame);
   camera.position.set(1.6, 2.2, 4.6); controls.target.set(0, 0.9, 0); controls.update();
@@ -1437,7 +2218,7 @@ async function start() {
     VERT = ['Atlas (C1)', 'Axis (C2)', 'Vertebra C3', 'Vertebra C4', 'Vertebra C5', 'Vertebra C6', 'Vertebra C7'].concat(Array.from({ length: 12 }, (_, i) => 'Vertebra T' + (i + 1)), Array.from({ length: 5 }, (_, i) => 'Vertebra L' + (i + 1)))
       .map(n => { const c = cOf(n); return c && { label: n.replace(/^Atlas \(C1\)$/, 'C1').replace(/^Axis \(C2\)$/, 'C2').replace('Vertebra ', ''), y: c.y }; }).filter(Boolean);
     $('partCount').textContent = Object.keys(DB).length.toLocaleString('pt-BR');
-    renderLayers(); buildTree(); setupPlaces();
+    renderLayers(); buildTree(); setupPlaces(); renderQuizCats(); setNarrUI();
   } catch (e) { console.error(e); loadMsg.textContent = 'Não foi possível ler os modelos (' + e.message + '). Recarregue a página.'; return; }
   const first = ['skin', 'skeleton', 'heart', 'artery', 'vein', 'resp', 'digest', 'urinary', 'endocrine', 'sense', 'nervous'];
   const files = first.flatMap(s => SYS[s].on ? SYS[s].files : []);
@@ -1447,7 +2228,8 @@ async function start() {
   const reveal = () => { if (shown) return; shown = true; home(); $('loader').classList.add('done'); setTimeout(() => $('loader').remove(), 800); };
   await Promise.all(files.map(f => loadFile(f, ev => { got[f] = (ev.loaded || 0) / 1e6; upd(); }).then(() => { got[f] = FILE_MB[f] || got[f]; upd(); if (LOADED.skin && LOADED.skeleton) reveal(); }).catch(err => { console.error(err); toast('Falha ao baixar ' + f + '.'); })));
   reveal();
-  window.__anatomia = { DB, SYS, select, flyTo, camera, controls, scene, renderer, state, refreshVis, startTour, goStep, tour, PATHS, ensureSys };
+  window.__anatomia = { DB, SYS, select, flyTo, camera, controls, scene, renderer, state, refreshVis, startTour, goStep, tour, PATHS, ensureSys, FX, quiz, startQuiz, quizAnswer, endQuiz, viewHash, applyHash, meshRoute, meshesOf, LIGHT, TOURS: () => TOURS };
+  await applyHash();
 }
 start();
 })();
