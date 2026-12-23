@@ -14,3 +14,7 @@ quantização e compressão, remoção do sistema genital, dos pelos pubianos e 
 o corpo neutro, revisão e padronização dos nomes em português, e extração de linhas centrais de órgãos para as animações de percurso.
 
 Estes arquivos derivados são distribuídos sob a mesma licença CC BY-SA 4.0.
+
+O arquivo `musculos.json` (origem, inserção, ação e inervação dos músculos) foi escrito para este
+projeto com base na anatomia descritiva padrão; ele só usa os nomes das peças do Z-Anatomy para
+ligar cada músculo às suas malhas.

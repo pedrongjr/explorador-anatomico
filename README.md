@@ -29,8 +29,11 @@ O site é publicado pelo GitHub Pages a partir da branch `main` (pasta raiz); ca
   - reflexo patelar e reflexo de retirada da mão com o caminho da dor até o córtex;
   - visão (da córnea ao córtex visual) e audição (do tímpano ao córtex auditivo);
   - insulina depois da refeição e adrenalina no susto (o coração acelera de verdade na animação).
+- **Biblioteca de músculos**: 117 músculos (membros, tronco, cabeça e pescoço) com origem, inserção, ação, inervação, nome latino e notas clínicas, busca por nome ou por ação e filtro por região. Ao abrir um músculo, as áreas de **origem (vermelho) e inserção (azul)** aparecem pintadas nos ossos, calculadas a partir do contato real entre as malhas do músculo e do osso.
+- **Músculos em movimento**: 10 movimentos (flexão/extensão, abdução/adução e rotação do ombro; flexão/extensão do cotovelo; pronação e supinação; punho; flexão/extensão e abdução/adução do quadril; joelho; tornozelo). Os eixos das articulações são calculados da geometria dos ossos, os ossos giram em cadeia e os músculos se deformam acompanhando o osso mais próximo. Agonistas aparecem em vermelho e engrossam ao contrair; sinergistas em laranja; antagonistas em azul. Dá para controlar o ângulo com a mão.
+- **Aprender passo a passo**: 6 aulas (ombro, braço e cotovelo, punho e mão, quadril, coxa e joelho, perna e pé) que mostram os ossos e os pontos de fixação, depois cada músculo com origem e inserção, depois o movimento, e terminam com um quiz da região com perguntas de identificação e de função.
 - **Narração em voz** em português (voz do próprio navegador) nas etapas dos percursos.
-- **Modo estudo**: quiz de identificação em 5 categorias (ossos, músculos, órgãos, encéfalo, vasos), com dica, revisão dos erros e recorde salvo no aparelho.
+- **Modo estudo**: quiz de identificação em 5 categorias (ossos, músculos, órgãos, encéfalo, vasos) e por região, com dica, revisão dos erros e recorde salvo no aparelho.
 - **Link compartilhável**: o botão de corrente (ou “Compartilhar” na ficha) copia um endereço que abre a mesma vista, camadas, estrutura selecionada, corte ou etapa do percurso.
 - **Modo leve** para celulares: liga sozinho em telas pequenas (menos camadas no início, resolução menor) e pode ser trocado em Exibição.
 - **Legendas na tela** que aparecem conforme cada estrutura fica grande o bastante, busca, isolar/ocultar, cortes sagital, coronal e transversal, fluxo sanguíneo, batimento e respiração animados.
