@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#070b10">
+<link rel="icon" type="image/png" sizes="192x192" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Anatomia">
 <!--ARTIFACT-START-->
 <title>Explorador Anatômico</title>
 <meta name="claude:search" content="Atlas 3D interativo do corpo humano em português, com camadas de órgãos, ossos, músculos, vasos e nervos que se pode girar, aproximar e clicar. Traz percursos animados, biblioteca de músculos com origem e inserção, músculos em movimento, aulas passo a passo e quiz. Parecido com um Google Earth do corpo humano.">
@@ -211,6 +217,25 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 .dg .lp{fill:var(--fg)}
 body.touring .info,body.touring .iso-banner{display:none!important}
 body.quizzing .status,body.quizzing .hint{display:none}
+.guide{position:fixed;z-index:12;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(460px,calc(100% - 32px));box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.guide-hi{outline:2px solid #7fb8ff!important;outline-offset:3px;border-radius:10px;box-shadow:0 0 0 7px rgba(127,184,255,.18)}
+.gdots{display:flex;gap:6px;justify-content:center;padding:2px 0 6px}.gdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2)}.gdots i.on{background:#7fb8ff}
+@media(max-width:860px){.guide{bottom:calc(12px + env(safe-area-inset-bottom,0px))}}
+.note{margin-top:10px}.note textarea{box-sizing:border-box;width:100%;font:16px/1.45 inherit;font-family:inherit;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:8px;color:var(--fg);padding:8px 10px;resize:vertical;min-height:70px}
+.notest{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.noteitem{display:grid;gap:2px;text-align:left;width:calc(100% - 28px);margin:0 14px 6px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.03);color:var(--fg)}
+.noteitem:hover{background:rgba(255,255,255,.07)}.noteitem b{font-weight:500;font-size:13px}.noteitem span{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.bigtext .glass,body.bigtext .lbl,body.bigtext .places{zoom:1.18}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #f0cf4a;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.decks{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.deck{display:grid;gap:5px;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.03);color:var(--fg)}
+.deck:hover,.deck:focus-visible{background:rgba(255,255,255,.07)}
+.deck b{font-weight:500;font-size:14px}.deck small{color:var(--muted);font-size:12px}
+.dk-bar{display:flex;height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}.dk-bar i{display:block;height:100%}.dk-bar .d{background:#7fe3a0}.dk-bar .l{background:#f0cf4a}
+.cdans{font-size:15px;line-height:1.5;border-left:3px solid #f0cf4a;padding-left:10px;margin-top:10px}
+.cdacts{flex-wrap:wrap}.btn.grade{display:flex;flex-direction:column;align-items:center;gap:1px;flex:1;min-width:64px;padding:7px 4px}.btn.grade small{font-size:11px;color:var(--muted)}
+.btn.grade.again{border-color:rgba(255,90,90,.6)}.btn.grade.hard{border-color:rgba(240,170,74,.6)}.btn.grade.good{border-color:rgba(127,227,160,.6)}.btn.grade.easy{border-color:rgba(110,170,255,.6)}
 .fig{cursor:zoom-in}
 .fig.big{position:fixed;z-index:40;inset:6% max(16px,calc(50% - 380px));margin:0;background:var(--panel-solid);border-color:var(--line-2);box-shadow:0 30px 90px rgba(0,0,0,.7);cursor:zoom-out;overflow:auto;display:flex;flex-direction:column;justify-content:center;padding:16px}
 .fig.big .dg text{font-size:9px}
@@ -247,6 +272,7 @@ h3.libgh{margin:12px 20px 4px}
 .libh{margin:12px 0 5px;font:600 10.5px/1.2 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
 .lchips{display:flex;flex-wrap:wrap;gap:5px}
 .lchip{font-size:12px;padding:4px 10px;background:rgba(255,255,255,.04);backdrop-filter:none;-webkit-backdrop-filter:none}
+.supw{margin-top:10px}.lchip.supbtn.n{border-color:rgba(240,207,74,.6)}.lchip.supbtn.a{border-color:rgba(216,52,63,.6)}.lchip.supbtn.on{background:rgba(255,255,255,.14)}.lchip:disabled{opacity:.55;cursor:default}
 .lchip.ag{border-color:rgba(255,74,42,.55)}.lchip.sin{border-color:rgba(217,154,43,.55)}.lchip.an{border-color:rgba(47,107,255,.6)}.lchip.mv{border-color:rgba(234,223,200,.45)}
 .mvphase{margin:6px 0 0;font:400 24px/1.1 var(--f-display);color:var(--fg)}
 .mvang{margin:2px 0 4px;font:500 30px/1 var(--f-mono);color:var(--bone);font-variant-numeric:tabular-nums}
@@ -336,6 +362,7 @@ body.lessoning .status,body.moving .hint,body.lessoning .hint{display:none}
 
     <div class="sec-h"><h2>Músculos em detalhe</h2></div>
     <div class="studyrow"><button class="btn primary studybtn" id="openLib">Biblioteca de músculos: origem, inserção e ação</button></div>
+    <div class="studyrow"><button class="btn studybtn" id="openCards">Revisar com cartões (repetição espaçada)</button></div>
     <p class="credit" style="padding-top:2px">Ver em movimento (músculos que contraem em vermelho, os que relaxam em azul):</p>
     <div id="moveList"></div>
 
@@ -347,6 +374,9 @@ body.lessoning .status,body.moving .hint,body.lessoning .hint{display:none}
     <p class="credit" style="padding-top:0">Quiz: o app diz o nome e você clica na estrutura certa.</p>
     <div class="quizcats" id="quizCats"></div>
 
+    <div class="sec-h"><h2>Minhas anotações</h2><button class="link" id="notesCopy" hidden>Copiar todas</button></div>
+    <div id="notesList" class="notes"></div>
+
     <div class="sec-h"><h2>Exibição</h2></div>
     <div class="toggles">
       <button class="tg" id="tgLabels" aria-pressed="true">Legendas na tela <b></b></button>
@@ -355,6 +385,16 @@ body.lessoning .status,body.moving .hint,body.lessoning .hint{display:none}
       <button class="tg" id="tgSpin" aria-pressed="false">Girar automaticamente <b></b></button>
       <button class="tg" id="tgVoice" aria-pressed="false">Narração em voz nos percursos <b></b></button>
       <button class="tg" id="tgLight" aria-pressed="false" title="Menos camadas no início e resolução menor; recarrega a página">Modo leve (celulares) <b></b></button>
+      <button class="tg" id="tgBig" aria-pressed="false">Letras maiores <b></b></button>
+    </div>
+    <div class="studyrow"><button class="btn studybtn" id="guideAgain">Ver o guia de uso de novo</button></div>
+
+    <div class="sec-h" id="offSec" hidden><h2>Usar sem internet</h2></div>
+    <div class="offbox" id="offBox" hidden>
+      <p class="credit" id="offState" style="padding-top:0">As camadas que você abre ficam guardadas neste aparelho.</p>
+      <div class="studyrow"><button class="btn studybtn" id="offAll">Baixar tudo para usar sem internet (32 MB)</button></div>
+      <div class="studyrow"><button class="btn primary studybtn" id="installBtn" hidden>Instalar como aplicativo</button></div>
+      <p class="credit" id="iosHint" hidden>No iPhone ou iPad: toque em Compartilhar e depois em “Adicionar à Tela de Início”.</p>
     </div>
 
     <div class="sec-h"><h2>Estruturas</h2><button class="link" id="showHidden" hidden>Reexibir ocultas</button></div>
@@ -379,6 +419,7 @@ body.lessoning .status,body.moving .hint,body.lessoning .hint{display:none}
     <p class="desc" id="iDesc"></p>
     <div id="iLib" hidden></div>
     <div id="iFig"></div>
+    <div id="iNote" class="note" hidden></div>
   </div>
   <div class="info-actions">
     <button class="btn primary" id="iFocus">Aproximar</button>
@@ -386,6 +427,7 @@ body.lessoning .status,body.moving .hint,body.lessoning .hint{display:none}
     <button class="btn" id="iIso">Isolar</button>
     <button class="btn" id="iHide">Ocultar</button>
     <button class="btn" id="iShare">Compartilhar</button>
+    <button class="btn" id="iNoteBtn">Anotar</button>
   </div>
 </article>
 
@@ -445,6 +487,17 @@ body.lessoning .status,body.moving .hint,body.lessoning .hint{display:none}
   </div>
 </section>
 
+<section class="guide glass" id="guide" hidden role="dialog" aria-labelledby="gTitle">
+  <div class="info-top"><span class="badge" style="--c:#7fb8ff"><i></i><span>Guia rápido</span></span><span class="tstep" id="gStep"></span><button class="x" id="gSkip" aria-label="Fechar guia">×</button></div>
+  <div class="info-body"><h3 id="gTitle"></h3><p class="desc" id="gText"></p><p class="where" id="gKeys"></p></div>
+  <div class="gdots" id="gDots" aria-hidden="true"></div>
+  <div class="info-actions"><button class="btn" id="gPrev">Voltar</button><button class="btn primary" id="gNext">Próximo</button></div>
+</section>
+<section class="tour glass" id="cards" hidden aria-live="polite">
+  <div class="info-top"><span class="badge" style="--c:#f0cf4a"><i></i><span id="cdName">Cartões de revisão</span></span><span class="tstep" id="cdStep"></span><button class="x" id="cdClose" aria-label="Fechar cartões">×</button></div>
+  <div class="info-body" id="cdBody"></div>
+  <div class="info-actions cdacts" id="cdActions"></div>
+</section>
 <section class="tour glass" id="quiz" hidden aria-live="polite">
   <div class="info-top"><span class="badge" style="--c:#7fe3a0"><i></i><span id="qName">Quiz</span></span><span class="tstep" id="qStep"></span><button class="x" id="qClose" aria-label="Encerrar quiz">×</button></div>
   <div class="info-body">
@@ -711,7 +764,14 @@ function jitter(hex, id, amt) { const c = new THREE.Color(hex); let h = 0; for (
 /* =====================================================================
    Materiais
    ===================================================================== */
-const U = { time: { value: 0 }, flowOn: { value: 1 }, heart: { value: new THREE.Vector3(0.02, 1.27, 0.04) }, bol: { value: new THREE.Vector4(0, -9, 0, 0) }, bolW: { value: 0.025 } };
+// corte com a face preenchida: onde o plano corta uma estrutura, o lado de dentro aparece como superfície
+// sólida na cor dela, com hachura leve, como numa peça anatômica cortada
+function capPatch(sh) {
+  sh.uniforms.uCut = U.cut;
+  sh.fragmentShader = 'uniform float uCut;\n' + sh.fragmentShader.replace('#include <dithering_fragment>',
+    '#include <dithering_fragment>\nif (uCut > 0.5 && !gl_FrontFacing) { float hz = step(0.55, fract((gl_FragCoord.x + gl_FragCoord.y) / 9.0)); vec3 cc = diffuseColor.rgb * (0.78 + 0.08 * hz) + totalEmissiveRadiance * 0.6; gl_FragColor = vec4(cc, max(diffuseColor.a, 0.9 * uCut)); }');
+}
+const U = { cut: { value: 0 }, time: { value: 0 }, flowOn: { value: 1 }, heart: { value: new THREE.Vector3(0.02, 1.27, 0.04) }, bol: { value: new THREE.Vector4(0, -9, 0, 0) }, bolW: { value: 0.025 } };
 function flowMaterial(color, dir) {
   const m = new THREE.MeshStandardMaterial({ color, roughness: 0.38, metalness: 0.06 });
   m.userData.flowDir = dir;
@@ -720,6 +780,7 @@ function flowMaterial(color, dir) {
     sh.vertexShader = 'varying vec3 vWp;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvWp = (modelMatrix * vec4(transformed, 1.0)).xyz;');
     sh.fragmentShader = 'uniform float uTime;\nuniform float uFlowOn;\nuniform float uDir;\nuniform vec3 uHeart;\nvarying vec3 vWp;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>',
       '#include <emissivemap_fragment>\nfloat ph = fract(distance(vWp, uHeart) * 7.0 - uTime * uDir * 1.2);\nfloat pulse = smoothstep(0.0, 0.18, ph) * (1.0 - smoothstep(0.18, 0.55, ph));\ntotalEmissiveRadiance += diffuseColor.rgb * pulse * 0.55 * uFlowOn;');
+    capPatch(sh);
   };
   return m;
 }
@@ -729,6 +790,7 @@ function periMaterial(color) {
     sh.uniforms.uBol = U.bol; sh.uniforms.uBolW = U.bolW;
     sh.vertexShader = 'uniform vec4 uBol;\nuniform float uBolW;\n' + sh.vertexShader.replace('#include <begin_vertex>',
       '#include <begin_vertex>\nvec3 wp = (modelMatrix * vec4(transformed, 1.0)).xyz;\nfloat dd = distance(wp, uBol.xyz);\nfloat sc = length(modelMatrix[0].xyz);\ntransformed += normal * (uBol.w / max(sc, 1e-6)) * exp(-dd * dd / (uBolW * uBolW));');
+    capPatch(sh);
   };
   return m;
 }
@@ -847,6 +909,7 @@ function attach(f, root) {
     else if (PERI.test(d.en)) mat = periMaterial(col);
     else if (sys === 'artery' || sys === 'vein') mat = flowMaterial(jitter(col, d.id, 0.12), sys === 'vein' ? -1 : 1);
     else mat = new THREE.MeshStandardMaterial({ color: (sys === 'muscle' || sys === 'nervous') ? jitter(col, d.id, 0.22) : new THREE.Color(col), roughness: sys === 'skeleton' ? 0.72 : 0.5, metalness: 0.04 });
+    if (!mat.isShaderMaterial && !PERI.test(d.en) && sys !== 'artery' && sys !== 'vein') mat.onBeforeCompile = capPatch;
     mat.side = sys === 'skin' && mat.isShaderMaterial ? THREE.FrontSide : THREE.DoubleSide;
     m.material = mat;
     m.userData = { id: d.id, side: info.side, label: '', opMul: 1, skin: !!mat.isShaderMaterial, baseEm: new THREE.Color(0) };
@@ -887,7 +950,7 @@ let pickables = [], skinPick = [];
 function isOn(id) { const d = DB[id]; return !!d && SYS[d.sys].on && !state.hidden.has(id) && (!state.iso || state.iso.has(id)); }
 function refreshVis() {
   pickables = []; skinPick = [];
-  for (const id in DB) { const on = isOn(id), one = state.isoSide && DB[id].sys === 'muscle'; DB[id].meshes.forEach(m => { const v = on && !(one && m.userData.side && m.userData.side !== state.isoSide); m.visible = v; if (v) (m.userData.skin ? skinPick : pickables).push(m); }); }
+  for (const id in DB) { const on = isOn(id), one = state.isoSide && /^(muscle|nervous|artery|vein)$/.test(DB[id].sys); DB[id].meshes.forEach(m => { const v = on && !(one && m.userData.side && m.userData.side !== state.isoSide); m.visible = v; if (v) (m.userData.skin ? skinPick : pickables).push(m); }); }
   renderLayers(); renderTreeState();
   const sh = $('showHidden'); sh.hidden = state.hidden.size === 0; sh.textContent = 'Reexibir ocultas (' + state.hidden.size + ')';
   $('isoBanner').hidden = !state.iso || !!tour.def;
@@ -934,7 +997,7 @@ function flyTo(center, radius, dirOverride, dur) {
   const fit = radius / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * (camera.aspect < 1 ? 1.5 : 1.08);
   const toDist = clamp(fit, controls.minDistance * 1.5, controls.maxDistance);
   const travel = fromT.distanceTo(center);
-  fly = { t0: performance.now(), dur: dur || clamp(900 + travel * 900, 900, 2200), fromT, toT: center.clone(), fromDir, toDir, fromDist, toDist, bump: Math.max(0, travel * 0.9 - Math.max(fromDist, toDist) * 0.3) };
+  fly = { t0: performance.now(), dur: matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : dur || clamp(900 + travel * 900, 900, 2200), fromT, toT: center.clone(), fromDir, toDir, fromDist, toDist, bump: Math.max(0, travel * 0.9 - Math.max(fromDist, toDist) * 0.3) };
 }
 function flyToMeshes(meshes, dir) { if (!meshes.length) return; const b = boxOf(meshes); flyTo(b.getCenter(new THREE.Vector3()), Math.max(0.02, b.getSize(new THREE.Vector3()).length() / 2), dir); }
 function stepFly(now) {
@@ -969,11 +1032,12 @@ async function select(id, side, label, opts) {
     const ds = descFor(d);
     $('iDesc').textContent = ds.t;
   };
-  fill();
-  const showLib = m => { if (state.sel !== id) return; state.selGroup = new Set(m.ids); paint(); if (!label) { $('iName').textContent = m.n; $('iLatin').textContent = m.la; $('iWhere').textContent = [LIB.reg[m.r].n].concat(side ? ['lado ' + sideName(side)] : []).join(' · '); } renderLibCard(m, side || -1); };
+  fill(); renderNoteBox(id, side);
+  const showLib = m => { if (state.sel !== id) return; renderNoteBox(id, side); state.selGroup = new Set(m.ids); paint(); if (!label) { $('iName').textContent = m.n; $('iLatin').textContent = m.la; $('iWhere').textContent = [LIB.reg[m.r].n].concat(side ? ['lado ' + sideName(side)] : []).join(' · '); } renderLibCard(m, side || -1); };
   if (LIBMAP[id]) showLib(LIBMAP[id]);
   else { state.selGroup = null; renderLibCard(null); if (d.sys === 'muscle' && !LIB) loadLib().then(() => LIBMAP[id] && showLib(LIBMAP[id])).catch(() => {}); }
   if (PATCH.shown && !(LIBMAP[id] && PATCH.shown.id === LIBMAP[id].id)) hideAttach();
+  if (SUPPLY.mid && !(LIBMAP[id] && SUPPLY.mid === LIBMAP[id].id) && !(state.tourHi && state.tourHi.has(id))) clearSupply(true);
   if (!DESC_PT) fetch(BASE + 'desc-pt.json').then(r => r.json()).then(j => { DESC_PT = j; if (state.sel === id) fill(); }).catch(() => {});
   const fig = /Nail plate/.test(d.en) ? 'unhas' : d.sys === 'skin' && !/Hairs|Eyelash/.test(d.en) ? 'pele' : /^Kidney|Renal pelvis/.test(d.en) ? 'rim' : /Jejunum|Duodenum/.test(d.en) ? 'delgado' : null;
   $('iFig').innerHTML = fig ? figureHTML(fig) : '';
@@ -1004,7 +1068,7 @@ renderer.domElement.addEventListener('pointermove', e => { if (e.pointerType ===
 renderer.domElement.addEventListener('pointerleave', () => { hoverQueued = null; state.hover = null; tip.hidden = true; paint(); });
 function doHover(now) {
   if (!hoverQueued || fly || down || now - lastHover < 70) return; lastHover = now;
-  if (quiz.on) { hoverQueued = null; tip.hidden = true; return; }
+  if (quiz.on || SRS.on) { hoverQueued = null; tip.hidden = true; return; }
   const h = pickAt(hoverQueued.x, hoverQueued.y), prev = state.hover;
   if (!h) { if (prev) { state.hover = null; paint(); } tip.hidden = true; renderer.domElement.style.cursor = ''; }
   else {
@@ -1021,6 +1085,7 @@ renderer.domElement.addEventListener('pointerup', e => {
   const now = performance.now(), dbl = now - lastTap < 320; lastTap = now;
   const h = pickAt(e.clientX, e.clientY);
   if (quiz.on) { if (h) quizAnswer(h); return; }
+  if (SRS.on) return;
   if (dbl) { if (h) { select(h.id, h.side); const b = boxOf(selMeshes()); flyTo(h.point.clone().lerp(b.getCenter(new THREE.Vector3()), 0.5), clamp(b.getSize(new THREE.Vector3()).length() / 2, 0.03, 0.25)); } return; }
   if (h) select(h.id, h.side); else deselect();
 });
@@ -1138,12 +1203,12 @@ $('menuBtn').onclick = () => $('panel').classList.add('open');
 $('closePanel').onclick = () => $('panel').classList.remove('open');
 const cutPlane = new THREE.Plane();
 const CUT = { sag: { n: V(-1, 0, 0), min: -0.42, max: 0.42 }, cor: { n: V(0, 0, -1), min: -0.16, max: 0.2 }, tra: { n: V(0, -1, 0), min: 0, max: 1.75 } };
-function applyCut() { if (state.cut === 'none') { renderer.clippingPlanes = []; $('cutRow').hidden = true; return; } const c = CUT[state.cut]; cutPlane.normal.copy(c.n); cutPlane.constant = c.min + (c.max - c.min) * state.cutPos; renderer.clippingPlanes = [cutPlane]; $('cutRow').hidden = false; }
+function applyCut() { U.cut.value = state.cut === 'none' ? 0 : 1; if (state.cut === 'none') { renderer.clippingPlanes = []; $('cutRow').hidden = true; return; } const c = CUT[state.cut]; cutPlane.normal.copy(c.n); cutPlane.constant = c.min + (c.max - c.min) * state.cutPos; renderer.clippingPlanes = [cutPlane]; $('cutRow').hidden = false; }
 $('cutSeg').querySelectorAll('button').forEach(b => b.onclick = () => { $('cutSeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); state.cut = b.dataset.cut; state.cutPos = state.cut === 'tra' ? 0.72 : 0.5; $('cutPos').value = state.cutPos * 1000; applyCut(); });
 $('cutPos').oninput = e => { state.cutPos = e.target.value / 1000; applyCut(); };
 document.addEventListener('keydown', e => {
-  if (e.target.matches('input')) return;
-  if (e.key === 'Escape') { if (!$('lib').hidden) $('lib').hidden = true; else if (LESSON.on) endLesson(); else if (RIG.active) stopMove(); else if (quiz.on) endQuiz(); else if (tour.def) stopTour(); else if (state.iso) { state.iso = null; refreshVis(); } else deselect(); }
+  if ((e.target.matches && e.target.matches('input, textarea, select')) || !$('guide').hidden) return;
+  if (e.key === 'Escape') { if (!$('lib').hidden) $('lib').hidden = true; else if (SRS.on) closeCards(); else if (LESSON.on) endLesson(); else if (RIG.active) stopMove(); else if (quiz.on) endQuiz(); else if (tour.def) stopTour(); else if (state.iso) { state.iso = null; refreshVis(); } else deselect(); }
   if (e.key === 'h' || e.key === 'H') home();
   if (e.key === '/') { e.preventDefault(); q.focus(); }
 });
@@ -1392,7 +1457,7 @@ function labelEl(i) {
   }
   return labelPool[i];
 }
-function uiRects() { return ['panel', 'info', 'tour', 'places', 'status', 'nav', 'isoBanner', 'quiz', 'move', 'lesson', 'lib'].map(id => { const el = $(id); if (!el || el.hidden) return null; const r = el.getBoundingClientRect(); if (!r.width || r.right < 0 || r.left > innerWidth) return null; return r; }).filter(Boolean); }
+function uiRects() { return ['panel', 'info', 'tour', 'places', 'status', 'nav', 'isoBanner', 'quiz', 'move', 'lesson', 'lib', 'cards'].map(id => { const el = $(id); if (!el || el.hidden) return null; const r = el.getBoundingClientRect(); if (!r.width || r.right < 0 || r.left > innerWidth) return null; return r; }).filter(Boolean); }
 function updateLabels(now, force) {
   if (!force && now - lastLabel < 120) return; lastLabel = now;
   let n = 0, path = '';
@@ -1560,6 +1625,7 @@ function tourObjects() {
 }
 function clearStreams() { tour.streams.forEach(s => { scene.remove(s.mesh); s.mesh.geometry.dispose(); s.mesh.material.dispose(); }); tour.streams = []; }
 async function startTour(key) {
+  closeCards(true);
   if (quiz.on) endQuiz(true);
   if (LESSON.on) endLesson(true);
   if (RIG.active) stopMove(true);
@@ -2159,6 +2225,7 @@ function renderQuizCats() {
 const qOf = id => { const d = DB[id]; return { ids: new Set([id]), show: [id], prompt: d.name, latin: d.latin, hint: 'Dica: fica em ' + d.group.toLowerCase() + (d.sides.size === 2 ? ', dos dois lados do corpo' : '') + '.' }; };
 const showMeshes = q => q.show.flatMap(id => DB[id].meshes);
 async function startQuiz(k) {
+  closeCards(true);
   const reg = k.startsWith('reg:') ? k.slice(4) : null;
   const cat = reg ? { name: LESSONS[reg].n, layers: ['muscle', 'skeleton'] } : QUIZ_CATS[k];
   if (tour.def) stopTour(true);
@@ -2420,6 +2487,7 @@ function extraLabelAnchors() {
   const out = [];
   PATCH.labels.forEach(l => { if (l.bone.visible || l.bone.parent) out.push({ g: { id: l.id, side: l.side, text: l.text, sub: l.sub, color: l.color, extra: true }, p: l.bone.localToWorld(l.local.clone()) }); });
   if (RIG.active) RIG.labels().forEach(x => out.push(x));
+  if (typeof SUPPLY !== 'undefined') SUPPLY.labels.forEach(x => out.push(x));
   return out;
 }
 
@@ -2445,11 +2513,18 @@ function renderLibCard(m, side) {
 }
 function renderLibInto(box, m, side, inLesson) {
   const dl = document.createElement('dl'); dl.className = 'libdl';
-  [['Origem', m.o, 'o'], ['Inserção', m.i, 'i'], ['Ação', m.a], ['Inervação', m.ne]].forEach(([t, v, dot]) => {
+  [['Origem', m.o, 'o'], ['Inserção', m.i, 'i'], ['Ação', m.a], ['Inervação', m.ne], ['Irrigação', m.irr]].filter(r => r[1]).forEach(([t, v, dot]) => {
     const dt = document.createElement('dt'); if (dot) { const i = document.createElement('i'); i.className = 'dot ' + dot; dt.appendChild(i); } dt.append(t);
     const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd);
   });
   box.appendChild(dl);
+  const sw = document.createElement('div'); sw.className = 'lchips supw';
+  [['n', 'Ver o nervo no corpo', m.nv, 'O nervo deste músculo não está representado no modelo 3D'], ['a', 'Ver a irrigação no corpo', m.ar, '']].forEach(([k, t, arr, miss]) => {
+    if (!arr) return; const ok = arr.length > 0;
+    const b = libChip(ok ? t : miss, 'supbtn ' + k, () => ok && showSupply(m, side, k)); b.dataset.k = k; b.disabled = !ok;
+    if (SUPPLY.kind === k && SUPPLY.mid === m.id) b.classList.add('on'); sw.appendChild(b);
+  });
+  box.appendChild(sw);
   if (m.nota) { const p = document.createElement('p'); p.className = 'libnota'; p.textContent = m.nota; box.appendChild(p); }
   const mv = inLesson ? [] : movesOf(m);
   if (mv.length) {
@@ -2471,7 +2546,7 @@ async function openMuscle(id, side, opts) {
   opts = opts || {};
   await loadLib(); const m = LIB.byId[id]; if (!m) return;
   side = side || -1;
-  if (tour.def) stopTour(true); if (quiz.on) endQuiz(true); if (RIG.active && !opts.keepMove) stopMove(true);
+  closeCards(true); if (tour.def) stopTour(true); if (quiz.on) endQuiz(true); if (RIG.active && !opts.keepMove) stopMove(true);
   await Promise.all(['muscle', 'skeleton'].map(s => ensureSys(s)));
   if (!LIBSTUDY.saved) { LIBSTUDY.saved = { iso: state.iso, on: {} }; for (const k in SYS) LIBSTUDY.saved.on[k] = SYS[k].on; }
   document.body.classList.add('libstudy');
@@ -2492,6 +2567,7 @@ async function openMuscle(id, side, opts) {
 }
 const LIBSTUDY = { saved: null };
 function leaveLibStudy() {
+  clearSupply(true);
   document.body.classList.remove('libstudy');
   hideAttach(); state.selGroup = null; if (!RIG.active && !LESSON.on) state.isoSide = 0;
   if (!LIBSTUDY.saved) return;
@@ -2596,10 +2672,35 @@ const MOVES = {
       { to: { ankle: -45 }, n: 'Flexão plantar (ponta do pé para baixo)', ag: ['gastrocnemio', 'soleo'], sin: ['tibial-posterior', 'fibular-longo', 'fibular-curto', 'flexor-longo-dedos', 'flexor-longo-halux', 'plantar'], an: ['tibial-anterior', 'extensor-longo-dedos', 'extensor-longo-halux'] },
       { to: { ankle: 0 }, n: 'Volta à posição neutra', ag: ['tibial-anterior'], an: [] }] }
 };
-const CHAIN = { arm: ['wrist', 'pron', 'elbow', 'shRot', 'shAbd', 'shFlex'], leg: ['ankle', 'knee', 'hipRot', 'hipAbd', 'hipFlex'] };
-const JOINT_GROUP = { arm: { shFlex: ['shFlex', 'shAbd', 'shRot'], elbow: ['elbow'], pron: ['pron'], wrist: ['wrist'] }, leg: { hipFlex: ['hipFlex', 'hipAbd', 'hipRot'], knee: ['knee'], ankle: ['ankle'] } };
-const RIG = { side: -1, J: {}, active: null, meshes: null };
-const ptsOf = (re, side) => vertsOf(Object.keys(DB).filter(id => DB[id].sys === 'skeleton' && re.test(DB[id].en)).flatMap(id => sideMeshes(id, side)), 20000);
+const FING_K = ['sec', 'thi', 'fou', 'fif'], fingers = (mcp, pip, dip) => Object.fromEntries(FING_K.flatMap(k => [['MCP' + k, mcp], ['PIP' + k, pip], ['DIP' + k, dip]]));
+Object.assign(MOVES, {
+  'punho-desvio': { n: 'Desvio radial e ulnar do punho', short: 'Desvio radial e ulnar · punho', limb: 'arm', main: 'wristDev', zone: 'hand', rom: 'Desvio radial de 0 a 20° e desvio ulnar de 0 a 30–35°. O desvio radial é menor porque o processo estiloide do rádio, mais comprido, logo encosta no escafoide.', view: V(-0.15, 0.1, 1),
+    phases: [
+      { to: { wristDev: 20 }, n: 'Desvio radial (mão para o lado do polegar)', ag: ['flexor-radial-carpo', 'extensor-radial-longo-carpo', 'extensor-radial-curto-carpo'], sin: ['abdutor-longo-polegar'], an: ['flexor-ulnar-carpo', 'extensor-ulnar-carpo'] },
+      { to: { wristDev: -32 }, n: 'Desvio ulnar (mão para o lado do dedo mínimo)', ag: ['flexor-ulnar-carpo', 'extensor-ulnar-carpo'], an: ['flexor-radial-carpo', 'extensor-radial-longo-carpo', 'extensor-radial-curto-carpo'] },
+      { to: { wristDev: 0 }, n: 'Volta à posição neutra', ag: ['flexor-radial-carpo', 'extensor-radial-longo-carpo'], an: [] }] },
+  dedos: { n: 'Fechar e abrir a mão', short: 'Fechar e abrir a mão · dedos', limb: 'arm', main: 'MCPthi', zone: 'hand', rom: 'Metacarpofalângicas de 0 a 90°, interfalângicas proximais de 0 a 100–110° e distais de 0 a 80–90°. Os dedos ainda estendem uns 20 a 30° além da linha da mão nas metacarpofalângicas.', view: V(-1, 0.15, 0.35),
+    phases: [
+      { to: Object.assign(fingers(85, 100, 70), { tcF: 30, tcA: 12, tcR: 10, tMCP: 45, tIP: 60 }), n: 'Flexão dos dedos (fechar a mão)', ag: ['flexor-superficial-dedos', 'flexor-profundo-dedos', 'flexor-longo-polegar'], sin: ['lumbricais-mao', 'interosseos-palmares', 'interosseos-dorsais-mao', 'flexor-curto-polegar'], an: ['extensor-dedos', 'extensor-indicador', 'extensor-dedo-minimo', 'extensor-longo-polegar'] },
+      { to: Object.assign(fingers(-20, 0, 0), { tcF: -8, tcA: 0, tcR: 0, tMCP: 0, tIP: 0 }), n: 'Extensão dos dedos (abrir a mão)', ag: ['extensor-dedos', 'extensor-indicador', 'extensor-dedo-minimo', 'extensor-longo-polegar', 'extensor-curto-polegar'], sin: ['lumbricais-mao'], an: ['flexor-superficial-dedos', 'flexor-profundo-dedos', 'flexor-longo-polegar'] },
+      { to: Object.assign(fingers(0, 0, 0), { tcF: 0 }), n: 'Volta à posição de repouso', ag: ['flexor-superficial-dedos'], an: [] }] },
+  'polegar-oposicao': { n: 'Oposição do polegar', short: 'Oposição do polegar · mão', limb: 'arm', main: 'tcA', zone: 'hand', solve: 'opposition', rom: 'Na oposição o primeiro metacarpo se afasta da palma, gira sobre o próprio eixo e se dobra, até a polpa do polegar tocar a do dedo mínimo. É o que permite pinçar e segurar objetos, e depende sobretudo da articulação em sela entre o trapézio e o 1º metacarpo.', view: V(-0.3, 0.2, 1),
+    phases: [
+      { to: { tcA: 45, tcF: 40, tcR: 27, tMCP: 25, tIP: 20, MCPfif: 50, PIPfif: 55, DIPfif: 25, MCPfou: 20, PIPfou: 20 }, n: 'Oposição (polegar encontra o dedo mínimo)', ag: ['oponente-polegar', 'abdutor-curto-polegar', 'flexor-curto-polegar'], sin: ['oponente-dedo-minimo', 'flexor-longo-polegar', 'flexor-curto-dedo-minimo-mao'], an: ['abdutor-longo-polegar', 'extensor-curto-polegar', 'extensor-longo-polegar'] },
+      { to: { tcA: 0, tcF: 0, tcR: 0, tMCP: 0, tIP: 0, MCPfif: 0, PIPfif: 0, DIPfif: 0, MCPfou: 0, PIPfou: 0 }, n: 'Reposição (polegar volta ao lado da mão)', ag: ['extensor-longo-polegar', 'abdutor-longo-polegar', 'extensor-curto-polegar'], an: ['oponente-polegar', 'abdutor-curto-polegar', 'flexor-curto-polegar'] }] },
+  'pe-inversao': { n: 'Inversão e eversão do pé', short: 'Inversão e eversão · pé', limb: 'leg', main: 'subtalar', zone: 'foot', rom: 'Inversão de 0 a cerca de 30° e eversão de 0 a 15–20°, somando a articulação subtalar (entre tálus e calcâneo, a única movida aqui) e as articulações do mediopé.', view: V(-0.25, 0.35, 1),
+    phases: [
+      { to: { subtalar: 25 }, n: 'Inversão (planta virada para dentro)', ag: ['tibial-posterior', 'tibial-anterior'], sin: ['flexor-longo-dedos', 'flexor-longo-halux'], an: ['fibular-longo', 'fibular-curto', 'fibular-terceiro'] },
+      { to: { subtalar: -12 }, n: 'Eversão (planta virada para fora)', ag: ['fibular-longo', 'fibular-curto'], sin: ['fibular-terceiro', 'extensor-longo-dedos'], an: ['tibial-posterior', 'tibial-anterior'] },
+      { to: { subtalar: 0 }, n: 'Volta à posição neutra', ag: ['tibial-anterior'], an: [] }] },
+  mastigacao: { n: 'Abrir e fechar a boca', short: 'Abrir e fechar a boca · mandíbula', limb: 'jaw', main: 'jaw', rom: 'A boca abre cerca de 40 a 50 mm entre os incisivos. Primeiro a mandíbula gira nos côndilos; depois os côndilos deslizam para a frente, sobre a eminência articular do temporal. Na abertura também agem os músculos supra-hióideos (digástrico, milo-hióideo, gênio-hióideo), que não estão na biblioteca.', view: V(-1, 0.1, 0.45),
+    phases: [
+      { to: { jaw: 26 }, n: 'Abertura da boca (depressão da mandíbula)', ag: ['pterigoideo-lateral'], an: ['masseter', 'temporal', 'pterigoideo-medial'] },
+      { to: { jaw: 0 }, n: 'Fechamento e mordida (elevação da mandíbula)', ag: ['masseter', 'temporal', 'pterigoideo-medial'], an: ['pterigoideo-lateral'] }] }
+});
+const RIG = { side: -1, J: {}, active: null };
+const ptsOfP = (pred, side) => vertsOf(Object.keys(DB).filter(id => DB[id].sys === 'skeleton' && pred(DB[id].en)).flatMap(id => sideMeshes(id, side)), 20000);
+const ptsOf = (re, side) => ptsOfP(en => re.test(en), side);
 function fitSphere(P) {
   // mínimos quadrados algébricos: x²+y²+z² = 2ax + 2by + 2cz + d
   const A = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], B = [0, 0, 0, 0];
@@ -2621,6 +2722,25 @@ function headCenter(P, S, up) {
   if (!(fs.r > 0.012 && fs.r < 0.04) || fs.c.distanceTo(ext) > 0.045) return ext.clone().add(V(S * 0.022, -0.012, 0.004));
   return fs.c;
 }
+// centro da articulação entre dois ossos: pontos das duas faces que se encaram
+function contactPivot(aEn, bEn, side) {
+  const A = ptsOf(new RegExp('^' + aEn + '$'), side), B = ptsOf(new RegExp('^' + bEn + '$'), side);
+  if (!A.length || !B.length) return null;
+  let dmin = Infinity; const dB = B.map(b => { let m = Infinity; for (const a of A) { const d = a.distanceToSquared(b); if (d < m) m = d; } m = Math.sqrt(m); if (m < dmin) dmin = m; return m; });
+  const near = B.filter((b, i) => dB[i] < dmin + 0.004), nearA = A.filter(a => near.some(b => a.distanceTo(b) < dmin + 0.004));
+  return centroid(near.concat(nearA));
+}
+const FING = ['second', 'third', 'fourth', 'fifth'], ORD = { first: 'First', second: 'Second', third: 'Third', fourth: 'Fourth', fifth: 'Fifth' };
+const phal = (k, f, part) => k + ' phalanx of ' + f + ' finger of ' + part;
+const HANDCH = ['wristDev', 'wrist', 'pron', 'elbow', 'shRot', 'shAbd', 'shFlex'], SHCH = ['shRot', 'shAbd', 'shFlex'], HIPCH = ['hipRot', 'hipAbd', 'hipFlex'];
+const LIMB = {
+  arm: { U: en => /^(Scapula|Clavicle|Manubrium of sternum|Body of sternum|Humerus|Radius|Ulna)$|rib$|^Vertebra (C|T)/.test(en) || HAND.test(en),
+    entries: m => ARM_REG.test(m.r) || ARM_SH.includes(m.id) },
+  leg: { U: en => /^(Hip bone|Sacrum|Coccyx|Femur|Patella|Tibia|Fibula)$|^Vertebra L/.test(en) || FOOT.test(en),
+    entries: m => /^(quadril|coxa|perna)$/.test(m.r) },
+  jaw: { both: true, U: en => /^(Temporal bone|Zygomatic bone|Sphenoid bone|Parietal bone|Frontal bone|Occipital bone|Maxilla|Palatine bone|Mandible)$|^(Upper|Lower) /.test(en),
+    entries: m => /^(masseter|temporal|pterigoideo-medial|pterigoideo-lateral)$/.test(m.id) }
+};
 function buildJoints(side) {
   if (RIG.J[side]) return RIG.J[side];
   const S = side, J = {};
@@ -2636,38 +2756,79 @@ function buildJoints(side) {
   const mm = extreme(T, p => -p.y), lm = extreme(Fi, p => -p.y), an = mm.clone().add(lm).multiplyScalar(0.5).add(V(0, 0.004, 0));
   const toe = extreme(M2, p => p.z);
   // eixo, pivô, ponto de teste e direção inicial do movimento positivo
-  const mk = (pivot, axis, test, dir) => { axis = axis.clone().normalize(); const d = new THREE.Vector3().crossVectors(axis, test.clone().sub(pivot)); if (d.dot(dir) < 0) axis.negate(); return { pivot, axis, angle: 0 }; };
-  const elAx = horizAxis(dist), knAx = horizAxis(fdist), lat = V(S, 0, 0);
-  J.arm = {
-    shFlex: mk(sh, V(1, 0, 0), el, V(0, 0, 1)), shAbd: mk(sh, V(0, 0, 1), el, lat), shRot: mk(sh, el.clone().sub(sh), el.clone().add(V(0, 0, 0.1)), lat),
-    elbow: mk(el, elAx, wr, V(0, 0, 1)), pron: mk(rh, uh.clone().sub(rh), rs, V(0, 0, 1)), wrist: mk(wr, rs.clone().sub(us), hand, V(0, 0, 1)),
-    seg: { sh, el, wr, rh, uh, hand }
+  const mk = (pivot, axis, test, dir, slide) => { axis = axis.clone().normalize(); const d = new THREE.Vector3().crossVectors(axis, test.clone().sub(pivot)); if (d.dot(dir) < 0) axis.negate(); return { pivot, axis, angle: 0, slide }; };
+  const elAx = horizAxis(dist), knAx = horizAxis(fdist), lat = V(S, 0, 0), med = V(-S, 0, 0), ant = V(0, 0, 1);
+  const ch = {
+    shFlex: mk(sh, V(1, 0, 0), el, ant), shAbd: mk(sh, V(0, 0, 1), el, lat), shRot: mk(sh, el.clone().sub(sh), el.clone().add(V(0, 0, 0.1)), lat),
+    elbow: mk(el, elAx, wr, ant), pron: mk(rh, uh.clone().sub(rh), rs, ant), wrist: mk(wr, rs.clone().sub(us), hand, ant), wristDev: mk(wr, V(0, 0, 1), hand, lat)
+  };
+  const boneCh = {}, joints = [
+    { child: en => /^(Humerus|Radius|Ulna)$/.test(en) || HAND.test(en), chans: SHCH },
+    { child: en => /^(Radius|Ulna)$/.test(en) || HAND.test(en), chans: ['elbow'] },
+    { child: en => en === 'Radius' || HAND.test(en), chans: ['pron'] },
+    { child: en => HAND.test(en), chans: ['wrist', 'wristDev'] }
+  ];
+  boneCh.Humerus = SHCH; boneCh.Ulna = ['elbow'].concat(SHCH); boneCh.Radius = ['pron', 'elbow'].concat(SHCH);
+  // dedos: metacarpofalângica, interfalângicas proximal e distal
+  const order = [];
+  FING.forEach(f => {
+    const mc = ORD[f] + ' metacarpal bone', pp = phal('Proximal', f, 'hand'), mp = phal('Middle', f, 'hand'), dp = phal('Distal', f, 'hand');
+    const pM = contactPivot(mc, pp, S), pP = contactPivot(pp, mp, S), pD = contactPivot(mp, dp, S);
+    const tipP = ptsOf(new RegExp('^' + dp + '$'), S); if (!pM || !pP || !pD || !tipP.length) return;
+    const tip = extreme(tipP, p => p.distanceTo(pM)), dir = tip.clone().sub(pM).normalize(), ax = new THREE.Vector3().crossVectors(dir, ant);
+    const k = f.slice(0, 3);
+    ch['MCP' + k] = mk(pM, ax, tip, ant); ch['PIP' + k] = mk(pP, ax, tip, ant); ch['DIP' + k] = mk(pD, ax, tip, ant);
+    boneCh[pp] = ['MCP' + k].concat(HANDCH); boneCh[mp] = ['PIP' + k, 'MCP' + k].concat(HANDCH); boneCh[dp] = ['DIP' + k, 'PIP' + k, 'MCP' + k].concat(HANDCH);
+    order.push('DIP' + k, 'PIP' + k, 'MCP' + k);
+  });
+  // polegar: carpometacarpal (dois eixos), metacarpofalângica e interfalângica
+  const mc1 = 'First metacarpal bone', pp1 = phal('Proximal', 'first', 'hand'), dp1 = phal('Distal', 'first', 'hand');
+  const pC = contactPivot('Trapezium bone', mc1, S), pM1 = contactPivot(mc1, pp1, S), pI = contactPivot(pp1, dp1, S), tP = ptsOf(new RegExp('^' + dp1 + '$'), S);
+  if (pC && pM1 && pI && tP.length) {
+    const ttip = extreme(tP, p => p.distanceTo(pC)), td = ttip.clone().sub(pM1).normalize(), td0 = ttip.clone().sub(pC).normalize();
+    ch.tIP = mk(pI, new THREE.Vector3().crossVectors(td, med), ttip, med); ch.tMCP = mk(pM1, new THREE.Vector3().crossVectors(td, med), ttip, med);
+    ch.tcF = mk(pC, new THREE.Vector3().crossVectors(td0, med), ttip, med); ch.tcA = mk(pC, new THREE.Vector3().crossVectors(td0, ant), ttip, ant);
+    ch.tcR = mk(pC, td0, pM1.clone().add(lat.clone().multiplyScalar(0.01)), ant);
+    boneCh[mc1] = ['tcR', 'tcA', 'tcF'].concat(HANDCH); boneCh[pp1] = ['tMCP', 'tcR', 'tcA', 'tcF'].concat(HANDCH); boneCh[dp1] = ['tIP', 'tMCP', 'tcR', 'tcA', 'tcF'].concat(HANDCH);
+    order.push('tIP', 'tMCP', 'tcR', 'tcA', 'tcF');
+    J.thumbTip = ttip;
+  }
+  J.arm = { ch, joints, labelBones: en => HAND.test(en), local: c => !HANDCH.includes(c), boneCh: en => boneCh[en] || (HAND.test(en) ? HANDCH : null), order: order.concat(HANDCH), seg: { sh, el, wr, rh, uh, hand } };
+  // membro inferior, com a subtalar (inversão e eversão)
+  const pST = contactPivot('Talus', 'Calcaneus', S) || an.clone().add(V(0, -0.02, 0));
+  const heel = extreme(ptsOf(/^Calcaneus$/, S), p => -p.z), fwd = toe.clone().sub(heel).setY(0).normalize(), c42 = Math.cos(42 * DEG), s42 = Math.sin(42 * DEG), c23 = Math.cos(23 * DEG), s23 = Math.sin(23 * DEG);
+  const stAx = fwd.clone().multiplyScalar(c42 * c23).addScaledVector(med, c42 * s23).add(V(0, s42, 0));
+  const mt1 = extreme(ptsOf(/^First metatarsal bone$/, S), p => p.z);
+  const lch = {
+    hipFlex: mk(hip, V(1, 0, 0), kn, ant), hipAbd: mk(hip, V(0, 0, 1), kn, lat), hipRot: mk(hip, kn.clone().sub(hip), kn.clone().add(V(0, 0, 0.1)), lat),
+    knee: mk(kn, knAx, an, V(0, 0, -1)), ankle: mk(an, lm.clone().sub(mm).multiply(V(1, 0.4, 1)), toe, V(0, 1, 0)), subtalar: mk(pST, stAx, mt1, V(0, 1, 0))
   };
   J.leg = {
-    hipFlex: mk(hip, V(1, 0, 0), kn, V(0, 0, 1)), hipAbd: mk(hip, V(0, 0, 1), kn, lat), hipRot: mk(hip, kn.clone().sub(hip), kn.clone().add(V(0, 0, 0.1)), lat),
-    knee: mk(kn, knAx, an, V(0, 0, -1)), ankle: mk(an, lm.clone().sub(mm).multiply(V(1, 0.4, 1)), toe, V(0, 1, 0)),
-    seg: { hip, kn, an, toe }
+    ch: lch, order: ['subtalar', 'ankle', 'knee'].concat(HIPCH), seg: { hip, kn, an, toe },
+    joints: [
+      { child: en => /^(Femur|Patella|Tibia|Fibula)$/.test(en) || FOOT.test(en), chans: HIPCH },
+      { child: en => /^(Tibia|Fibula)$/.test(en) || FOOT.test(en), chans: ['knee'] },
+      { child: en => FOOT.test(en), chans: ['ankle'] },
+      { child: en => FOOT.test(en) && en !== 'Talus', chans: ['subtalar'] }
+    ],
+    boneCh: en => en === 'Femur' ? HIPCH : en === 'Patella' ? ['knee*0.6'].concat(HIPCH) : /^(Tibia|Fibula)$/.test(en) ? ['knee'].concat(HIPCH) : en === 'Talus' ? ['ankle', 'knee'].concat(HIPCH) : FOOT.test(en) ? ['subtalar', 'ankle', 'knee'].concat(HIPCH) : null
+  };
+  // mandíbula: gira em torno dos côndilos e desliza para a frente ao abrir
+  const MD = ptsOf(/^Mandible$/, 0), mdc = centroid(MD), back = MD.filter(p => p.z < mdc.z - 0.015);
+  const cl = extreme(back.filter(p => p.x < 0), p => p.y), cr = extreme(back.filter(p => p.x > 0), p => p.y);
+  const pJ = cl && cr ? cl.clone().add(cr).multiplyScalar(0.5).add(V(0, -0.004, 0)) : mdc, chin = extreme(MD, p => p.z - p.y * 0.3);
+  J.jaw = {
+    ch: { jaw: mk(pJ, V(1, 0, 0), chin, V(0, -1, 0), V(0, -0.003, 0.016)) }, order: ['jaw'], seg: { jaw: pJ, chin },
+    joints: [{ child: en => en === 'Mandible' || /^Lower /.test(en), chans: ['jaw'] }],
+    boneCh: en => en === 'Mandible' || /^Lower /.test(en) ? ['jaw'] : null
   };
   return RIG.J[side] = J;
 }
-// peso de cada vértice de músculo em cada articulação: segue o osso mais próximo, com transição suave
-// (0 = acompanha os ossos de cima da articulação, 1 = os de baixo)
-const JOINT_BONES = {
-  arm: {
-    shFlex: [/^(Scapula|Clavicle|Manubrium of sternum|Body of sternum)$|rib$|^Vertebra (C|T)/, /^(Humerus|Radius|Ulna)$|HAND/],
-    elbow: [/^(Humerus|Scapula|Clavicle)$/, /^(Radius|Ulna)$|HAND/],
-    pron: [/^(Humerus|Ulna)$/, /^Radius$|HAND/],
-    wrist: [/^(Radius|Ulna|Humerus)$/, /HAND/]
-  },
-  leg: {
-    hipFlex: [/^(Hip bone|Sacrum|Coccyx)$|^Vertebra L/, /^(Femur|Patella|Tibia|Fibula)$|FOOT/],
-    knee: [/^(Femur|Hip bone)$/, /^(Tibia|Fibula)$|FOOT/],
-    ankle: [/^(Tibia|Fibula|Femur)$/, /FOOT/]
-  }
-};
-function boneGrid(re, side) {
-  const test = n => re.source.includes('HAND') && HAND.test(n) || re.source.includes('FOOT') && FOOT.test(n) || re.test(n);
-  const P = vertsOf(Object.keys(DB).filter(id => DB[id].sys === 'skeleton' && test(DB[id].en)).flatMap(id => sideMeshes(id, side)), 30000);
+function boneGridP(pred, side, clip) {
+  let M = Object.keys(DB).filter(id => DB[id].sys === 'skeleton' && pred(DB[id].en)).flatMap(id => sideMeshes(id, side));
+  if (clip) M = M.filter(m => boxOf([m]).intersectsBox(clip));
+  const P = vertsOf(M, 30000);
+  if (!P.length) return { q: () => -1, box: new THREE.Box3() };
   // grade densa (CSR) com células de 1,5 cm; busca limitada a 6 cm
   const cell = 0.015, R = 4, mn = V(Infinity, Infinity, Infinity), mx = V(-Infinity, -Infinity, -Infinity);
   P.forEach(p => { mn.min(p); mx.max(p); });
@@ -2677,7 +2838,7 @@ function boneGrid(re, side) {
   for (let i = 1; i < cnt.length; i++) cnt[i] += cnt[i - 1];
   const fill = cnt.slice(), XYZ = new Float32Array(P.length * 3);
   P.forEach(p => { const k = fill[ci(p)]++; XYZ[k * 3] = p.x; XYZ[k * 3 + 1] = p.y; XYZ[k * 3 + 2] = p.z; });
-  return p => {
+  const q = p => {
     const gx = Math.floor((p.x - mn.x) / cell), gy = Math.floor((p.y - mn.y) / cell), gz = Math.floor((p.z - mn.z) / cell);
     let best = Infinity;
     for (let k = 0; k <= R; k++) {
@@ -2693,32 +2854,82 @@ function boneGrid(re, side) {
     }
     return best < Infinity ? Math.sqrt(best) : -1;
   };
+  return { q, box: new THREE.Box3(mn, mx).expandByScalar(0.05) };
+}
+// grade com o osso de cada ponto: devolve o osso mais próximo e o mais próximo de outro osso
+function labelGrid(pred, side) {
+  const names = [], P = [], L = [];
+  Object.keys(DB).filter(id => DB[id].sys === 'skeleton' && pred(DB[id].en)).forEach(id => {
+    const pts = vertsOf(sideMeshes(id, side), 2500); if (!pts.length) return;
+    names.push(DB[id].en); pts.forEach(p => { P.push(p); L.push(names.length - 1); });
+  });
+  const cell = 0.008, mn = V(Infinity, Infinity, Infinity), mx = V(-Infinity, -Infinity, -Infinity);
+  P.forEach(p => { mn.min(p); mx.max(p); });
+  const nx = Math.ceil((mx.x - mn.x) / cell) + 1, ny = Math.ceil((mx.y - mn.y) / cell) + 1, nz = Math.ceil((mx.z - mn.z) / cell) + 1;
+  const ci = p => (Math.floor((p.x - mn.x) / cell) * ny + Math.floor((p.y - mn.y) / cell)) * nz + Math.floor((p.z - mn.z) / cell);
+  const cnt = new Int32Array(nx * ny * nz + 1); P.forEach(p => cnt[ci(p) + 1]++);
+  for (let i = 1; i < cnt.length; i++) cnt[i] += cnt[i - 1];
+  const fill = cnt.slice(), XYZ = new Float32Array(P.length * 3), LB = new Int16Array(P.length);
+  P.forEach((p, i) => { const k = fill[ci(p)]++; XYZ[k * 3] = p.x; XYZ[k * 3 + 1] = p.y; XYZ[k * 3 + 2] = p.z; LB[k] = L[i]; });
+  const box = new THREE.Box3(mn.clone(), mx.clone()).expandByScalar(0.02), best = new Float64Array(names.length);
+  const q = p => {
+    if (!box.containsPoint(p)) return null;
+    best.fill(Infinity);
+    const gx = Math.floor((p.x - mn.x) / cell), gy = Math.floor((p.y - mn.y) / cell), gz = Math.floor((p.z - mn.z) / cell), R = 3;
+    for (let x = Math.max(0, gx - R); x <= Math.min(nx - 1, gx + R); x++) for (let y = Math.max(0, gy - R); y <= Math.min(ny - 1, gy + R); y++) for (let z = Math.max(0, gz - R); z <= Math.min(nz - 1, gz + R); z++) {
+      const c = (x * ny + y) * nz + z;
+      for (let i = cnt[c]; i < cnt[c + 1]; i++) { const ex = XYZ[i * 3] - p.x, ey = XYZ[i * 3 + 1] - p.y, ez = XYZ[i * 3 + 2] - p.z, d = ex * ex + ey * ey + ez * ez; if (d < best[LB[i]]) best[LB[i]] = d; }
+    }
+    let a = -1, b = -1; for (let i = 0; i < names.length; i++) { if (best[i] === Infinity) continue; if (a < 0 || best[i] < best[a]) { b = a; a = i; } else if (b < 0 || best[i] < best[b]) b = i; }
+    return a < 0 ? null : { a: names[a], da: Math.sqrt(best[a]), b: b < 0 ? null : names[b], db: b < 0 ? Infinity : Math.sqrt(best[b]) };
+  };
+  return { q };
 }
 const _q = new THREE.Quaternion(), _m1 = new THREE.Matrix4(), _m2 = new THREE.Matrix4(), _t = new THREE.Vector3();
-function rotMatrix(j, ang, out) { _q.setFromAxisAngle(j.axis, ang); out.makeTranslation(j.pivot.x, j.pivot.y, j.pivot.z).multiply(_m2.makeRotationFromQuaternion(_q)).multiply(_m1.makeTranslation(-j.pivot.x, -j.pivot.y, -j.pivot.z)); return out; }
+function rotMatrix(j, ang, out) {
+  _q.setFromAxisAngle(j.axis, ang);
+  out.makeTranslation(j.pivot.x, j.pivot.y, j.pivot.z).multiply(_m2.makeRotationFromQuaternion(_q)).multiply(_m1.makeTranslation(-j.pivot.x, -j.pivot.y, -j.pivot.z));
+  if (j.slide) out.premultiply(_m1.makeTranslation(j.slide.x * ang, j.slide.y * ang, j.slide.z * ang));
+  return out;
+}
 function prepRig(limb, side) {
   const key = limb + side; if (RIG.cache && RIG.cache[key]) return RIG.cache[key];
-  const J = buildJoints(side)[limb], S = side;
-  const boneSets = limb === 'arm'
-    ? [[/^Humerus$/, ['shRot', 'shAbd', 'shFlex']], [/^Ulna$/, ['elbow', 'shRot', 'shAbd', 'shFlex']], [/^Radius$/, ['pron', 'elbow', 'shRot', 'shAbd', 'shFlex']], [HAND, ['wrist', 'pron', 'elbow', 'shRot', 'shAbd', 'shFlex']]]
-    : [[/^Femur$/, ['hipRot', 'hipAbd', 'hipFlex']], [/^Patella$/, ['knee*0.6', 'hipRot', 'hipAbd', 'hipFlex']], [/^(Tibia|Fibula)$/, ['knee', 'hipRot', 'hipAbd', 'hipFlex']], [FOOT, ['ankle', 'knee', 'hipRot', 'hipAbd', 'hipFlex']]];
+  const L = LIMB[limb], S = L.both ? 0 : side, JJ = buildJoints(side)[limb], ch = JJ.ch;
+  const sideOk = m => L.both || m.userData.side === S;
   const bones = [];
-  boneSets.forEach(([re, ch]) => Object.keys(DB).filter(id => DB[id].sys === 'skeleton' && re.test(DB[id].en)).forEach(id => sideMeshes(id, S).filter(m => m.userData.side === S).forEach(m => { m.updateWorldMatrix(true, false); bones.push({ m, ch: ch.map(c => { const [n, f] = c.split('*'); return { n, f: f ? +f : 1 }; }), w0: m.matrixWorld.clone() }); })));
-  const entries = LIB.musculos.filter(m => limb === 'arm' ? (ARM_REG.test(m.r) || ARM_SH.includes(m.id)) : /^(quadril|coxa|perna)$/.test(m.r));
-  const DIST = {}; for (const j in JOINT_BONES[limb]) DIST[j] = JOINT_BONES[limb][j].map(re => boneGrid(re, S));
+  Object.keys(DB).filter(id => DB[id].sys === 'skeleton').forEach(id => {
+    const list = JJ.boneCh(DB[id].en); if (!list) return;
+    sideMeshes(id, S).filter(m => L.both || m.userData.side === S).forEach(m => { m.updateWorldMatrix(true, false); bones.push({ m, ch: list.filter(c => ch[c.split('*')[0]]).map(c => { const [n, f] = c.split('*'); return { n, f: f ? +f : 1 }; }), w0: m.matrixWorld.clone() }); });
+  });
+  // para cada articulação: ossos de baixo (filhos) contra todos os outros do membro (pais)
+  const joints = JJ.joints.filter(j => j.chans.every(c => ch[c])).map(j => { const C = boneGridP(en => L.U(en) && j.child(en), S); return { chans: j.chans, C, P: boneGridP(en => L.U(en) && !j.child(en), S, C.box) }; });
+  const LG = JJ.labelBones ? labelGrid(en => L.U(en) && JJ.labelBones(en), S) : null;
+  const localOf = en => { const l = JJ.boneCh(en) || []; return new Set(l.filter(c => JJ.local(c))); };
   const muscles = [];
-  entries.forEach(e => e.ids.forEach(id => sideMeshes(id, S).filter(m => m.userData.side === S).forEach(m => {
+  LIB.musculos.filter(L.entries).forEach(e => e.ids.forEach(id => sideMeshes(id, S).filter(sideOk).forEach(m => {
     m.updateWorldMatrix(true, false);
     const pos = m.geometry.attributes.position, n = pos.count, base = new Float32Array(n * 3), v = new THREE.Vector3();
     for (let i = 0; i < n; i++) { v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld); base[i * 3] = v.x; base[i * 3 + 1] = v.y; base[i * 3 + 2] = v.z; }
-    const W = {}; CHAIN[limb].forEach(c => W[c] = new Float32Array(n));
+    const W = {}; JJ.order.forEach(c => { if (ch[c]) W[c] = new Float32Array(n); });
     for (let i = 0; i < n; i++) {
       v.set(base[i * 3], base[i * 3 + 1], base[i * 3 + 2]);
-      for (const j in DIST) { const dP = DIST[j][0](v), dC = DIST[j][1](v), w = dC < 0 ? 0 : dP < 0 ? 1 : smoothstep(-0.012, 0.012, dP - dC); JOINT_GROUP[limb][j].forEach(c => W[c][i] = w); }
+      for (const j of joints) {
+        if (!j.C.box.containsPoint(v)) continue;
+        const dC = j.C.q(v); if (dC < 0) continue;
+        const dP = j.P.q(v), w = dP < 0 ? 1 : smoothstep(-0.012, 0.012, dP - dC);
+        j.chans.forEach(c => W[c][i] = w);
+      }
+      if (LG) { // dedos e polegar: segue o osso da mão mais próximo, com mistura suave com o segundo
+        const r = LG.q(v);
+        if (r && r.da < 0.02) {
+          const t = r.b ? smoothstep(0, 0.006, r.db - r.da) * 0.5 + 0.5 : 1, A = localOf(r.a), B = r.b ? localOf(r.b) : new Set();
+          A.forEach(c => { if (W[c]) W[c][i] += t; }); B.forEach(c => { if (W[c]) W[c][i] += 1 - t; });
+        }
+      }
     }
     // eixo do ventre muscular para o abaulamento na contração
     const c = V(0, 0, 0); for (let i = 0; i < n; i++) c.add(v.set(base[i * 3], base[i * 3 + 1], base[i * 3 + 2])); c.divideScalar(n);
-    let cov = [0, 0, 0, 0, 0, 0]; for (let i = 0; i < n; i++) { const x = base[i * 3] - c.x, y = base[i * 3 + 1] - c.y, z = base[i * 3 + 2] - c.z; cov[0] += x * x; cov[1] += x * y; cov[2] += x * z; cov[3] += y * y; cov[4] += y * z; cov[5] += z * z; }
+    const cov = [0, 0, 0, 0, 0, 0]; for (let i = 0; i < n; i++) { const x = base[i * 3] - c.x, y = base[i * 3 + 1] - c.y, z = base[i * 3 + 2] - c.z; cov[0] += x * x; cov[1] += x * y; cov[2] += x * z; cov[3] += y * y; cov[4] += y * z; cov[5] += z * z; }
     let ax = V(0, 1, 0); for (let it = 0; it < 12; it++) { ax = V(cov[0] * ax.x + cov[1] * ax.y + cov[2] * ax.z, cov[1] * ax.x + cov[3] * ax.y + cov[4] * ax.z, cov[2] * ax.x + cov[4] * ax.y + cov[5] * ax.z).normalize(); }
     let tmin = Infinity, tmax = -Infinity; const T = new Float32Array(n), R = new Float32Array(n * 3); let rsum = 0;
     for (let i = 0; i < n; i++) { v.set(base[i * 3] - c.x, base[i * 3 + 1] - c.y, base[i * 3 + 2] - c.z); const t = v.dot(ax); T[i] = t; if (t < tmin) tmin = t; if (t > tmax) tmax = t; v.addScaledVector(ax, -t); const r = v.length(); rsum += r; if (r > 1e-6) v.divideScalar(r); R[i * 3] = v.x; R[i * 3 + 1] = v.y; R[i * 3 + 2] = v.z; }
@@ -2726,19 +2937,18 @@ function prepRig(limb, side) {
     const g = new THREE.BufferGeometry(); g.setIndex(m.geometry.index); g.setAttribute('position', new THREE.BufferAttribute(base.slice(), 3)); g.computeVertexNormals(); g.computeBoundingSphere();
     muscles.push({ m, e: e.id, part: DB[m.userData.id].en, base, W, T, R, amp: Math.min(0.006, 0.22 * rsum / n), g, g0: m.geometry });
   })));
-  return (RIG.cache = RIG.cache || {})[key] = { limb, side, J, bones, muscles };
+  return (RIG.cache = RIG.cache || {})[key] = { limb, side: S, J: ch, order: JJ.order.filter(c => ch[c]), seg: JJ.seg, bones, muscles };
 }
 function applyRig(rig, act) {
-  const J = rig.J, ch = CHAIN[rig.limb];
-  // ossos: produto das rotações da cadeia
+  const J = rig.J;
   rig.bones.forEach(b => {
     const M = new THREE.Matrix4();
     for (let k = b.ch.length - 1; k >= 0; k--) { const c = b.ch[k], j = J[c.n]; if (j.angle) M.multiply(rotMatrix(j, j.angle * c.f, new THREE.Matrix4())); }
     M.multiply(b.w0);
     b.m.matrix.copy(b.m.parent.matrixWorld).invert().multiply(M); b.m.matrixWorldNeedsUpdate = true;
   });
-  const active = ch.filter(c => J[c].angle);
-  const ax = active.map(c => J[c].axis), pv = active.map(c => J[c].pivot), an = active.map(c => J[c].angle);
+  const active = rig.order.filter(c => J[c].angle);
+  const ax = active.map(c => J[c].axis), pv = active.map(c => J[c].pivot), an = active.map(c => J[c].angle), sl = active.map(c => J[c].slide);
   rig.muscles.forEach(mu => {
     const p = mu.g.attributes.position.array, B = mu.base, n = B.length / 3, a = act(mu), Ws = active.map(c => mu.W[c]);
     for (let i = 0; i < n; i++) {
@@ -2751,6 +2961,7 @@ function applyRig(rig, act) {
         x = q.x + px * cs + (u.y * pz - u.z * py) * sn + u.x * d;
         y = q.y + py * cs + (u.z * px - u.x * pz) * sn + u.y * d;
         z = q.z + pz * cs + (u.x * py - u.y * px) * sn + u.z * d;
+        if (sl[c]) { x += sl[c].x * th; y += sl[c].y * th; z += sl[c].z * th; }
       }
       p[i * 3] = x; p[i * 3 + 1] = y; p[i * 3 + 2] = z;
     }
@@ -2765,7 +2976,22 @@ function attachRig(rig) {
 function detachRig(rig) {
   rig.bones.forEach(b => { b.m.matrixAutoUpdate = true; b.m.updateMatrix(); b.m.matrixWorldNeedsUpdate = true; });
   rig.muscles.forEach(mu => { mu.m.geometry = mu.g0; mu.m.matrixAutoUpdate = true; mu.m.updateMatrix(); mu.m.matrixWorldNeedsUpdate = true; mu.m.material.emissive.set(0); });
-  for (const c of CHAIN[rig.limb]) rig.J[c].angle = 0;
+  for (const c in rig.J) rig.J[c].angle = 0;
+}
+// oposição: busca os ângulos da carpometacarpal que levam a ponta do polegar à do dedo mínimo
+function solveOpposition(rig) {
+  const J = rig.J; if (!J.tcF || !J.MCPfif) return null;
+  const fixed = { tMCP: 25, tIP: 20, MCPfif: 50, PIPfif: 55, DIPfif: 25, MCPfou: 20, PIPfou: 20 };
+  const tipOf = (names, pt, ang) => { const M = new THREE.Matrix4(); for (let k = names.length - 1; k >= 0; k--) { const a = ang[names[k]] || 0; if (a) M.multiply(rotMatrix(J[names[k]], a * DEG, new THREE.Matrix4())); } return pt.clone().applyMatrix4(M); };
+  const fifthTip = vertsOf(sideMeshes('skeleton:' + phal('Distal', 'fifth', 'hand'), rig.side), 2000).reduce((b, p) => p.distanceTo(J.MCPfif.pivot) > b.distanceTo(J.MCPfif.pivot) ? p : b);
+  const thumbTip = vertsOf(sideMeshes('skeleton:' + phal('Distal', 'first', 'hand'), rig.side), 2000).reduce((b, p) => p.distanceTo(J.tcF.pivot) > b.distanceTo(J.tcF.pivot) ? p : b);
+  const target = tipOf(['DIPfif', 'PIPfif', 'MCPfif'], fifthTip, fixed);
+  let best = null, bd = Infinity;
+  for (let a = 0; a <= 70; a += 2.5) for (let f = -10; f <= 70; f += 2.5) {
+    const ang = Object.assign({ tcA: a, tcF: f, tcR: 0.6 * a }, fixed), p = tipOf(['tIP', 'tMCP', 'tcR', 'tcA', 'tcF'], thumbTip, ang), d = p.distanceTo(target);
+    if (d < bd) { bd = d; best = ang; }
+  }
+  return best;
 }
 
 /* ---------- reprodução do movimento ---------- */
@@ -2775,11 +3001,12 @@ const inRole = (set, mu) => { const s = set.get(mu.e); return !!s && (s.all || s
 async function startMove(key, opts) {
   opts = opts || {};
   const mv = MOVES[key]; if (!mv) return;
-  if (tour.def) stopTour(true); if (quiz.on) endQuiz(true);
+  closeCards(true); if (tour.def) stopTour(true); if (quiz.on) endQuiz(true);
   if (RIG.active) stopMove(true);
-  hideAttach();
+  hideAttach(); clearSupply(true);
   await Promise.all(['skeleton', 'muscle'].map(s => ensureSys(s))); await loadLib();
-  const side = RIG.side, rig = prepRig(mv.limb, side);
+  const rig = prepRig(mv.limb, RIG.side), side = rig.side;
+  if (mv.solve === 'opposition' && !mv._solved) { const o = solveOpposition(rig); if (o) { Object.keys(o).forEach(k => o[k] = Math.round(o[k])); mv.phases[0].to = o; } mv._solved = true; }
   // se veio da ficha de um músculo, guarda o estado de antes da ficha
   const saved = { iso: state.iso, labels: state.labels, on: {}, op: {} };
   for (const k in SYS) { saved.on[k] = SYS[k].on; saved.op[k] = SYS[k].op; }
@@ -2792,20 +3019,23 @@ async function startMove(key, opts) {
   RIG.active = { key, mv, rig, saved, t: 0, phase: -1, from: {}, to: {}, dur: 1, hold: 0, playing: true, speed: 1, only: opts.only !== false, focus: opts.focus || null, act: 0, manual: false, embed: !!opts.embed };
   document.body.classList.add('moving');
   refreshVis();
-  const S = rig.J.seg, c = mv.limb === 'arm' ? S.el.clone().lerp(S.sh, 0.25) : S.kn.clone().lerp(S.hip, 0.3);
-  flyTo(c.add(V(0, mv.pose && mv.pose.elbow ? 0.05 : 0, 0.08)), mv.limb === 'arm' ? 0.34 : 0.5, mv.view, 1200);
+  const S = rig.seg;
+  if (mv.zone === 'hand') flyTo(S.hand.clone().lerp(S.wr, 0.55), 0.17, mv.view, 1200);
+  else if (mv.zone === 'foot') flyTo(S.an.clone().lerp(S.toe, 0.45), 0.24, mv.view, 1200);
+  else if (mv.limb === 'jaw') flyTo(S.jaw.clone().lerp(S.chin, 0.5).add(V(0, 0.02, 0)), 0.2, mv.view, 1200);
+  else { const c = mv.limb === 'arm' ? S.el.clone().lerp(S.sh, 0.25) : S.kn.clone().lerp(S.hip, 0.3); flyTo(c.add(V(0, mv.pose && mv.pose.elbow ? 0.05 : 0, 0.08)), mv.limb === 'arm' ? 0.34 : 0.5, mv.view, 1200); }
   if (!opts.embed) { $('move').hidden = false; $('mvName').textContent = mv.n; }
   buildMoveUI();
   nextPhase(true);
   if (opts.focus) { const m = LIB.byId[opts.focus]; if (m) showAttach(m, side); }
 }
-function curAngles() { const J = RIG.active.rig.J, o = {}; CHAIN[RIG.active.mv.limb].forEach(c => o[c] = J[c].angle / DEG); return o; }
+function curAngles() { const R = RIG.active.rig, o = {}; R.order.forEach(c => o[c] = R.J[c].angle / DEG); return o; }
 function nextPhase(first) {
   const A = RIG.active, mv = A.mv;
   A.from = curAngles();
   if (first && mv.pose) { A.to = Object.assign({}, A.from, mv.pose); A.phase = -1; A.isPose = true; }
   else { A.isPose = false; A.phase = (A.phase + 1) % mv.phases.length; A.to = Object.assign({}, A.from, mv.pose || {}, mv.phases[A.phase].to); }
-  const delta = Math.max(...Object.keys(A.to).map(k => Math.abs(A.to[k] - A.from[k])));
+  const delta = Math.max(0, ...Object.keys(A.to).filter(k => k in A.from).map(k => Math.abs(A.to[k] - A.from[k])));
   A.dur = Math.max(0.6, delta / 55); A.t = 0; A.hold = 0;
   renderMovePhase();
 }
@@ -2821,7 +3051,7 @@ function updateMove(dt) {
   if (A.playing && !A.manual) {
     A.t += dt * A.speed;
     const u = clamp(A.t / A.dur, 0, 1), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
-    for (const k in A.to) A.rig.J[k].angle = (A.from[k] + (A.to[k] - A.from[k]) * e) * DEG;
+    for (const k in A.to) if (A.rig.J[k]) A.rig.J[k].angle = (A.from[k] + (A.to[k] - A.from[k]) * e) * DEG;
     A.act = Math.sin(Math.PI * Math.min(1, u * 1.15)) * 0.7 + (u < 1 ? 0.3 : 0.15);
     if (u >= 1) { A.hold += dt * A.speed; if (A.hold > 0.55) nextPhase(); }
   }
@@ -2901,13 +3131,13 @@ $('mvSlider').oninput = e => {
   const dir = Math.sign(val - prev); if (dir) { let best = A.phase; A.mv.phases.forEach((p, i) => { const tgt = p.to[A.mv.main], start = i ? A.mv.phases[i - 1].to[A.mv.main] : 0; if (Math.sign(tgt - start) === dir && (tgt - val) * dir >= 0 && (val - start) * dir >= -1) best = i; }); if (best !== A.phase) { A.phase = best; A.isPose = false; renderMovePhase(); } }
   J[A.mv.main].angle = val * DEG;
   // movimentos acoplados (quadril com joelho) acompanham proporcionalmente
-  const p1 = A.mv.phases[0].to; for (const k in p1) if (k !== A.mv.main && p1[A.mv.main]) J[k].angle = clamp(val / p1[A.mv.main], 0, 1) * p1[k] * DEG;
+  const p1 = A.mv.phases[0].to; for (const k in p1) if (k !== A.mv.main && p1[A.mv.main] && J[k]) J[k].angle = clamp(val / p1[A.mv.main], 0, 1) * p1[k] * DEG;
   A.act = 0.85; updateMoveReadout();
 };
 function renderMoveMenu() {
   const box = $('moveList'); box.innerHTML = '';
-  [['Ombro', ['ombro-flexao', 'ombro-abducao', 'ombro-rotacao']], ['Cotovelo e antebraço', ['cotovelo', 'pronossupinacao']], ['Punho', ['punho']], ['Quadril', ['quadril-flexao', 'quadril-abducao']], ['Joelho e tornozelo', ['joelho', 'tornozelo']]].forEach(([g, ks]) => {
-    ks.forEach(k => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = MOVES[k].n.replace(/ do (ombro|cotovelo|punho|quadril|joelho|tornozelo)$/, '').replace(/^Pronação e supinação$/, 'Pronação e supinação') + ' · ' + g.toLowerCase().split(' ')[0]; b.title = MOVES[k].n; b.onclick = () => startMove(k); box.appendChild(b); });
+  [['Ombro', ['ombro-flexao', 'ombro-abducao', 'ombro-rotacao']], ['Cotovelo e antebraço', ['cotovelo', 'pronossupinacao']], ['Punho', ['punho']], ['Mão', ['punho-desvio', 'dedos', 'polegar-oposicao']], ['Quadril', ['quadril-flexao', 'quadril-abducao']], ['Joelho e tornozelo', ['joelho', 'tornozelo', 'pe-inversao']], ['Mandíbula', ['mastigacao']]].forEach(([g, ks]) => {
+    ks.forEach(k => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = MOVES[k].short || MOVES[k].n.replace(/ do (ombro|cotovelo|punho|quadril|joelho|tornozelo)$/, '').replace(/^Pronação e supinação$/, 'Pronação e supinação') + ' · ' + g.toLowerCase().split(' ')[0]; b.title = MOVES[k].n; b.onclick = () => startMove(k); box.appendChild(b); });
   });
 }
 
@@ -2928,8 +3158,8 @@ const LESSONS = {
   antebraco: { n: 'Punho e mão', bones: /^(Radius|Ulna)$|carpal|metacarpal|phalanx of .* hand|^(Scaphoid|Lunate|Triquetrum|Pisiform|Trapezium|Trapezoid|Capitate|Hamate) bone$/, view: V(-0.6, 0.1, 1),
     ossos: 'O punho é a articulação do rádio com a primeira fileira dos oito ossos do carpo (escafoide, semilunar, piramidal e pisiforme; na fileira de baixo, trapézio, trapezoide, capitato e hamato). Depois vêm os cinco metacarpos e as falanges: três por dedo e duas no polegar.',
     marcos: 'Os flexores nascem do epicôndilo medial e correm na frente do antebraço; os extensores nascem do epicôndilo lateral e correm atrás. Os tendões que chegam à mão se prendem nos metacarpos e nas falanges.',
-    mus: ['flexor-radial-carpo', 'palmar-longo', 'flexor-ulnar-carpo', 'flexor-superficial-dedos', 'flexor-profundo-dedos', 'extensor-radial-longo-carpo', 'extensor-radial-curto-carpo', 'extensor-dedos', 'extensor-ulnar-carpo', 'abdutor-curto-polegar', 'oponente-polegar', 'adutor-polegar'],
-    moves: ['punho'] },
+    mus: ['flexor-radial-carpo', 'palmar-longo', 'flexor-ulnar-carpo', 'flexor-superficial-dedos', 'flexor-profundo-dedos', 'flexor-longo-polegar', 'extensor-radial-longo-carpo', 'extensor-radial-curto-carpo', 'extensor-dedos', 'extensor-ulnar-carpo', 'abdutor-curto-polegar', 'oponente-polegar', 'adutor-polegar', 'lumbricais-mao'],
+    moves: ['punho', 'punho-desvio', 'dedos', 'polegar-oposicao'] },
   quadril: { n: 'Quadril', bones: /^(Hip bone|Sacrum|Coccyx|Femur)$/, view: V(-0.8, 0.15, 0.8),
     ossos: 'O quadril é a articulação da cabeça do fêmur com o acetábulo do osso do quadril. Ao contrário do ombro, o encaixe é profundo e firme, porque sustenta o peso do corpo. Cada osso do quadril é a fusão de três: ílio, ísquio e púbis; atrás, ele se une ao sacro.',
     marcos: 'Pontos de fixação: as espinhas ilíacas anterossuperior e anteroinferior, a crista ilíaca, a face glútea do ílio, o túber isquiático (de onde saem os isquiotibiais) e, no fêmur, os trocanteres maior e menor e a linha áspera.',
@@ -2944,7 +3174,12 @@ const LESSONS = {
     ossos: 'O tornozelo é o encaixe do tálus entre a tíbia e a fíbula, como uma pinça formada pelos maléolos medial e lateral. Abaixo vêm o calcâneo (o calcanhar), o navicular, o cuboide, três cuneiformes, cinco metatarsos e as falanges, organizados em arcos que amortecem o passo.',
     marcos: 'Pontos de fixação: a tuberosidade do calcâneo (tendão do calcâneo), o cuneiforme medial e a base do 1º metatarso (tibial anterior e fibular longo), a base do 5º metatarso (fibular curto) e as falanges dos dedos.',
     mus: ['tibial-anterior', 'extensor-longo-dedos', 'extensor-longo-halux', 'fibular-longo', 'fibular-curto', 'gastrocnemio', 'soleo', 'tibial-posterior', 'flexor-longo-dedos', 'flexor-longo-halux'],
-    moves: ['tornozelo'] }
+    moves: ['tornozelo', 'pe-inversao'] },
+  mandibula: { n: 'Mandíbula e mastigação', bones: /^(Mandible|Temporal bone|Zygomatic bone|Maxilla|Sphenoid bone)$/, view: V(-1, 0.1, 0.4),
+    ossos: 'A mandíbula é o único osso do crânio que se move. Ela se articula dos dois lados com o osso temporal, na articulação temporomandibular (ATM), logo à frente da orelha. Cada ATM tem um disco de cartilagem entre o côndilo da mandíbula e a fossa do temporal, e as duas funcionam sempre juntas.',
+    marcos: 'Pontos de fixação: o arco zigomático e o ângulo da mandíbula (masseter), a fossa temporal e o processo coronoide (temporal), a lâmina lateral do processo pterigoide do esfenoide (os dois pterigóideos) e o colo do côndilo (pterigóideo lateral).',
+    mus: ['masseter', 'temporal', 'pterigoideo-medial', 'pterigoideo-lateral'],
+    moves: ['mastigacao'] }
 };
 const LESSON = { on: false, key: null, steps: [], i: 0, saved: null };
 function lessonSteps(L) {
@@ -2956,7 +3191,7 @@ function lessonSteps(L) {
 }
 async function startLesson(key) {
   const L = LESSONS[key]; if (!L) return;
-  if (tour.def) stopTour(true); if (quiz.on) endQuiz(true); if (RIG.active) stopMove(true);
+  closeCards(true); if (tour.def) stopTour(true); if (quiz.on) endQuiz(true); if (RIG.active) stopMove(true);
   leaveLibStudy(); deselect();
   if (window.innerWidth <= 860) $('panel').classList.remove('open');
   $('lesson').hidden = false; $('lsName').textContent = 'Aula · ' + L.n; $('lsTitle').textContent = 'Preparando…'; $('lsBody').innerHTML = '';
@@ -2975,6 +3210,7 @@ async function lessonGo(i) {
   i = clamp(i, 0, LESSON.steps.length - 1); LESSON.i = i;
   const s = LESSON.steps[i], L = LESSON.L, body = $('lsBody');
   if (RIG.active) stopMove(true);
+  clearSupply(true);
   $('mvCtlHome').appendChild($('mvCtl'));
   hideAttach(); state.selGroup = null; state.tourHi = null; state.sel = null; $('info').hidden = true;
   $('lsStep').textContent = 'Passo ' + (i + 1) + ' de ' + LESSON.steps.length;
@@ -3049,6 +3285,374 @@ function regionQuestions(key) {
 }
 
 /* =====================================================================
+   Nervo e artéria de cada músculo: trajeto destacado com impulsos/fluxo
+   ===================================================================== */
+const SUPPLY = { kind: null, mid: null, side: 0, stream: null, curve: null, L: 1, added: [], layer: null, wasOn: false, mop: null, labels: [] };
+function resolveChain(names, side) {
+  return names.map(n => n === 'SUBCL' ? (side > 0 ? 'Left subclavian artery' : 'Right subclavian artery') : n === 'CAROT' ? (side > 0 ? 'Left common carotid artery' : 'Right common carotid artery') : n)
+    .map(n => DB['nervous:' + n] ? 'nervous:' + n : DB['artery:' + n] ? 'artery:' + n : null).filter(Boolean);
+}
+function clearSupply(keepLayer) {
+  if (SUPPLY.stream) { scene.remove(SUPPLY.stream); SUPPLY.stream.geometry.dispose(); SUPPLY.stream.material.dispose(); }
+  if (SUPPLY.kind) {
+    if (state.iso) SUPPLY.added.forEach(id => state.iso.delete(id));
+    if (!keepLayer && SUPPLY.layer && !SUPPLY.wasOn) SYS[SUPPLY.layer].on = false;
+    if (SUPPLY.lab != null) state.labels = SUPPLY.lab;
+    if (SUPPLY.mop != null) { SYS.muscle.op = SUPPLY.mop; applyOpacity('muscle'); syncSlider('muscle'); }
+    state.tourHi = null; refreshVis(); paint();
+  }
+  Object.assign(SUPPLY, { kind: null, mid: null, stream: null, curve: null, added: [], mop: null, lab: null, labels: [] });
+  document.querySelectorAll('.supbtn').forEach(b => b.classList.remove('on'));
+}
+async function showSupply(m, side, kind) {
+  const again = SUPPLY.kind === kind && SUPPLY.mid === m.id;
+  clearSupply();
+  if (again) { updateLabels(performance.now(), true); return; }
+  const names = kind === 'n' ? m.nv : m.ar; if (!names || !names.length) return;
+  const layer = kind === 'n' ? 'nervous' : 'artery';
+  const wasOn = SYS[layer].on; await ensureSys(layer); SYS[layer].on = true;
+  const ids = resolveChain(names, side), added = ids.filter(id => state.iso && !state.iso.has(id));
+  added.forEach(id => state.iso.add(id));
+  Object.assign(SUPPLY, { kind, mid: m.id, side, added, layer, wasOn, mop: SYS.muscle.op, lab: state.labels });
+  state.labels = false;
+  SYS.muscle.op = Math.min(SYS.muscle.op, 0.35); applyOpacity('muscle'); syncSlider('muscle');
+  state.tourHi = new Set(ids); refreshVis(); paint();
+  const chain = ids.flatMap(id => sideMeshes(id, side)), mm = entryMeshes(m, side);
+  if (!chain.length || !mm.length) return;
+  const mc = boxOf(mm).getCenter(new THREE.Vector3()), first = sideMeshes(ids[0], side);
+  const start = vertsOf(first, 3000).reduce((b, p) => p.distanceTo(mc) > b.distanceTo(mc) ? p : b);
+  const end = snapTo(chain, mc), tip = snapTo(mm, end);
+  const pts = meshRoute(chain, start, end); pts.push(tip);
+  SUPPLY.curve = chain.length ? new THREE.CatmullRomCurve3(pts, false, 'centripetal') : null;
+  SUPPLY.L = Math.max(0.02, SUPPLY.curve.getLength());
+  const n = Math.min(60, Math.max(16, Math.round(SUPPLY.L / 0.015)));
+  const mesh = new THREE.InstancedMesh(new THREE.SphereGeometry(kind === 'n' ? 0.0017 : 0.0019, 8, 6), new THREE.MeshBasicMaterial({ color: kind === 'n' ? 0xffe46b : 0xff4040, depthTest: false, transparent: true, opacity: 0.95 }), n);
+  mesh.renderOrder = 37; mesh.frustumCulled = false; mesh.userData.n = n; scene.add(mesh); SUPPLY.stream = mesh;
+  document.querySelectorAll('.supbtn[data-k="' + kind + '"]').forEach(b => b.classList.add('on'));
+  // nomes dos últimos trechos do caminho (os mais próximos do músculo)
+  const col = kind === 'n' ? '#f0cf4a' : '#ff5a5a';
+  ids.filter(id => !/^(nervous:Roots of|nervous:.*(trunk|division|cord) of brachial)/.test(id)).slice(-3).forEach(id => {
+    const ms = sideMeshes(id, side); if (!ms.length) return;
+    const P = vertsOf(ms, 1500), c = centroid(P), a = P.reduce((b, p) => p.distanceTo(c) < b.distanceTo(c) ? p : b);
+    SUPPLY.labels.push({ g: { id, side, text: cleanName(ptName(DB[id].en)), sub: kind === 'n' ? 'nervo' : 'artéria', color: col, extra: true }, p: a });
+  });
+  flyToMeshes(mm.concat(chain));
+  updateLabels(performance.now(), true);
+}
+function updateSupply() {
+  const s = SUPPLY.stream; if (!s || !SUPPLY.curve) return;
+  const t = performance.now() / 1000, n = s.userData.n, speed = SUPPLY.kind === 'n' ? 0.12 : 0.06;
+  for (let k = 0; k < n; k++) {
+    const ph = ((k / n) + t * speed / SUPPLY.L) % 1, q = SUPPLY.curve.getPointAt(ph);
+    const sc = SUPPLY.kind === 'n' ? 0.6 + 0.6 * Math.max(0, Math.sin((ph * 8 - t * 3) * Math.PI)) : 1;
+    _m4.makeScale(sc, sc, sc).setPosition(q); s.setMatrixAt(k, _m4);
+  }
+  s.instanceMatrix.needsUpdate = true;
+}
+
+/* =====================================================================
+   Cartões de revisão com repetição espaçada (salvos no aparelho)
+   ===================================================================== */
+const SRS_KEY = 'anat-srs-v1', MIN = 60000, DAY = 86400000;
+const CARD_TYPES = [
+  { k: 'nome', q: 'Que músculo é este?', a: m => m.n, sub: m => m.la },
+  { k: 'origem', q: 'Onde é a origem do músculo', a: m => m.o, patch: true },
+  { k: 'insercao', q: 'Onde é a inserção do músculo', a: m => m.i, patch: true },
+  { k: 'acao', q: 'Qual é a ação do músculo', a: m => m.a },
+  { k: 'inervacao', q: 'Qual nervo inerva o músculo', a: m => m.ne }
+];
+const SRS = { db: null, on: false, deck: null, queue: [], cur: null, shown: false, saved: null, stats: null, newToday: 0 };
+function srsLoad() { if (SRS.db) return SRS.db; try { SRS.db = JSON.parse(localStorage.getItem(SRS_KEY)) || {}; } catch (e) { SRS.db = {}; } SRS.db.c = SRS.db.c || {}; return SRS.db; }
+function srsSave() { try { localStorage.setItem(SRS_KEY, JSON.stringify(SRS.db)); } catch (e) { } }
+const cardKey = (m, t) => m.id + '|' + t;
+function deckCards(deck) { return LIB.musculos.filter(m => deck === 'todos' || m.r === deck).flatMap(m => CARD_TYPES.filter(t => t.a(m)).map(t => ({ m, t, key: cardKey(m, t.k) }))); }
+function deckStats(deck) {
+  const db = srsLoad(), now = Date.now(); let nw = 0, due = 0, learn = 0, done = 0;
+  deckCards(deck).forEach(c => { const s = db.c[c.key]; if (!s) nw++; else if (s.due <= now) due++; else if (s.iv < 21) learn++; else done++; });
+  return { nw, due, learn, done };
+}
+// SM-2 simplificado: 0 errei, 1 difícil, 2 bom, 3 fácil
+function srsGrade(key, g) {
+  const db = srsLoad(), now = Date.now(), s = db.c[key] || { ef: 2.5, iv: 0, reps: 0, lapses: 0, due: now };
+  if (g === 0) { s.lapses++; s.reps = 0; s.iv = 0; s.ef = Math.max(1.3, s.ef - 0.2); s.due = now + MIN; }
+  else {
+    s.ef = Math.max(1.3, s.ef + [0, -0.15, 0, 0.15][g]);
+    if (s.reps === 0) s.iv = [0, 0.007, 1, 4][g];            // difícil: 10 min; bom: 1 dia; fácil: 4 dias
+    else if (s.reps === 1 && s.iv < 1) s.iv = [0, 0.5, 1, 4][g];
+    else s.iv = Math.max(1, s.iv * [0, 1.2, s.ef, s.ef * 1.3][g]);
+    s.reps++; s.due = now + s.iv * DAY;
+  }
+  s.last = now; db.c[key] = s; srsSave();
+  return s;
+}
+const ivText = d => (d = d > 0.9 && d < 1 ? 1 : d) < 1 / 24 ? Math.max(1, Math.round(d * 1440)) + ' min' : d < 1 ? Math.round(d * 24) + ' h' : d < 30 ? Math.round(d) + (Math.round(d) === 1 ? ' dia' : ' dias') : Math.round(d / 30) + (Math.round(d / 30) === 1 ? ' mês' : ' meses');
+function previewIv(key, g) {
+  const s = srsLoad().c[key] || { ef: 2.5, iv: 0, reps: 0 };
+  if (g === 0) return '1 min';
+  const ef = Math.max(1.3, s.ef + [0, -0.15, 0, 0.15][g]);
+  const iv = s.reps === 0 ? [0, 0.007, 1, 4][g] : s.reps === 1 && s.iv < 1 ? [0, 0.5, 1, 4][g] : Math.max(1, s.iv * [0, 1.2, ef, ef * 1.3][g]);
+  return ivText(iv);
+}
+async function openCards() {
+  if (tour.def) stopTour(true); if (quiz.on) endQuiz(true); if (RIG.active) stopMove(true); if (LESSON.on) endLesson(true);
+  leaveLibStudy(); deselect(); stopSpinOnUse();
+  if (window.innerWidth <= 860) $('panel').classList.remove('open');
+  $('cards').hidden = false; document.body.classList.add('quizzing', 'carding');
+  $('cdBody').innerHTML = '<p class="desc">Preparando…</p>'; $('cdActions').innerHTML = ''; $('cdStep').textContent = '';
+  await Promise.all(['skeleton', 'muscle'].map(s => ensureSys(s))); await loadLib();
+  if (!SRS.saved) { SRS.saved = { iso: state.iso, labels: state.labels, on: {}, op: {} }; for (const k in SYS) { SRS.saved.on[k] = SYS[k].on; SRS.saved.op[k] = SYS[k].op; } }
+  SRS.on = true; renderDecks();
+}
+function renderDecks() {
+  SRS.cur = null; hideAttach(); state.sel = null; state.selGroup = null; paint();
+  $('cdName').textContent = 'Cartões de revisão'; $('cdStep').textContent = '';
+  const body = $('cdBody'); body.innerHTML = '';
+  const p = document.createElement('p'); p.className = 'desc';
+  p.textContent = 'Cada músculo vira até cinco cartões: reconhecer no corpo, origem, inserção, ação e inervação. Depois de ver a resposta, diga como foi: o que você erra volta logo; o que acerta volta cada vez mais tarde. O progresso fica salvo neste aparelho.';
+  body.appendChild(p);
+  const list = document.createElement('div'); list.className = 'decks';
+  [{ id: 'todos', n: 'Todos os músculos' }].concat(LIB.regioes).forEach(r => {
+    const st = deckStats(r.id), tot = st.nw + st.due + st.learn + st.done, b = document.createElement('button');
+    b.className = 'deck'; b.innerHTML = '<b></b><span class="dk-bar"><i class="d"></i><i class="l"></i></span><small></small>';
+    b.querySelector('b').textContent = r.n;
+    b.querySelector('.d').style.width = (100 * st.done / tot) + '%'; b.querySelector('.l').style.width = (100 * st.learn / tot) + '%';
+    b.querySelector('small').textContent = (st.due ? st.due + ' para revisar · ' : '') + (st.nw ? st.nw + ' novos · ' : '') + (st.learn ? st.learn + ' em aprendizado · ' : '') + st.done + ' de ' + tot + ' dominados';
+    b.onclick = () => startDeck(r.id); list.appendChild(b);
+  });
+  body.appendChild(list);
+  const acts = $('cdActions'); acts.innerHTML = '';
+  const rs = document.createElement('button'); rs.className = 'btn'; rs.textContent = 'Zerar progresso';
+  rs.onclick = () => { if (rs.dataset.ok) { SRS.db = { c: {} }; srsSave(); renderDecks(); } else { rs.dataset.ok = 1; rs.textContent = 'Toque de novo para confirmar'; } };
+  acts.appendChild(rs);
+}
+function startDeck(deck) {
+  const db = srsLoad(), now = Date.now(), cards = deckCards(deck);
+  const due = cards.filter(c => db.c[c.key] && db.c[c.key].due <= now).sort((a, b) => db.c[a.key].due - db.c[b.key].due);
+  // novos: primeiro o cartão de reconhecer, depois os outros do mesmo músculo
+  const order = { nome: 0, acao: 1, origem: 2, insercao: 3, inervacao: 4 };
+  const nw = cards.filter(c => !db.c[c.key]).sort((a, b) => order[a.t.k] - order[b.t.k] || LIB.musculos.indexOf(a.m) - LIB.musculos.indexOf(b.m)).slice(0, 12);
+  Object.assign(SRS, { deck, queue: due.concat(nw), stats: { seen: 0, ok: 0, again: 0 } });
+  for (const k in SYS) SYS[k].on = k === 'skeleton' || k === 'muscle';
+  ['skeleton', 'muscle'].forEach(k => { SYS[k].op = 1; applyOpacity(k); syncSlider(k); });
+  state.labels = false; state.isoSide = -1;
+  nextCard();
+}
+function nextCard() {
+  hideAttach(); clearSupply(true);
+  const now = Date.now(), db = srsLoad();
+  // um cartão que errou volta quando vencer o minuto, ou no fim da fila
+  let i = SRS.queue.findIndex(c => !c.wait || c.wait <= now); if (i < 0 && SRS.queue.length) i = 0;
+  if (i < 0) return finishDeck();
+  const c = SRS.queue.splice(i, 1)[0]; SRS.cur = c; SRS.shown = false;
+  const m = c.m, reg = LESSONS[{ ombro: 'ombro', braco: 'braco', antebraco: 'antebraco', quadril: 'quadril', coxa: 'coxa', perna: 'perna', cabeca: 'mandibula' }[m.r]];
+  const ctx = LIB.musculos.filter(x => x.r === m.r).flatMap(x => x.ids);
+  state.iso = new Set(ctx.concat(Object.keys(DB).filter(id => DB[id].sys === 'skeleton'))); refreshVis();
+  state.sel = m.ids[0]; state.selSide = -1; state.selGroup = new Set(m.ids); paint();
+  flyToMeshes(entryMeshes(m, -1), reg ? reg.view : VIEWS.front);
+  const left = SRS.queue.length + 1;
+  $('cdStep').textContent = left + (left === 1 ? ' cartão' : ' cartões') + ' nesta sessão';
+  $('cdName').textContent = (LIB.regioes.find(r => r.id === SRS.deck) || { n: 'Todos os músculos' }).n;
+  const body = $('cdBody'); body.innerHTML = '';
+  const qa = document.createElement('p'); qa.className = 'qask'; qa.textContent = c.t.k === 'nome' ? 'O músculo destacado no corpo é…' : c.t.q + '…';
+  const h = document.createElement('h3'); h.textContent = c.t.k === 'nome' ? '?' : m.n;
+  body.append(qa, h);
+  const s = db.c[c.key]; if (s && s.lapses) { const w = document.createElement('p'); w.className = 'where'; w.textContent = 'Você já errou este ' + s.lapses + (s.lapses === 1 ? ' vez.' : ' vezes.'); body.appendChild(w); }
+  const acts = $('cdActions'); acts.innerHTML = '';
+  const show = document.createElement('button'); show.className = 'btn primary'; show.textContent = 'Mostrar resposta'; show.onclick = revealCard; acts.appendChild(show);
+  const back = document.createElement('button'); back.className = 'btn'; back.textContent = 'Voltar aos baralhos'; back.onclick = renderDecks; acts.appendChild(back);
+  narrate(qa.textContent + (c.t.k === 'nome' ? '' : ' ' + m.n));
+}
+function revealCard() {
+  const c = SRS.cur; if (!c || SRS.shown) return; SRS.shown = true;
+  const m = c.m, body = $('cdBody');
+  if (c.t.k === 'nome') { body.querySelector('h3').textContent = m.n; }
+  const a = document.createElement('p'); a.className = 'desc cdans';
+  a.textContent = c.t.k === 'nome' ? m.la : c.t.a(m);
+  if (c.t.k === 'nome') a.classList.add('latin');
+  body.appendChild(a);
+  if (c.t.patch) showAttach(m, -1);
+  const acts = $('cdActions'); acts.innerHTML = '';
+  [['Errei', 0, 'again'], ['Difícil', 1, 'hard'], ['Bom', 2, 'good'], ['Fácil', 3, 'easy']].forEach(([t, g, cls]) => {
+    const b = document.createElement('button'); b.className = 'btn grade ' + cls; b.innerHTML = '<span></span><small></small>';
+    b.firstChild.textContent = t; b.lastChild.textContent = previewIv(c.key, g); b.onclick = () => gradeCard(g); acts.appendChild(b);
+  });
+  narrate(c.t.k === 'nome' ? m.n : c.t.a(m));
+}
+function gradeCard(g) {
+  const c = SRS.cur; if (!c) return;
+  srsGrade(c.key, g); SRS.stats.seen++;
+  if (g === 0) { SRS.stats.again++; c.wait = Date.now() + MIN; SRS.queue.push(c); }
+  else { SRS.stats.ok++; if (g === 1 && srsLoad().c[c.key].iv < 0.05) { c.wait = Date.now() + 10 * MIN; SRS.queue.push(c); } }
+  nextCard();
+}
+function finishDeck() {
+  SRS.cur = null; hideAttach(); state.sel = null; state.selGroup = null; paint();
+  const st = SRS.stats, body = $('cdBody'); body.innerHTML = '';
+  const h = document.createElement('h3'); h.textContent = st.seen ? 'Sessão concluída' : 'Nada para revisar agora';
+  const p = document.createElement('p'); p.className = 'desc';
+  const nx = deckCards(SRS.deck).map(c => srsLoad().c[c.key]).filter(Boolean).map(s => s.due).filter(d => d > Date.now()).sort((a, b) => a - b)[0];
+  p.textContent = (st.seen ? 'Você revisou ' + st.seen + (st.seen === 1 ? ' cartão' : ' cartões') + (st.again ? ', e ' + st.again + (st.again === 1 ? ' voltou' : ' voltaram') + ' para a fila depois de um erro' : '') + '. ' : '') + (nx ? 'A próxima revisão deste baralho fica disponível em ' + ivText((nx - Date.now()) / DAY) + '.' : '');
+  body.append(h, p);
+  const acts = $('cdActions'); acts.innerHTML = '';
+  const more = document.createElement('button'); more.className = 'btn primary'; more.textContent = 'Mais 12 novos'; more.onclick = () => startDeck(SRS.deck);
+  if (deckStats(SRS.deck).nw) acts.appendChild(more);
+  const back = document.createElement('button'); back.className = 'btn'; back.textContent = 'Voltar aos baralhos'; back.onclick = renderDecks; acts.appendChild(back);
+  narrate(h.textContent);
+}
+function closeCards(silent) {
+  if (!SRS.on) return;
+  SRS.on = false; SRS.cur = null; hideAttach(); narrate(null);
+  $('cards').hidden = true; document.body.classList.remove('quizzing', 'carding');
+  const sv = SRS.saved; SRS.saved = null;
+  if (sv) { for (const k in SYS) { SYS[k].on = sv.on[k]; SYS[k].op = sv.op[k]; applyOpacity(k); syncSlider(k); } state.iso = sv.iso; state.labels = sv.labels; }
+  state.sel = null; state.selGroup = null; state.isoSide = 0; refreshVis(); paint();
+  if (!silent) home();
+}
+$('cdClose').onclick = () => closeCards();
+$('openCards').onclick = () => openCards();
+
+/* =====================================================================
+   Anotações pessoais (salvas no aparelho)
+   ===================================================================== */
+const NOTES_KEY = 'anat-notas-v1'; let NOTES = null, noteTimer = 0;
+function notesLoad() { if (NOTES) return NOTES; try { NOTES = JSON.parse(localStorage.getItem(NOTES_KEY)) || {}; } catch (e) { NOTES = {}; } return NOTES; }
+function notesSave() { try { localStorage.setItem(NOTES_KEY, JSON.stringify(NOTES)); } catch (e) { toast('Não foi possível salvar: o navegador bloqueou o armazenamento.'); } renderNotesList(); }
+const noteKeyFor = id => LIBMAP[id] ? 'lib:' + LIBMAP[id].id : id;
+function renderNoteBox(id, side) {
+  const box = $('iNote'), key = noteKeyFor(id), n = notesLoad()[key];
+  box.innerHTML = ''; box.hidden = !n; $('iNoteBtn').textContent = n ? 'Anotação' : 'Anotar';
+  $('iNoteBtn').onclick = () => { box.hidden = !box.hidden; if (!box.hidden) { fillNoteBox(id, side); box.querySelector('textarea').focus(); } };
+  if (n) fillNoteBox(id, side);
+}
+function fillNoteBox(id, side) {
+  const box = $('iNote'), key = noteKeyFor(id), n = notesLoad()[key];
+  if (box.querySelector('textarea')) return;
+  const ta = document.createElement('textarea'); ta.id = 'noteText'; ta.rows = 3; ta.placeholder = 'Escreva aqui o que quiser lembrar sobre esta estrutura…'; ta.value = n ? n.t : '';
+  ta.setAttribute('aria-label', 'Minha anotação');
+  const st = document.createElement('small'); st.className = 'notest'; st.textContent = n ? 'Salva neste aparelho em ' + new Date(n.at).toLocaleDateString('pt-BR') : 'Fica salva só neste aparelho.';
+  ta.oninput = () => {
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(() => {
+      const t = ta.value.trim(), N = notesLoad();
+      if (t) N[key] = { t: ta.value, at: Date.now(), side: side || 0, name: $('iName').textContent, id }; else delete N[key];
+      notesSave(); st.textContent = t ? 'Salva neste aparelho' : 'Anotação apagada'; $('iNoteBtn').textContent = t ? 'Anotação' : 'Anotar';
+    }, 350);
+  };
+  box.append(ta, st);
+}
+function renderNotesList() {
+  const box = $('notesList'); if (!box) return;
+  const N = notesLoad(), keys = Object.keys(N).sort((a, b) => N[b].at - N[a].at);
+  box.innerHTML = '';
+  $('notesCopy').hidden = !keys.length;
+  if (!keys.length) { const p = document.createElement('p'); p.className = 'credit'; p.style.paddingTop = '0'; p.textContent = 'Nenhuma anotação ainda. Abra a ficha de qualquer estrutura e toque em Anotar.'; box.appendChild(p); return; }
+  keys.forEach(k => {
+    const n = N[k], b = document.createElement('button'); b.className = 'noteitem'; b.innerHTML = '<b></b><span></span>';
+    b.firstChild.textContent = n.name; b.lastChild.textContent = n.t.replace(/\s+/g, ' ').slice(0, 90);
+    b.onclick = async () => {
+      if (k.startsWith('lib:')) { await loadLib(); openMuscle(k.slice(4), n.side || -1); }
+      else if (DB[k]) { await ensureSys(DB[k].sys); select(k, n.side, '', { fly: true, fromPanel: true }); }
+      setTimeout(() => { $('iNote').hidden = false; fillNoteBox(state.sel || k, n.side); }, 60);
+    };
+    box.appendChild(b);
+  });
+}
+$('notesCopy').onclick = () => {
+  const N = notesLoad(), txt = Object.values(N).sort((a, b) => b.at - a.at).map(n => n.name + '\n' + n.t.trim()).join('\n\n');
+  const done = () => toast('Anotações copiadas'), fail = () => { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { toast('Não foi possível copiar'); } ta.remove(); };
+  navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(txt).then(done, fail) : fail();
+};
+renderNotesList();
+
+/* =====================================================================
+   Usar sem internet e instalar como aplicativo (só no endereço próprio)
+   ===================================================================== */
+const MODEL_FILES = ['skeleton', 'muscle', 'joint', 'fascia', 'heart', 'artery', 'vein', 'resp', 'digest', 'urinary', 'endocrine', 'nervous', 'sense', 'lymph', 'cavity', 'skin', 'hair'];
+const PWA = { prompt: null, ok: 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !/claude\.ai|claudeusercontent|anthropic/.test(location.hostname) && window.top === window };
+async function offlineStatus() {
+  if (!PWA.ok || !window.caches) return;
+  let n = 0; try { const c = await caches.open('anat-modelos-v1'); for (const f of MODEL_FILES) if (await c.match(new URL(BASE + f + '.glb', location.href).href)) n++; } catch (e) { return; }
+  $('offState').textContent = n === MODEL_FILES.length ? 'Tudo pronto: o app abre e funciona mesmo sem internet neste aparelho.' : n ? n + ' de ' + MODEL_FILES.length + ' camadas já estão guardadas neste aparelho. Baixe o resto para usar tudo sem internet.' : 'As camadas que você abre ficam guardadas neste aparelho. Para usar tudo sem internet, baixe todas de uma vez.';
+  $('offAll').hidden = n === MODEL_FILES.length;
+}
+if (PWA.ok) {
+  $('offSec').hidden = false; $('offBox').hidden = false;
+  navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(offlineStatus).catch(() => { $('offSec').hidden = true; $('offBox').hidden = true; });
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); PWA.prompt = e; $('installBtn').hidden = false; });
+  window.addEventListener('appinstalled', () => { $('installBtn').hidden = true; toast('Aplicativo instalado'); });
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent) && !navigator.standalone) $('iosHint').hidden = false;
+}
+$('installBtn').onclick = async () => { if (!PWA.prompt) return; PWA.prompt.prompt(); try { await PWA.prompt.userChoice; } catch (e) { } PWA.prompt = null; $('installBtn').hidden = true; };
+$('offAll').onclick = async () => {
+  const b = $('offAll'); b.disabled = true; let done = 0;
+  const total = MODEL_FILES.length + 3;
+  const step = () => { done++; b.textContent = 'Baixando… ' + Math.round(100 * done / total) + '%'; };
+  try {
+    for (const f of ['index.json', 'desc-pt.json', 'musculos.json']) { await fetch(BASE + f).then(r => r.blob()); step(); }
+    for (const f of MODEL_FILES) { const r = await fetch(BASE + f + '.glb'); if (!r.ok) throw new Error(f); await r.blob(); step(); }
+    toast('Pronto: tudo guardado para usar sem internet');
+  } catch (e) { toast('O download parou. Verifique a conexão e tente de novo.'); }
+  b.disabled = false; b.textContent = 'Baixar tudo para usar sem internet (32 MB)'; offlineStatus();
+};
+
+/* =====================================================================
+   Acessibilidade: letras maiores, teclado e movimento reduzido
+   ===================================================================== */
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let BIG = false; try { BIG = localStorage.getItem('anat-letras') === '1'; } catch (e) { }
+document.body.classList.toggle('bigtext', BIG); $('tgBig').setAttribute('aria-pressed', BIG);
+$('tgBig').onclick = () => { BIG = !BIG; document.body.classList.toggle('bigtext', BIG); $('tgBig').setAttribute('aria-pressed', BIG); try { localStorage.setItem('anat-letras', BIG ? '1' : '0'); } catch (e) { } updateLabels(performance.now(), true); };
+document.addEventListener('keydown', e => {
+  if ((e.target.matches && e.target.matches('input, textarea, select')) || e.metaKey || e.ctrlKey || e.altKey || !$('guide').hidden) return;
+  const off = camera.position.clone().sub(controls.target), sph = new THREE.Spherical().setFromVector3(off); let used = true;
+  if (e.key === 'ArrowLeft') sph.theta -= 0.17; else if (e.key === 'ArrowRight') sph.theta += 0.17;
+  else if (e.key === 'ArrowUp') sph.phi = Math.max(0.15, sph.phi - 0.15); else if (e.key === 'ArrowDown') sph.phi = Math.min(Math.PI - 0.15, sph.phi + 0.15);
+  else if (e.key === '+' || e.key === '=') sph.radius = Math.max(controls.minDistance, sph.radius * 0.85); else if (e.key === '-' || e.key === '_') sph.radius = Math.min(controls.maxDistance, sph.radius / 0.85);
+  else used = false;
+  if (!used || document.activeElement && document.activeElement.closest('.panel,.lib,.tour,.info') && /Arrow/.test(e.key)) return;
+  e.preventDefault(); stopSpinOnUse(); camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(sph)); controls.update();
+});
+if (REDUCED && state.spin) { state.spin = false; controls.autoRotate = false; $('tgSpin').setAttribute('aria-pressed', 'false'); }
+
+/* =====================================================================
+   Guia de primeiro uso
+   ===================================================================== */
+const GUIDE = [
+  { t: 'Bem-vindo ao Explorador Anatômico', d: 'Um corpo humano em 3D para explorar como um mapa. Arraste para girar, use a roda do mouse ou o gesto de pinça para aproximar, e clique em qualquer estrutura para ver o nome e a descrição.', k: 'No teclado: setas giram, + e − aproximam, H volta ao início e Esc fecha o que estiver aberto.' },
+  { t: 'Camadas', d: 'Ligue e desligue sistemas inteiros, como ossos, músculos, vasos e nervos, e ajuste a transparência de cada um no controle deslizante.', el: '#layers', mobile: true },
+  { t: 'Busca', d: 'Procure qualquer estrutura pelo nome, em português ou em latim: aorta, fêmur, nervo ciático. O resultado leva você direto até ela.', el: '#panel .search', mobile: true },
+  { t: 'Ir para uma região', d: 'Atalhos para voar até o encéfalo, o coração, a mão, o joelho e outras regiões. O botão de corrente copia um link que abre exatamente a vista atual.', el: '#places' },
+  { t: 'Para estudar', d: 'No painel há percursos animados (a comida, a água, o sangue), a biblioteca de músculos com movimentos, aulas passo a passo, cartões de revisão e quiz. Este guia pode ser revisto em Exibição.', el: '#openLib', mobile: true }
+];
+const G = { i: 0, el: null };
+function guideShow(i) {
+  G.i = i; const s = GUIDE[i], mob = innerWidth <= 860;
+  if (G.el) G.el.classList.remove('guide-hi');
+  if (mob) $('panel').classList.toggle('open', !!s.mobile);
+  G.el = s.el ? document.querySelector(s.el) : null;
+  if (G.el) { G.el.classList.add('guide-hi'); G.el.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' }); }
+  $('gTitle').textContent = s.t; $('gText').textContent = s.d; $('gKeys').textContent = s.k || ''; $('gKeys').hidden = !s.k;
+  $('gStep').textContent = (i + 1) + ' de ' + GUIDE.length;
+  $('gDots').innerHTML = GUIDE.map((_, k) => '<i' + (k === i ? ' class="on"' : '') + '></i>').join('');
+  $('gPrev').hidden = i === 0; $('gNext').textContent = i === GUIDE.length - 1 ? 'Começar' : 'Próximo';
+  $('guide').hidden = false; $('gNext').focus({ preventScroll: true });
+}
+function guideEnd() {
+  $('guide').hidden = true; if (G.el) G.el.classList.remove('guide-hi'); G.el = null;
+  if (innerWidth <= 860) $('panel').classList.remove('open');
+  try { localStorage.setItem('anat-guia-v1', '1'); } catch (e) { }
+}
+$('gNext').onclick = () => G.i < GUIDE.length - 1 ? guideShow(G.i + 1) : guideEnd();
+$('gPrev').onclick = () => guideShow(Math.max(0, G.i - 1));
+$('gSkip').onclick = guideEnd;
+$('guide').addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); guideEnd(); } else if (e.key === 'ArrowRight') $('gNext').click(); else if (e.key === 'ArrowLeft' && G.i) $('gPrev').click(); });
+$('guideAgain').onclick = () => guideShow(0);
+function maybeGuide() {
+  let seen = false; try { seen = localStorage.getItem('anat-guia-v1') === '1'; } catch (e) { seen = true; }
+  if (!seen && !navigator.webdriver && !location.hash) setTimeout(() => guideShow(0), 900);
+}
+
+/* =====================================================================
    Laço de animação
    ===================================================================== */
 const clock = new THREE.Clock();
@@ -3060,6 +3664,7 @@ function frame(now) {
   if (state.flow) U.time.value += dt;
   animBody(dt);
   updateMove(dt);
+  updateSupply();
   updateTour(dt);
   stepFly(now);
   controls.update();
@@ -3095,7 +3700,8 @@ async function start() {
   const reveal = () => { if (shown) return; shown = true; home(); $('loader').classList.add('done'); setTimeout(() => $('loader').remove(), 800); };
   await Promise.all(files.map(f => loadFile(f, ev => { got[f] = (ev.loaded || 0) / 1e6; upd(); }).then(() => { got[f] = FILE_MB[f] || got[f]; upd(); if (LOADED.skin && LOADED.skeleton) reveal(); }).catch(err => { console.error(err); toast('Falha ao baixar ' + f + '.'); })));
   reveal();
-  window.__anatomia = { DB, SYS, select, flyTo, camera, controls, scene, renderer, state, refreshVis, startTour, goStep, tour, PATHS, ensureSys, FX, quiz, startQuiz, quizAnswer, endQuiz, viewHash, applyHash, meshRoute, meshesOf, LIGHT, TOURS: () => TOURS, openMuscle, showAttach, computeAttach, loadLib, LIB: () => LIB, startMove, stopMove, RIG, MOVES, startLesson, lessonGo, LESSON, endLesson, openLib };
+  window.__anatomia = { DB, SYS, select, flyTo, camera, controls, scene, renderer, state, refreshVis, startTour, goStep, tour, PATHS, ensureSys, FX, quiz, startQuiz, quizAnswer, endQuiz, viewHash, applyHash, meshRoute, meshesOf, LIGHT, TOURS: () => TOURS, openMuscle, showAttach, computeAttach, loadLib, LIB: () => LIB, startMove, stopMove, RIG, MOVES, startLesson, lessonGo, LESSON, endLesson, openLib, openCards, startDeck, revealCard, gradeCard, closeCards, SRS, showSupply, guideShow, guideEnd, renderNotesList };
+  maybeGuide();
   await applyHash();
 }
 start();
